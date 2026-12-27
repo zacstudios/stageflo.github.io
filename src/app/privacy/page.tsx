@@ -57,7 +57,7 @@ export default function PrivacyPage() {
             <li>whether your phone link over the internet is on, its web address, and any connection error</li>
           </ul>
           <p>
-            If something in StageFlo crashes or fails, it sends an error report with the same ID and the technical details of the error, which can include file names. We use these reports to see which versions are in use, count our free places and fix problems.
+            If something in StageFlo crashes or fails, it sends an error report with the same ID and the technical details of the error, which can include file names. We use these reports to see which versions are in use and fix problems.
           </p>
         </section>
         <section className="card">

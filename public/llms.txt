@@ -1,6 +1,6 @@
 # StageFlo
 
-> StageFlo is worship presentation software for churches, built by Zac Studios — free forever for the first 100 churches (early-adopter phase).
+> StageFlo is worship presentation software for churches, built by Zac Studios — free for now, with paid plans coming.
 > It runs on macOS and Windows and handles the full live-service workflow: lyrics, Bible verses, media, multi-screen output, OBS lower-thirds, and remote stage display.
 
 ## What StageFlo does
@@ -22,7 +22,7 @@ StageFlo lets a worship team operator control what appears on every screen durin
 
 ## Pricing
 
-StageFlo is currently in its early-adopter phase: it is free forever for the first 100 churches that join. Early adopters keep free access for life — no subscription, no feature gating, no account required for core use. Paid plans for churches will be introduced after the first 100 spots are claimed.
+StageFlo is free for now, with no feature gating and no account required for core use. The first 100 places, which keep free access for life, are taken. Paid plans are coming.
 
 ## Supported platforms
 
@@ -33,7 +33,7 @@ StageFlo is currently in its early-adopter phase: it is free forever for the fir
 
 - **Category**: Church presentation software / worship software / lyric projection software
 - **Alternatives it is compared to**: ProPresenter, EasyWorship, OpenLP, MediaShout, FreeShow, Quelea
-- **Unique differentiators**: offline AI semantic search, one-click internet-accessible stage view via Cloudflare Tunnel, free forever for the first 100 churches (early-adopter offer)
+- **Unique differentiators**: offline AI semantic search, one-click internet-accessible stage view via Cloudflare Tunnel, free for now
 - **Current version**: 2.2
 - **Download**: https://stageflo.app/downloads/
 - **Guides**: https://stageflo.app/guides/

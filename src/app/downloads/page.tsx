@@ -74,7 +74,7 @@ export default async function DownloadsPage() {
       <main className="page-main">
         <section className="hero downloads-hero" id="top">
           <h1>Download StageFlo</h1>
-          <p className="lead">Worship presentation software for Mac and Windows, free for the first 100 churches.</p>
+          <p className="lead">Worship presentation software for Mac and Windows, free for now.</p>
           </section>
 
         <section className="section-block" id="desktop">

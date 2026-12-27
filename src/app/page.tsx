@@ -109,7 +109,7 @@ export default async function Home() {
     applicationCategory: "MultimediaApplication",
     operatingSystem: "macOS, Windows",
     description:
-      "Free for the first 100 churches — multilingual worship presentation software. Run worship lyrics, Bible verses, media, stage display, and bilingual slides from one fast workflow.",
+      "Free for now. Multilingual worship presentation software. Run worship lyrics, Bible verses, media, stage display, and bilingual slides from one fast workflow.",
     featureList: [
       "Voice to verse: finds Bible verses from the sermon as it is spoken",
       "AI assistant through the Claude desktop app",
@@ -138,7 +138,7 @@ export default async function Home() {
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/LimitedAvailability",
-      description: "Free forever for the first 100 churches (early-adopter offer). Paid plans will follow.",
+      description: "Free for now. Paid plans are coming. The first 100 places, which stay free for life, are taken.",
     },
     url: "https://stageflo.app/",
     downloadUrl: [latestMacArm64DownloadUrl, latestMacX64DownloadUrl, latestWindowsDownloadUrl],
@@ -157,7 +157,7 @@ export default async function Home() {
       {
         "@type": "Question",
         name: "Is StageFlo free?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes, for the first 100 churches, and they keep it free for life, with no subscription, no locked features and no account needed for core use. Paid plans for other churches will follow." },
+        acceptedAnswer: { "@type": "Answer", text: "Yes, for now, with no locked features and no account needed for core use. Paid plans are coming. The first 100 places, which stay free for life, are taken." },
       },
       {
         "@type": "Question",
@@ -225,7 +225,7 @@ export default async function Home() {
         <section className={styles.hero} id="home">
           <div>
             <h1>Worship slides in every language your church sings</h1>
-            <p>Free forever for the first 100 churches</p>
+            <p>Free for now. Paid plans are coming.</p>
             <div className={styles.actions}>
               <GatedDownloadLink
                 className="button button-primary"

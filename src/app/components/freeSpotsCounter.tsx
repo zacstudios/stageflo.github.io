@@ -27,7 +27,7 @@ function getEndpointUrl() {
 
 const ENDPOINT_URL = getEndpointUrl();
 const FETCH_TIMEOUT_MS = 8000;
-const FALLBACK_COPY = "The first 100 churches keep StageFlo free for life";
+const FALLBACK_COPY = "StageFlo is free for now. Paid plans are coming.";
 
 export default function FreeSpotsCounter() {
   const [spots, setSpots] = useState<SpotsData | null>(null);
@@ -71,7 +71,7 @@ export default function FreeSpotsCounter() {
   const copy = !spots
     ? FALLBACK_COPY
     : spots.soldOut
-      ? "All 100 free-forever places are taken. Paid plans are coming."
+      ? "The 100 free-for-life places are taken, but StageFlo is still free for now."
       : `${spots.remaining} of ${spots.total} free-forever places left`;
 
   return (
