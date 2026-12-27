@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Sora, IBM_Plex_Mono } from "next/font/google";
+import "@fontsource-variable/sora";
+import "@fontsource-variable/noto-sans-malayalam";
+import "@fontsource-variable/noto-sans-devanagari";
+import "@fontsource-variable/noto-sans-tamil";
+import "@fontsource-variable/noto-sans-telugu";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stageflo.app/"),
@@ -80,7 +75,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${sora.variable} ${plexMono.variable}`}>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"

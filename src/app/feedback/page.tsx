@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import FeedbackForm from "../components/feedbackForm";
 import TopNav from "../components/topNav";
+import ZacLogo from "../components/zacLogo";
 
 export const metadata: Metadata = {
   title: "StageFlo Feedback and Bug Reports",
@@ -115,14 +115,8 @@ export default function Feedback() {
 
       <footer>
         <div className="footer-company">
-          <Image
-            src="/brand/zac-studios-logo.png"
-            alt="Zac Studios"
-            width={150}
-            height={46}
-            className="company-logo"
-          />
-          <p>StageFlo by Zac Studios.</p>
+          <ZacLogo />
+          <p>StageFlo by Zac Studios</p>
         </div>
         <small>
           <a href="https://github.com/zacstudios/Stageflo.app" target="_blank" rel="noopener noreferrer">GitHub</a>

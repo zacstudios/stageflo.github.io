@@ -27,7 +27,7 @@ function getEndpointUrl() {
 
 const ENDPOINT_URL = getEndpointUrl();
 const FETCH_TIMEOUT_MS = 8000;
-const FALLBACK_COPY = "Free forever for the first 100 churches — early adopters keep it free for life.";
+const FALLBACK_COPY = "The first 100 churches keep StageFlo free for life";
 
 export default function FreeSpotsCounter() {
   const [spots, setSpots] = useState<SpotsData | null>(null);
@@ -68,16 +68,20 @@ export default function FreeSpotsCounter() {
     };
   }, []);
 
-  let copy = FALLBACK_COPY;
-  if (spots) {
-    copy = spots.soldOut
-      ? "All 100 free-forever spots are claimed. Paid plans coming soon."
-      : `${spots.claimed} of ${spots.total} free-forever spots claimed — ${spots.remaining} left.`;
-  }
+  const copy = !spots
+    ? FALLBACK_COPY
+    : spots.soldOut
+      ? "All 100 free-forever places are taken. Paid plans are coming."
+      : `${spots.remaining} of ${spots.total} free-forever places left`;
 
   return (
-    <p className="free-spots-counter" aria-live="polite">
-      {copy}
-    </p>
+    <div className="free-spots">
+      <p aria-live="polite">{copy}</p>
+      {spots && spots.total > 0 ? (
+        <div className="free-spots-track" aria-hidden="true">
+          <span style={{ transform: `scaleX(${Math.min(1, spots.claimed / spots.total)})` }} />
+        </div>
+      ) : null}
+    </div>
   );
 }

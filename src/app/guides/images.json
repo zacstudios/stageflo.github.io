@@ -1,10 +1,26 @@
 {
+  "backups/1-open": {
+    "width": 203,
+    "height": 234
+  },
+  "backups/2-library-backup": {
+    "width": 974,
+    "height": 118
+  },
+  "backups/3-portable": {
+    "width": 974,
+    "height": 118
+  },
+  "backups/4-import": {
+    "width": 974,
+    "height": 117
+  },
   "bible/1-search": {
     "width": 2880,
     "height": 1760
   },
   "bible/2-add-to-plan": {
-    "width": 750,
+    "width": 746,
     "height": 410
   },
   "bible/3-paste-list": {
@@ -15,8 +31,24 @@
     "width": 976,
     "height": 508
   },
+  "hotkeys/1-open": {
+    "width": 841,
+    "height": 289
+  },
+  "hotkeys/2-add": {
+    "width": 920,
+    "height": 91
+  },
+  "hotkeys/3-press": {
+    "width": 920,
+    "height": 93
+  },
+  "hotkeys/4-saved": {
+    "width": 920,
+    "height": 91
+  },
   "livestream-look/1-new-look": {
-    "width": 371,
+    "width": 372,
     "height": 210
   },
   "livestream-look/2-templates": {
@@ -37,11 +69,11 @@
   },
   "lower-third/1-style": {
     "width": 974,
-    "height": 197
+    "height": 196
   },
   "lower-third/2-static-link": {
-    "width": 940,
-    "height": 87
+    "width": 974,
+    "height": 104
   },
   "lower-third/3-keying": {
     "width": 1004,
@@ -88,7 +120,7 @@
     "height": 148
   },
   "sections/2-section-menu": {
-    "width": 490,
+    "width": 486,
     "height": 512
   },
   "sections/3-planned-time": {
@@ -116,7 +148,7 @@
     "height": 346
   },
   "set-up-screens/4-apply": {
-    "width": 319,
+    "width": 318,
     "height": 68
   },
   "set-up-screens/5-your-setup": {
@@ -135,13 +167,37 @@
     "width": 1696,
     "height": 208
   },
+  "slide-editor/1-new-slide": {
+    "width": 380,
+    "height": 334
+  },
+  "slide-editor/2-name": {
+    "width": 980,
+    "height": 104
+  },
+  "slide-editor/3-add-text": {
+    "width": 928,
+    "height": 240
+  },
+  "slide-editor/4-type": {
+    "width": 2880,
+    "height": 1760
+  },
+  "slide-editor/5-save": {
+    "width": 980,
+    "height": 104
+  },
+  "slide-editor/6-add-to-plan": {
+    "width": 806,
+    "height": 104
+  },
   "songs/1-add-song": {
     "width": 624,
     "height": 212
   },
   "songs/2-song-pack": {
     "width": 972,
-    "height": 140
+    "height": 141
   },
   "songs/3-openlyrics": {
     "width": 972,
@@ -161,15 +217,15 @@
   },
   "stage-layout/4-choose": {
     "width": 966,
-    "height": 132
+    "height": 131
   },
   "standby/1-standby-background": {
     "width": 972,
-    "height": 106
+    "height": 105
   },
   "standby/2-visualizer": {
     "width": 972,
-    "height": 437
+    "height": 439
   },
   "standby/3-check-cleared": {
     "width": 962,
@@ -181,7 +237,7 @@
   },
   "sunday-template/2-menu": {
     "width": 592,
-    "height": 420
+    "height": 388
   },
   "sunday-template/3-name": {
     "width": 848,
@@ -193,7 +249,7 @@
   },
   "sunday-template/5-start-with": {
     "width": 720,
-    "height": 860
+    "height": 864
   },
   "sunday-template/6-result": {
     "width": 1514,
@@ -224,11 +280,39 @@
     "height": 356
   },
   "timers/3-timer": {
-    "width": 648,
+    "width": 644,
     "height": 582
   },
   "timers/4-stage-message": {
-    "width": 768,
-    "height": 566
+    "width": 832,
+    "height": 568
+  },
+  "voice-to-verse/1-microphone": {
+    "width": 656,
+    "height": 692
+  },
+  "voice-to-verse/2-languages": {
+    "width": 832,
+    "height": 452
+  },
+  "voice-to-verse/3-start": {
+    "width": 832,
+    "height": 376
+  },
+  "voice-to-verse/4-heard": {
+    "width": 832,
+    "height": 782
+  },
+  "voice-to-verse/5-send-live": {
+    "width": 796,
+    "height": 340
+  },
+  "voice-to-verse/6-on-screen": {
+    "width": 2880,
+    "height": 1760
+  },
+  "voice-to-verse/7-maybe": {
+    "width": 656,
+    "height": 800
   }
 }

@@ -8,17 +8,6 @@ const stage = { width: 2560, height: 1440 } as const;
 
 /** Visuals for topics that do not already have a dedicated figure later in their section. */
 export const sectionVisuals: Record<string, SectionVisual> = {
-  "whats-new": {
-    src: "/screenshots/docs/workspace.png",
-    alt: "StageFlo 2.1.82 workspace showing the plan, slides, library and output preview.",
-    caption: "The 2.1.82 workspace brings the plan, content and live output together.",
-    ...desktop,
-    markers: [
-      { x: 17, y: 27, label: "Find songs, Bibles and media in the library" },
-      { x: 48, y: 66, label: "Organise the service into plan sections" },
-      { x: 82, y: 28, label: "Check the audience preview before going live" },
-    ],
-  },
   "set-up-screens": {
     src: "/screenshots/docs/settings-screens.png",
     alt: "StageFlo Outputs settings with setup cards and the Audience output controls.",
@@ -197,29 +186,6 @@ export const sectionVisuals: Record<string, SectionVisual> = {
       { x: 16, y: 30, label: "Content is in the library" },
       { x: 48, y: 70, label: "The running order is in the plan" },
       { x: 82, y: 30, label: "The audience preview is correct" },
-    ],
-  },
-  updates: {
-    src: "/screenshots/operator-workspace.png",
-    alt: "StageFlo operator workspace where update status appears along the bottom.",
-    caption: "StageFlo reports update progress in the status bar without interrupting a service.",
-    ...desktop,
-    markers: [{ x: 50, y: 96, label: "Check update status here" }],
-  },
-  "installation-troubleshooting": {
-    src: "/screenshots/docs/workspace.png",
-    alt: "StageFlo running successfully after installation.",
-    caption: "When StageFlo opens to this workspace, installation is complete.",
-    ...desktop,
-  },
-  troubleshooting: {
-    src: "/screenshots/docs/settings-backup.png",
-    alt: "StageFlo Backup settings used to inspect and recover the active library.",
-    caption: "Start from the affected Settings page; Backup helps recover library and media issues.",
-    ...settings,
-    markers: [
-      { x: 31, y: 30, label: "Confirm the active library location" },
-      { x: 66, y: 69, label: "Use backup and recovery actions when needed" },
     ],
   },
 };

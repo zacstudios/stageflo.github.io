@@ -20,7 +20,13 @@
   "dependencies": {
     "next": "16.2.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.0",
+    "@fontsource-variable/noto-sans-malayalam": "^6.0.0",
+    "@fontsource-variable/noto-sans-tamil": "^6.0.0",
+    "@fontsource-variable/noto-sans-telugu": "^6.0.0",
+    "@fontsource-variable/sora": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",

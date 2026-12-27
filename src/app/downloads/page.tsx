@@ -73,39 +73,15 @@ export default async function DownloadsPage() {
 
       <main className="page-main">
         <section className="hero downloads-hero" id="top">
-          <p className="eyebrow">Downloads</p>
-          <h1>Download StageFlo Worship Presentation Software</h1>
-          <p className="lead">
-            Get the free StageFlo desktop app for macOS or Windows. Use it to run worship
-            lyrics, Bible verses, media, projector output, stage display, and OBS lower-thirds
-            for multilingual, multicultural, and international church services.
-          </p>
-          <div className="cta-row">
-            <a className="button button-primary" href="#desktop">
-              Choose Desktop Installer
-            </a>
-            <a className="button button-secondary" href="#resources">
-              Browse Resource XMLs
-            </a>
-          </div>
-        </section>
+          <h1>Download StageFlo</h1>
+          <p className="lead">Worship presentation software for Mac and Windows, free for the first 100 churches.</p>
+          </section>
 
         <section className="section-block" id="desktop">
-          <div className="section-head">
-            <h2>Desktop installers for multilingual church presentation teams</h2>
-            <p>
-              Use the installer button for first-time setup on your platform. StageFlo is free
-              worship software for churches, multilingual worship teams, and live-service operators.
-            </p>
-          </div>
           <div className="install-grid downloads-platform-grid">
             <article className="install-card reveal download-feature-card">
-              <p className="downloads-card-tag">macOS</p>
-              <h3>macOS Build</h3>
-              <p>
-                Pick the build that matches your Mac&apos;s chip for the latest stable desktop build with
-                English, Malayalam, Hindi, Tamil, Telugu, and other bilingual worship slides.
-              </p>
+              <h2>Mac</h2>
+              <p>Apple menu, then About This Mac, shows which chip you have.</p>
               <div className="cta-row downloads-card-actions">
                 <GatedDownloadLink
                   className="button button-primary"
@@ -127,12 +103,8 @@ export default async function DownloadsPage() {
             </article>
 
             <article className="install-card reveal download-feature-card">
-              <p className="downloads-card-tag">Windows</p>
-              <h3>Windows Setup Installer</h3>
-              <p>
-                Best for first-time installs on Windows presentation PCs used for multilingual worship slides,
-                Bible readings, stage display, and livestream lower-thirds.
-              </p>
+              <h2>Windows</h2>
+              <p>Windows 10 or 11.</p>
               <div className="cta-row downloads-card-actions">
                 <GatedDownloadLink
                   className="button button-primary"
@@ -140,7 +112,7 @@ export default async function DownloadsPage() {
                   source="desktop"
                   formTitle="Download StageFlo for Windows"
                 >
-                  Get Windows Installer
+                  Windows installer
                 </GatedDownloadLink>
               </div>
             </article>
@@ -149,10 +121,7 @@ export default async function DownloadsPage() {
 
         <section className="install section-block" id="resources">
           <div className="section-head">
-            <h2>Resource Downloads</h2>
-            <p>
-              Import-ready XML resources for songs and Bible workflows, kept visually aligned with the rest of the site.
-            </p>
+            <h2>Songs and Bibles to import</h2>
           </div>
           <div className="install-grid">
             {resourceDownloadCards.map((card) => (
@@ -169,8 +138,7 @@ export default async function DownloadsPage() {
       </main>
 
       <footer>
-        <p>StageFlo Downloads</p>
-        <small>Desktop installers, resources, and direct recovery paths.</small>
+        <p>StageFlo by Zac Studios</p>
         <small>
           <Link href="/privacy/">Privacy Policy</Link>
           {" • "}

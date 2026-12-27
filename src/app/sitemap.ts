@@ -16,17 +16,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${BASE_URL}/docs/introduction/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: `${BASE_URL}/guides/`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...["whats-new", "fix-a-problem", "all-settings"].map((page) => ({
+      url: `${BASE_URL}/guides/${page}/`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...guides.map((guide) => ({
       url: `${BASE_URL}/guides/${guide.slug}/`,
       lastModified: now,

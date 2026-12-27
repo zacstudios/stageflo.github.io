@@ -12,7 +12,6 @@ import { useState } from "react";
 const SITE_LINKS = [
   { label: "Features", href: "/#features" },
   { label: "Guides", href: "/guides/" },
-  { label: "Docs", href: "/docs/introduction/" },
   { label: "Supporters", href: "/supporters/" },
   { label: "Feedback", href: "/feedback/" },
 ] as const;
@@ -20,7 +19,7 @@ const SITE_LINKS = [
 const DOWNLOAD_HREF = "/downloads/";
 
 type TopNavProps = {
-  /** The name beside the logo, such as "StageFlo Docs" in the docs. */
+  /** The name beside the logo, such as "StageFlo Guides" in the guides. */
   brandLabel: string;
   brandHref?: string;
 };
@@ -39,27 +38,25 @@ export default function TopNav({ brandLabel, brandHref = "/" }: TopNavProps) {
   const isCurrent = (href: string) => {
     if (href.includes("#")) return false;
     const target = normalise(href);
-    // Docs covers every docs page, not only the introduction.
-    const section = target.startsWith("/docs") ? "/docs" : target;
-    return pathname === section || pathname.startsWith(`${section}/`);
+    return pathname === target || pathname.startsWith(`${target}/`);
   };
   const downloadCurrent = isCurrent(DOWNLOAD_HREF);
 
   return (
-    <header className="top-nav">
+    <header
+      className="top-nav"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closeMenu();
+      }}
+    >
       <Link className="brand" href={brandHref} aria-label="StageFlo home" onClick={closeMenu}>
         <Image
           src="/stageflo-icon.png"
           alt="StageFlo"
           width={30}
           height={30}
-          style={{
-            borderRadius: "0.55rem",
-            background: "rgba(124, 58, 237, 0.35)",
-            boxShadow: "0 0 0 1.5px rgba(196, 181, 253, 0.5), 0 2px 10px rgba(124, 58, 237, 0.4)",
-          }}
         />
-        {/* "StageFlo Docs": the section's name hides on small phones, where the menu shows it. */}
+        {/* "StageFlo Guides": the section's name hides on small phones, where the menu shows it. */}
         <span>
           {brandLabel.startsWith("StageFlo ") ? (
             <>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 type GatedDownloadLinkProps = {
@@ -36,7 +36,7 @@ function getEndpointUrl() {
 }
 
 const ENDPOINT_URL = getEndpointUrl();
-const INSTALLATION_TROUBLESHOOTING_URL = "/docs/introduction/#installation-troubleshooting";
+const INSTALLATION_TROUBLESHOOTING_URL = "/guides/fix-a-problem/#installation-troubleshooting";
 
 async function wait(ms: number) {
   await new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -58,6 +58,7 @@ export default function GatedDownloadLink({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
+  const dialog = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -72,14 +73,29 @@ export default function GatedDownloadLink({
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !dialog.current) return;
+      // Keep Tab inside the dialog.
+      const stops = Array.from(
+        dialog.current.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input:not(:disabled)"),
+      ).filter((stop) => stop.tabIndex >= 0);
+      const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
+      if (document.activeElement === edge || !dialog.current.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? stops[stops.length - 1] : stops[0])?.focus();
       }
     };
+
+    const opener = document.activeElement;
+    (dialog.current?.querySelector<HTMLElement>("#download-name") ?? dialog.current?.querySelector("button"))?.focus();
 
     window.addEventListener("keydown", handleEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
+      if (opener instanceof HTMLElement) opener.focus();
     };
   }, [isOpen]);
 
@@ -190,6 +206,7 @@ export default function GatedDownloadLink({
         ? createPortal(
         <div className="download-gate-overlay" role="presentation" onClick={resetAndClose}>
           <section
+            ref={dialog}
             className="download-gate-modal"
             role="dialog"
             aria-modal="true"

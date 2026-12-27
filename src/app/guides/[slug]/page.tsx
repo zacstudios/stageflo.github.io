@@ -4,8 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import TopNav from "../../components/topNav";
 import { guideBySlug, guides } from "../guides";
+import GuidePlayer, { type Box } from "../guidePlayer";
 import images from "../images.json";
 import RichText from "../richText";
+import spots from "../spots.json";
 import styles from "../guides.module.css";
 
 // Only the guides listed in guides.ts exist; others are a 404.
@@ -33,6 +35,7 @@ export async function generateMetadata({
 }
 
 const sizes = images as Record<string, { width: number; height: number }>;
+const marks = spots as unknown as Record<string, { boxes: Box[]; kind: "tap" | "look" }>;
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -60,6 +63,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </p>
         </header>
 
+        <GuidePlayer
+          title={guide.title}
+          steps={guide.steps.map((step) => {
+            const name = `${guide.slug}/${step.image}`;
+            return {
+              title: step.title,
+              src: `/guides/${name}.png`,
+              ...(sizes[name] ?? { width: 1200, height: 800 }),
+              boxes: marks[name]?.boxes ?? [],
+              kind: marks[name]?.kind ?? "look",
+            };
+          })}
+        />
+
         {guide.before ? (
           <section className={styles.before}>
             <h2>{guide.before.title}</h2>
@@ -73,6 +90,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         ) : null}
 
+        <h2 className={styles.follow}>Follow along</h2>
         <ol className={styles.steps}>
           {guide.steps.map((step) => {
             const size = sizes[`${guide.slug}/${step.image}`] ?? { width: 1200, height: 800 };

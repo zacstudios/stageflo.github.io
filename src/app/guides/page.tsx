@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TopNav from "../components/topNav";
 import { GUIDE_GROUPS, guides } from "./guides";
+import spots from "./spots.json";
 import styles from "./guides.module.css";
 
 export const metadata: Metadata = {
@@ -17,6 +18,14 @@ export const metadata: Metadata = {
   },
 };
 
+const marks = spots as unknown as Record<string, { boxes: number[][] }>;
+
+/** Which part of the picture the small cover shows: the highlighted one. */
+const coverFocus = (name: string) => {
+  const box = marks[name]?.boxes[0];
+  return box ? `${(box[0] + box[2]) / 2}% ${(box[1] + box[3]) / 2}%` : undefined;
+};
+
 export default function GuidesPage() {
   return (
     <div className="site-shell">
@@ -28,9 +37,13 @@ export default function GuidesPage() {
           <span className={styles.where}>StageFlo · Guides</span>
           <h1 className={styles.title}>Step by step</h1>
           <p className={styles.lede}>
-            Short guides for the things a church does every week, each with a picture of every step
-            from StageFlo. For every setting in detail, see the <Link href="/docs/introduction/">docs</Link>.
+            Watch each one play, then follow along.
           </p>
+          <div className={styles.more}>
+            <Link className="button button-secondary" href="/guides/fix-a-problem/">Fix a problem</Link>
+            <Link className="button button-secondary" href="/guides/whats-new/">What&rsquo;s new</Link>
+            <Link className="button button-secondary" href="/guides/all-settings/">All settings</Link>
+          </div>
         </header>
 
         {GUIDE_GROUPS.map((group) => (
@@ -44,7 +57,7 @@ export default function GuidesPage() {
                     <Link key={guide.slug} href={`/guides/${guide.slug}/`} className={styles.card}>
                       {/* A small picture from one of the guide's steps. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/guides/${guide.slug}/${guide.cover}.png`} alt="" loading="lazy" />
+                      <img src={`/guides/${guide.slug}/${guide.cover}.png`} alt="" loading="lazy" style={{ objectPosition: coverFocus(`${guide.slug}/${guide.cover}`) }} />
                       <div>
                         <h3>{guide.title}</h3>
                         <p>{guide.summary}</p>

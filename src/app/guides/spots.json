@@ -1,0 +1,889 @@
+{
+ "backups/1-open": {
+  "boxes": [
+   [
+    2.5,
+    71.4,
+    91.1,
+    91.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "backups/2-library-backup": {
+  "boxes": [
+   [
+    76.9,
+    47.5,
+    96.7,
+    87.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "backups/3-portable": {
+  "boxes": [
+   [
+    71.6,
+    47.5,
+    96.8,
+    87.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "backups/4-import": {
+  "boxes": [
+   [
+    83.8,
+    48.7,
+    96.8,
+    87.2
+   ]
+  ],
+  "kind": "tap"
+ },
+ "bible/1-search": {
+  "boxes": [
+   [
+    2.1,
+    12.6,
+    12.8,
+    15.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "bible/2-add-to-plan": {
+  "boxes": [
+   [
+    35.7,
+    40.5,
+    63.9,
+    59.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "bible/3-paste-list": {
+  "boxes": [
+   [
+    43.3,
+    40.4,
+    56.5,
+    59.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "bible/4-paste-dialog": {
+  "boxes": [
+   [
+    7,
+    32,
+    92,
+    65
+   ]
+  ],
+  "kind": "look"
+ },
+ "hotkeys/1-open": {
+  "boxes": [
+   [
+    0.6,
+    78.2,
+    22.0,
+    94.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "hotkeys/2-add": {
+  "boxes": [
+   [
+    91,
+    18,
+    98,
+    88
+   ]
+  ],
+  "kind": "tap"
+ },
+ "hotkeys/3-press": {
+  "boxes": [
+   [
+    84.3,
+    31.2,
+    97.4,
+    73.1
+   ]
+  ],
+  "kind": "tap"
+ },
+ "hotkeys/4-saved": {
+  "boxes": [
+   [
+    83.6,
+    34.1,
+    94.0,
+    72.5
+   ]
+  ],
+  "kind": "look"
+ },
+ "livestream-look/1-new-look": {
+  "boxes": [
+   [
+    36.3,
+    39.5,
+    63.7,
+    60.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "livestream-look/2-templates": {
+  "boxes": [
+   [
+    3.6,
+    14.3,
+    26.7,
+    42.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "livestream-look/3-the-look": {
+  "boxes": [
+   [
+    36,
+    31,
+    80,
+    67
+   ]
+  ],
+  "kind": "look"
+ },
+ "livestream-look/4-ndi-settings": {
+  "boxes": [
+   [
+    46.5,
+    40.7,
+    85.8,
+    58.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "livestream-look/5-look-on-ndi": {
+  "boxes": [
+   [
+    76.7,
+    62.9,
+    89.0,
+    89.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "lower-third/1-style": {
+  "boxes": [
+   [
+    81,
+    28,
+    97,
+    54
+   ]
+  ],
+  "kind": "tap"
+ },
+ "lower-third/2-static-link": {
+  "boxes": [
+   [
+    85,
+    52,
+    97,
+    88
+   ]
+  ],
+  "kind": "tap"
+ },
+ "lower-third/3-keying": {
+  "boxes": [
+   [
+    1,
+    22,
+    99,
+    88
+   ]
+  ],
+  "kind": "look"
+ },
+ "music-director/1-pin": {
+  "boxes": [
+   [
+    75.5,
+    31.7,
+    89.8,
+    66.7
+   ]
+  ],
+  "kind": "tap"
+ },
+ "music-director/2-enter-pin": {
+  "boxes": [
+   [
+    10.0,
+    45.6,
+    89.9,
+    52.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "music-director/3-chart": {
+  "boxes": [
+   [
+    2,
+    77,
+    98,
+    86
+   ]
+  ],
+  "kind": "look"
+ },
+ "run-service/1-double-click": {
+  "boxes": [
+   [
+    10.5,
+    53.6,
+    89.7,
+    85.7
+   ]
+  ],
+  "kind": "tap"
+ },
+ "run-service/2-live": {
+  "boxes": [
+   [
+    78,
+    12,
+    99,
+    44
+   ]
+  ],
+  "kind": "look"
+ },
+ "run-service/3-next-item": {
+  "boxes": [
+   [
+    27.3,
+    29.5,
+    72.7,
+    52.3
+   ]
+  ],
+  "kind": "look"
+ },
+ "run-service/4-focus": {
+  "boxes": [
+   [
+    88.7,
+    18.9,
+    94.1,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "run-service/5-section-timer": {
+  "boxes": [
+   [
+    6.3,
+    14.1,
+    98.1,
+    85.9
+   ]
+  ],
+  "kind": "look"
+ },
+ "run-service/6-stage-link": {
+  "boxes": [
+   [
+    1,
+    1,
+    44,
+    12
+   ]
+  ],
+  "kind": "look"
+ },
+ "sections/1-add-section": {
+  "boxes": [
+   [
+    70.7,
+    18.9,
+    85.6,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sections/2-section-menu": {
+  "boxes": [
+   [
+    5.8,
+    81.8,
+    94.0,
+    99.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sections/3-planned-time": {
+  "boxes": [
+   [
+    71.5,
+    69.1,
+    92.8,
+    88.2
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sections/4-add-to-plan": {
+  "boxes": [
+   [
+    19.8,
+    87.8,
+    77.0,
+    94.1
+   ],
+   [
+    21.0,
+    12.5,
+    28.3,
+    16.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sections/5-result": {
+  "boxes": [
+   [
+    1.5,
+    61.0,
+    98.4,
+    82.8
+   ]
+  ],
+  "kind": "look"
+ },
+ "set-up-screens/1-identify": {
+  "boxes": [
+   [
+    83.3,
+    8.0,
+    98.2,
+    33.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "set-up-screens/2-add-screen": {
+  "boxes": [
+   [
+    86.3,
+    71.8,
+    98.5,
+    91.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "set-up-screens/3-add-screen-sheet": {
+  "boxes": [
+   [
+    24.2,
+    33.8,
+    38.1,
+    46.2
+   ],
+   [
+    7.1,
+    53.8,
+    92.7,
+    66.2
+   ]
+  ],
+  "kind": "tap"
+ },
+ "set-up-screens/4-apply": {
+  "boxes": [
+   [
+    71.1,
+    19.1,
+    95.3,
+    79.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "set-up-screens/5-your-setup": {
+  "boxes": [
+   [
+    21,
+    30,
+    40,
+    88
+   ]
+  ],
+  "kind": "look"
+ },
+ "share-plan/1-export": {
+  "boxes": [
+   [
+    48.6,
+    18.9,
+    54.0,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "share-plan/2-import": {
+  "boxes": [
+   [
+    44.4,
+    18.9,
+    49.8,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "share-plan/3-message": {
+  "boxes": [
+   [
+    1.5,
+    57.7,
+    98.4,
+    86.5
+   ]
+  ],
+  "kind": "look"
+ },
+ "slide-editor/1-new-slide": {
+  "boxes": [
+   [
+    46.8,
+    44.3,
+    67.6,
+    68.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "slide-editor/2-name": {
+  "boxes": [
+   [
+    55.2,
+    0.0,
+    97.1,
+    74.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "slide-editor/3-add-text": {
+  "boxes": [
+   [
+    7.1,
+    27.5,
+    20.4,
+    72.1
+   ]
+  ],
+  "kind": "tap"
+ },
+ "slide-editor/4-type": {
+  "boxes": [
+   [
+    37,
+    44,
+    53,
+    56
+   ]
+  ],
+  "kind": "look"
+ },
+ "slide-editor/5-save": {
+  "boxes": [
+   [
+    29.3,
+    0.0,
+    49.8,
+    74.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "slide-editor/6-add-to-plan": {
+  "boxes": [
+   [
+    67.9,
+    0.0,
+    96.4,
+    74.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "songs/1-add-song": {
+  "boxes": [
+   [
+    76.6,
+    31.1,
+    89.3,
+    68.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "songs/2-song-pack": {
+  "boxes": [
+   [
+    2.6,
+    55.3,
+    27.4,
+    90.1
+   ]
+  ],
+  "kind": "tap"
+ },
+ "songs/3-openlyrics": {
+  "boxes": [
+   [
+    85.0,
+    26.7,
+    96.8,
+    71.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "stage-layout/1-new-layout": {
+  "boxes": [
+   [
+    38.7,
+    39.5,
+    60.8,
+    60.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "stage-layout/2-name": {
+  "boxes": [
+   [
+    1.3,
+    7.0,
+    53.2,
+    32.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "stage-layout/3-chords": {
+  "boxes": [
+   [
+    92,
+    54,
+    99,
+    61
+   ]
+  ],
+  "kind": "tap"
+ },
+ "stage-layout/4-choose": {
+  "boxes": [
+   [
+    62.5,
+    59.5,
+    75.6,
+    88.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "standby/1-standby-background": {
+  "boxes": [
+   [
+    87.3,
+    30.5,
+    96.8,
+    68.6
+   ]
+  ],
+  "kind": "tap"
+ },
+ "standby/2-visualizer": {
+  "boxes": [
+   [
+    2,
+    32,
+    95,
+    53
+   ]
+  ],
+  "kind": "look"
+ },
+ "standby/3-check-cleared": {
+  "boxes": [
+   [
+    90.2,
+    4.3,
+    98.1,
+    13.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/1-templates-button": {
+  "boxes": [
+   [
+    93.0,
+    18.9,
+    98.4,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/2-menu": {
+  "boxes": [
+   [
+    4.7,
+    24.0,
+    95.1,
+    61.1
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/3-name": {
+  "boxes": [
+   [
+    63.4,
+    73.7,
+    92.8,
+    89.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/4-new-plan": {
+  "boxes": [
+   [
+    34.2,
+    18.9,
+    39.6,
+    80.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/5-start-with": {
+  "boxes": [
+   [
+    9.4,
+    61.1,
+    90.4,
+    72.8
+   ],
+   [
+    67.8,
+    81.2,
+    90.4,
+    91.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "sunday-template/6-result": {
+  "boxes": [
+   [
+    1,
+    27,
+    42,
+    90
+   ]
+  ],
+  "kind": "look"
+ },
+ "team-phones/1-scan-to-join": {
+  "boxes": [
+   [
+    22.7,
+    32.5,
+    31.6,
+    39.4
+   ]
+  ],
+  "kind": "look"
+ },
+ "team-phones/2-stage-link-pin": {
+  "boxes": [
+   [
+    80.0,
+    62.1,
+    96.9,
+    90.2
+   ]
+  ],
+  "kind": "look"
+ },
+ "team-phones/3-phone-home": {
+  "boxes": [
+   [
+    4,
+    16,
+    96,
+    30
+   ]
+  ],
+  "kind": "tap"
+ },
+ "team-phones/4-stage-link": {
+  "boxes": [
+   [
+    2,
+    11,
+    98,
+    44
+   ]
+  ],
+  "kind": "look"
+ },
+ "timers/1-add-timer": {
+  "boxes": [
+   [
+    85.4,
+    37.3,
+    95.4,
+    62.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "timers/2-kind": {
+  "boxes": [
+   [
+    6.4,
+    7.9,
+    93.4,
+    34.6
+   ]
+  ],
+  "kind": "look"
+ },
+ "timers/3-timer": {
+  "boxes": [
+   [
+    8,
+    39,
+    17,
+    48
+   ]
+  ],
+  "kind": "tap"
+ },
+ "timers/4-stage-message": {
+  "boxes": [
+   [
+    67.8,
+    75.0,
+    95.6,
+    90.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "voice-to-verse/1-microphone": {
+  "boxes": [
+   [
+    64.9,
+    3.8,
+    77.6,
+    15.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "voice-to-verse/2-languages": {
+  "boxes": [
+   [
+    6.2,
+    27.7,
+    43.9,
+    40.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "voice-to-verse/3-start": {
+  "boxes": [
+   [
+    6.2,
+    49.5,
+    37.9,
+    72.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "voice-to-verse/4-heard": {
+  "boxes": [
+   [
+    3,
+    52,
+    97,
+    92
+   ]
+  ],
+  "kind": "look"
+ },
+ "voice-to-verse/5-send-live": {
+  "boxes": [
+   [
+    67.7,
+    59.4,
+    93.8,
+    85.3
+   ]
+  ],
+  "kind": "tap"
+ },
+ "voice-to-verse/6-on-screen": {
+  "boxes": [
+   [
+    78,
+    8,
+    99,
+    52
+   ]
+  ],
+  "kind": "look"
+ },
+ "voice-to-verse/7-maybe": {
+  "boxes": [
+   [
+    5,
+    54,
+    95,
+    93
+   ]
+  ],
+  "kind": "look"
+ }
+}

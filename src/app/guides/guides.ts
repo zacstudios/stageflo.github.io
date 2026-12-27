@@ -28,6 +28,7 @@ export type Guide = {
 };
 
 export const GUIDE_GROUPS = [
+  "The sermon",
   "Screens and looks",
   "Plans and services",
   "The team on their phones",
@@ -37,6 +38,61 @@ export const GUIDE_GROUPS = [
 export type GuideGroup = (typeof GUIDE_GROUPS)[number];
 
 export const guides: Guide[] = [
+  // ── The sermon ──
+  {
+    slug: "voice-to-verse",
+    cover: "4-heard",
+    group: "The sermon",
+    title: "Let StageFlo find the verses",
+    summary: "It listens to the sermon and lists the verses. You choose what goes on screen.",
+    where: "StageFlo · Preview panel",
+    lede: "StageFlo hears the preacher name or read a verse and has it ready for you. The sound never leaves the computer, and nothing goes on the screens by itself.",
+    steps: [
+      {
+        title: "Click the microphone",
+        text: "It’s at the top of the preview panel, beside quick text and stage message.",
+        image: "1-microphone",
+        alt: "The preview panel with the microphone button circled",
+      },
+      {
+        title: "Tick the languages",
+        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone beside them.",
+        image: "2-languages",
+        alt: "The Voice to Verse box with Malayalam and English circled",
+        tip: "The first time, StageFlo downloads one file for each language. After that it works without the internet.",
+      },
+      {
+        title: "Click Start listening",
+        text: "Leave it on through the sermon. You can close the box and StageFlo keeps listening.",
+        image: "3-start",
+        alt: "The Start listening button circled",
+      },
+      {
+        title: "Verses appear as they’re spoken",
+        text: "The words StageFlo hears show in the box, with each verse under them. **Named** means the preacher said the reference; **Quoted** means they read the words.",
+        image: "4-heard",
+        alt: "The Voice to Verse box showing John 3:16 after hearing it named",
+      },
+      {
+        title: "Click Send live",
+        text: "**Send live** puts the verse on the screens. **Preview** lets you look at it first.",
+        image: "5-send-live",
+        alt: "A heard verse with the Send live button circled",
+      },
+      {
+        title: "The verse is on the screens",
+        text: "It uses your usual Bible look. Press **→** for the next verse.",
+        image: "6-on-screen",
+        alt: "StageFlo with John 3:16 live on the screens",
+      },
+      {
+        title: "Stories come up as Maybe",
+        text: "When the preacher tells a well-known story, such as David and Goliath, StageFlo suggests where it’s told and marks it **Maybe**. The list stays under **Heard verses** in the preview panel, and on the phone remote.",
+        image: "7-maybe",
+        alt: "Heard verses with John 3:16 and a David and Goliath suggestion marked Maybe",
+      },
+    ],
+  },
   // ── Screens and looks ──
   {
     slug: "set-up-screens",
@@ -376,6 +432,88 @@ export const guides: Guide[] = [
     ],
   },
 
+  {
+    slug: "slide-editor",
+    cover: "4-type",
+    group: "Plans and services",
+    title: "Make your own slide",
+    summary: "A welcome slide, a notice or sermon points, saved for any service.",
+    where: "StageFlo · Slides tab",
+    lede: "Custom slides hold anything that isn’t a song or a verse. Make one once and use it in any plan.",
+    steps: [
+      {
+        title: "Click + in the Slides tab",
+        text: "Open the **Slides** tab in the library, then click **+**.",
+        image: "1-new-slide",
+        alt: "The Slides tab with the new slide button circled",
+      },
+      {
+        title: "Give it a name",
+        text: "Type a name you’ll recognise later, such as **Welcome**.",
+        image: "2-name",
+        alt: "The slide name box circled",
+      },
+      {
+        title: "Add some text",
+        text: "Click **Text** in the bar under the slide. The same bar adds timers, shapes, pictures, videos and web pages.",
+        image: "3-add-text",
+        alt: "The add bar with Text circled",
+      },
+      {
+        title: "Type your words",
+        text: "Double-click the text to change it, and drag it where you want it. Size, colour and effects are on the right.",
+        image: "4-type",
+        alt: "The slide editor with a Welcome text on the slide",
+      },
+      {
+        title: "Click Save Slide",
+        text: "Your slide is kept in the **Slides** tab. **Undo** is beside it if something goes wrong.",
+        image: "5-save",
+        alt: "The Save Slide button circled",
+      },
+      {
+        title: "Add it to your plan",
+        text: "Click **Add to Plan…** and choose the plan. Drag it to the right place in the running order afterwards.",
+        image: "6-add-to-plan",
+        alt: "The Add to Plan button circled",
+      },
+    ],
+  },
+  {
+    slug: "hotkeys",
+    cover: "3-press",
+    group: "Plans and services",
+    title: "Choose your own keys",
+    summary: "Set the keys for next, black, clear and more, to suit your keyboard or clicker.",
+    where: "StageFlo · Settings → Hotkeys",
+    lede: "StageFlo comes with keys for everything you do live. Change any of them, or add a second key for the same thing.",
+    steps: [
+      {
+        title: "Open Settings → Hotkeys",
+        text: "Every action is listed with its keys. The switch at the top turns all of them off.",
+        image: "1-open",
+        alt: "Settings with Hotkeys circled",
+      },
+      {
+        title: "Click + beside an action",
+        text: "Here it’s **Close Outputs**, which has no key to begin with.",
+        image: "2-add",
+        alt: "The Close Outputs row with the add button circled",
+      },
+      {
+        title: "Press the keys you want",
+        text: "One key or a combination, such as **Shift+X**. With a clicker, press its button.",
+        image: "3-press",
+        alt: "The Close Outputs row waiting for a key, circled",
+      },
+      {
+        title: "It’s saved straight away",
+        text: "Click the **×** on a key to remove it. **Reset** at the top brings back the original keys.",
+        image: "4-saved",
+        alt: "The new Shift+X key circled",
+      },
+    ],
+  },
   // ── The team ──
   {
     slug: "team-phones",
@@ -466,10 +604,10 @@ export const guides: Guide[] = [
         alt: "The Lower Third style selection",
       },
       {
-        title: "Copy the Static link",
-        text: "Under **Browser source URLs**, copy the **Static** link. In OBS, add a **Browser** source and paste it. It follows the style you choose, so you only do this once.",
+        title: "Copy the lower third link",
+        text: "Under **Lower third links**, click **Copy link**. In OBS, add a **Browser** source and paste it. It follows the style you choose, so you only do this once.",
         image: "2-static-link",
-        alt: "The static lower third link circled",
+        alt: "The lower third link circled",
       },
       {
         title: "Set the background for keying",
@@ -583,6 +721,42 @@ export const guides: Guide[] = [
         image: "3-openlyrics",
         alt: "The OpenLyrics Import button circled",
         tip: "**On duplicate title** in the same page chooses whether a song you already have is skipped, replaced or merged.",
+      },
+    ],
+  },
+  {
+    slug: "backups",
+    cover: "2-library-backup",
+    group: "Your library",
+    title: "Back up your library",
+    summary: "Keep a copy of your songs, plans and slides, or move them to a new computer.",
+    where: "StageFlo · Settings → Backup & Restore",
+    lede: "A backup is one file with your whole library. Save one now and then to a USB stick or a shared folder.",
+    steps: [
+      {
+        title: "Open Settings → Backup & Restore",
+        text: "It’s the last page in the list.",
+        image: "1-open",
+        alt: "Settings with Backup & Restore circled",
+      },
+      {
+        title: "Export a library backup",
+        text: "This saves your plans, songs, Bibles, slides and settings. Picture and video files aren’t in it.",
+        image: "2-library-backup",
+        alt: "The Export Library Backup button circled",
+      },
+      {
+        title: "Moving to another computer? Export a portable one",
+        text: "A **portable** backup also holds your pictures, videos, backgrounds and overlays, so the file is bigger.",
+        image: "3-portable",
+        alt: "The Export Portable Library Backup button circled",
+      },
+      {
+        title: "On the other computer, click Import File",
+        text: "Choose the backup file. The same button opens a single plan someone has shared with you.",
+        image: "4-import",
+        alt: "The Import File button circled",
+        tip: "To share just one service, see Move a plan to another computer.",
       },
     ],
   },

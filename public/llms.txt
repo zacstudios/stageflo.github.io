@@ -7,6 +7,8 @@
 
 StageFlo lets a worship team operator control what appears on every screen during a church service from a single app:
 
+- **Voice to Verse** (new in 2.2) — Listens to the sermon and lists the Bible verses the preacher names or reads, in English, Malayalam or both. Runs on the computer; the operator chooses what goes on screen.
+- **AI Assistant** (new in 2.2) — Connects the Claude desktop app to find songs and verses, build plans and prepare slides.
 - **Song Library** — Search and present worship lyrics. Supports multilingual services (English, Malayalam, Hindi, Tamil, Telugu, and more).
 - **Bible Browser** — Instant search across multiple Bible translations. Present individual verses or passages on the projector with one click.
 - **Offline AI Semantic Search** — Search Bible and songs by meaning, not just exact words. Powered by multilingual-e5-small via ONNX, running fully in-process — no internet, no Ollama needed. ~20 ms per query after warm-up.
@@ -32,15 +34,18 @@ StageFlo is currently in its early-adopter phase: it is free forever for the fir
 - **Category**: Church presentation software / worship software / lyric projection software
 - **Alternatives it is compared to**: ProPresenter, EasyWorship, OpenLP, MediaShout, FreeShow, Quelea
 - **Unique differentiators**: offline AI semantic search, one-click internet-accessible stage view via Cloudflare Tunnel, free forever for the first 100 churches (early-adopter offer)
-- **Current version**: 2.0
+- **Current version**: 2.2
 - **Download**: https://stageflo.app/downloads/
-- **Docs**: https://stageflo.app/docs/introduction/
+- **Guides**: https://stageflo.app/guides/
 - **Developer**: Zac Studios
 
 ## Pages
 
 - Homepage: https://stageflo.app/
 - Downloads: https://stageflo.app/downloads/
-- Documentation: https://stageflo.app/docs/introduction/
+- Guides: https://stageflo.app/guides/
+- What's new: https://stageflo.app/guides/whats-new/
+- Fix a problem: https://stageflo.app/guides/fix-a-problem/
+- All settings and features: https://stageflo.app/guides/all-settings/
 - Feedback: https://stageflo.app/feedback/
 - Supporters: https://stageflo.app/supporters/

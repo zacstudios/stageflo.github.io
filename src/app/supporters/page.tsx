@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import StripePricingTable from "../components/stripePricingTable";
 import TopNav from "../components/topNav";
+import ZacLogo from "../components/zacLogo";
 
 const ONE_TIME_SUPPORT_URL = "https://buy.stripe.com/5kQ14n1NM56kf7F8PC0Fi02";
 
@@ -92,19 +92,13 @@ export default function SupportersPage() {
 
       <footer>
         <div className="footer-company">
-          <Image
-            src="/brand/zac-studios-logo.png"
-            alt="Zac Studios"
-            width={150}
-            height={46}
-            className="company-logo"
-          />
-          <p>StageFlo by Zac Studios.</p>
+          <ZacLogo />
+          <p>StageFlo by Zac Studios</p>
         </div>
         <small>
           <Link href="/feedback/">Feedback</Link>
           {" · "}
-          <Link href="/docs/introduction/">Docs</Link>
+          <Link href="/guides/">Guides</Link>
           {" · "}
           <a href="https://github.com/zacstudios/Stageflo.app" target="_blank" rel="noopener noreferrer">
             GitHub
