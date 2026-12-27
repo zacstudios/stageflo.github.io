@@ -293,15 +293,15 @@
   },
   "voice-to-verse/2-languages": {
     "width": 832,
-    "height": 452
+    "height": 596
   },
   "voice-to-verse/3-start": {
     "width": 832,
-    "height": 376
+    "height": 596
   },
   "voice-to-verse/4-heard": {
     "width": 832,
-    "height": 782
+    "height": 1162
   },
   "voice-to-verse/5-send-live": {
     "width": 796,

@@ -4,6 +4,22 @@ import type { ReactNode } from "react";
 /** Newest first. Add a release at the top. */
 export const releases: { version: string; notes: ReactNode }[] = [
   {
+    version: "2.2.2",
+    notes: (
+      <>
+            <ul>
+              <li><strong>See what is on the screens</strong> — while you preview something else, a green line in the preview panel says what everyone is looking at. Editing something you are only previewing never puts it on the screens.</li>
+              <li><strong>Voice to verse shows both languages</strong> — with Malayalam and English both ticked, the box shows the words heard in each, on their own lines.</li>
+              <li><strong>New versions of a PowerPoint</strong> — import the file again under the same name and choose <strong>Replace</strong>: your service plans use the new slides. Slides keep their own shape, such as 4:3, and hidden slides are left out. See <Link href="/guides/all-settings/#slide-editor">Custom slides</Link>.</li>
+              <li><strong>Better song search</strong> — songs found online keep their verses and choruses apart, AI search is faster, and when the words are only in the lyrics, StageFlo shows you where.</li>
+              <li><strong>Slide editor</strong> — arrow keys move the selected text, picture or timer, and undo works more reliably.</li>
+              <li><strong>Escape</strong> closes an open right-click menu instead of clearing the screens.</li>
+              <li><strong>Less in the way</strong> — the menus hold only what is useful, and cross references and Word study have left the preview panel. For Word study, right-click a verse.</li>
+            </ul>
+      </>
+    ),
+  },
+  {
     version: "2.2.1",
     notes: (
       <>

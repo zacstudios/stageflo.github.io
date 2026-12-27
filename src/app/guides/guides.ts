@@ -56,7 +56,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Tick the languages",
-        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone beside them.",
+        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone below them.",
         image: "2-languages",
         alt: "The Voice to Verse box with Malayalam and English circled",
         tip: "The first time, StageFlo downloads one file for each language. After that it works without the internet.",
@@ -69,7 +69,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Verses appear as they’re spoken",
-        text: "The words StageFlo hears show in the box, with each verse under them. **Named** means the preacher said the reference; **Quoted** means they read the words.",
+        text: "The words StageFlo hears show in the box, on a line for each language you ticked, with each verse under them. **Named** means the preacher said the reference; **Quoted** means they read the words.",
         image: "4-heard",
         alt: "The Voice to Verse box showing John 3:16 after hearing it named",
         tip: "When the preacher says only “verse 22”, StageFlo offers it from the chapter being preached. **Heard verses** shows which one, such as **Following Psalms 22**. If it’s the wrong chapter, press the **X** beside it.",

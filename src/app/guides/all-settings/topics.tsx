@@ -63,6 +63,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Standby</strong> — Black or Clear keeps the audience screen open; the Go Live button shows a blue Standby outline. Click it to go live again, or with nothing selected, to turn the screens off.</li>
               <li><strong>Go Live with nothing selected</strong> — opens the audience, stage and center stage screens on standby, ready for the first item. The <strong>Stage</strong> button turns just the stage screen on or off.</li>
               <li><strong>Preview first</strong> — clicking a song or passage opens it in the preview; nothing reaches the audience until you go live.</li>
+              <li><strong>What is on the screens</strong> — while you preview something else, a green line above the preview, such as <strong>On the screens: Amazing grace</strong>, says what everyone is looking at.</li>
+              <li><strong>Escape</strong> — clears the screens, but only when nothing is open in front. With a menu or box open, it closes that first.</li>
             </ul>
             <div className={styles.callout}>
               Output Lock quick keys: <strong>Cmd+L</strong> to lock, <strong>Cmd+R</strong> to restore.
@@ -353,7 +355,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <Figure
               src="/screenshots/docs/bible.png"
               alt="John 3 in the Bible panel with NKJV and MALTR side by side, and the chapter in the slide preview in three versions."
-              caption="A wide Bible panel shows your versions in columns. The slide preview holds the chapter, with cross references under the audience preview."
+              caption="A wide Bible panel shows your versions in columns. The slide preview holds the chapter."
               width={2880}
               height={1760}
             />
@@ -385,7 +387,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               src="/screenshots/docs/word-study.png"
               alt="Word study for John 3:16 with loved selected: ἀγαπάω, agapáō, to love, with Preview, Show, Stage and Add to plan."
               caption="Word study on John 3:16: the NKJV verse above the KJV&apos;s words, and ἀγαπάω with its meaning and the verses that use it."
-              width={2880}
+              width={2230}
               height={1760}
             />
             <Figure
@@ -467,6 +469,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <ul>
               <li><strong>New custom slide</strong> — start a blank slide and design it in the editor.</li>
               <li><strong>Import a presentation</strong> — bring in PowerPoint <em>as editable text layers</em> to change the words in StageFlo, or PowerPoint or PDF <em>with visual fidelity</em> to keep each slide exactly as designed.</li>
+              <li><strong>Import a new version</strong> — import a file with the same name and StageFlo asks what to do. <strong>Replace</strong> puts the new slides in place of the old ones, also in your service plans; changes you made to those slides in StageFlo are lost. <strong>Import as New</strong> keeps both.</li>
+              <li><strong>Hidden slides</strong> — slides hidden in PowerPoint are left out.</li>
               <li><strong>Decks</strong> — load a whole imported deck into the preview, or add the whole deck or a single slide to the plan.</li>
             </ul>
             <h3>The Editor</h3>
@@ -476,7 +480,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </p>
             <ul>
               <li><strong>Add</strong> — text layers, shapes, pictures and videos (from the library or a file), an embedded web page, or a countdown timer.</li>
-              <li><strong>Arrange</strong> — drag to move and resize, rotate, bring forward or send back, and use the grid to line things up. The arrow buttons nudge a layer.</li>
+              <li><strong>Arrange</strong> — drag to move and resize, rotate, bring forward or send back, and use the grid to line things up. The arrow buttons and your keyboard&apos;s arrow keys nudge the selected layer.</li>
               <li><strong>Text</strong> — font, size, colour, bold and italic, for a whole layer or a selection.</li>
               <li><strong>Every slide in the set</strong> — copy a layer&apos;s position, its text style, or a slide&apos;s media to every slide of the song, passage or deck in one click.</li>
               <li><strong>Reset</strong> — put a song or Bible layer back where StageFlo first placed it.</li>
