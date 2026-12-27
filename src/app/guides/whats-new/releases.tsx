@@ -4,6 +4,20 @@ import type { ReactNode } from "react";
 /** Newest first. Add a release at the top. */
 export const releases: { version: string; notes: ReactNode }[] = [
   {
+    version: "2.2.1",
+    notes: (
+      <>
+            <ul>
+              <li><strong>Follows the sermon&apos;s main passage</strong> — when the preacher says only &ldquo;verse 22&rdquo;, StageFlo offers it from the chapter being preached, even long after that chapter was read. A line such as <strong>Following Psalms 22</strong> shows which chapter that is. If it&apos;s the wrong one, press the <strong>X</strong>.</li>
+              <li><strong>More passages found in Malayalam sermons</strong> — StageFlo understands more of the ways Psalms, Acts, Corinthians, Thessalonians and other books are heard, and more English beside Malayalam, such as &ldquo;verses one till twenty&rdquo;.</li>
+              <li><strong>English stays on beside Malayalam</strong> — it no longer turns off as soon as listening starts. If the computer can&apos;t keep up with two languages, English rests for a few minutes and is then tried again.</li>
+              <li><strong>Sermon mode reads the English too</strong> — with both languages ticked, the optional cloud AI gets the words heard in both. More text is sent, so it can cost a little more. The sound is still never sent.</li>
+              <li><strong>Clearer microphone messages</strong> — a microphone that isn&apos;t connected is shown as not connected, with what is likely wrong. See <Link href="/guides/fix-a-problem/#microphone">Fix a problem</Link>.</li>
+            </ul>
+      </>
+    ),
+  },
+  {
     version: "2.2.0",
     notes: (
       <>

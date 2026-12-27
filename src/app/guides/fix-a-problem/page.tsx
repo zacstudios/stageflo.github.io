@@ -70,6 +70,17 @@ export default function FixAProblemPage() {
           </section>
           <section data-group className={styles.group}>
             <h2>Getting ready for the service</h2>
+            <TopicCard id="microphone" title="StageFlo can’t hear the sermon">
+            <ol>
+              <li>Check that the microphone or sound desk is plugged in and turned on.</li>
+              <li>Click the microphone at the top of the preview panel and look at the chosen microphone. If it says <strong>not connected</strong>, plug it back in or choose another one.</li>
+              <li>Choose the sound desk by its name. <strong>System default</strong> uses whatever the computer has chosen, which may be a webcam or a phone.</li>
+              <li>If it still won&apos;t start, close other programs that use the microphone, and check that your computer&apos;s privacy settings let StageFlo use it.</li>
+            </ol>
+            </TopicCard>
+            <TopicCard title="StageFlo stops listening in English">
+              <p>Update to 2.2.1 or later: older versions could turn English off as soon as listening started. If the computer can&apos;t keep up with two languages, English rests for a few minutes and is then tried again. Keep a laptop plugged in, and close programs you don&apos;t need.</p>
+            </TopicCard>
             <TopicCard title="The remote page doesn’t load on a phone">
               <p>Confirm app and device are on the same local network, or switch to Public Link mode in Remote settings.</p>
             </TopicCard>

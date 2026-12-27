@@ -72,6 +72,7 @@ export const guides: Guide[] = [
         text: "The words StageFlo hears show in the box, with each verse under them. **Named** means the preacher said the reference; **Quoted** means they read the words.",
         image: "4-heard",
         alt: "The Voice to Verse box showing John 3:16 after hearing it named",
+        tip: "When the preacher says only “verse 22”, StageFlo offers it from the chapter being preached. **Heard verses** shows which one, such as **Following Psalms 22**. If it’s the wrong chapter, press the **X** beside it.",
       },
       {
         title: "Click Send live",
