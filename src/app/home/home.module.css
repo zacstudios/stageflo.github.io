@@ -288,7 +288,7 @@
 
 @media (max-width: 640px) {
   .hero > div > .actions { gap: 0.75rem; }
-  .actions > a { flex: 1; width: auto; padding: 0 0.5rem; font-size: 0.8125rem; }
+  .actions > * { flex: 1; width: auto; padding: 0 0.5rem; font-size: 0.8125rem; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .phones figure:nth-child(2) { grid-column: 1 / -1; order: -1; }
   .phones .lead .phone { aspect-ratio: 9 / 13; }
@@ -307,7 +307,7 @@
 }
 @keyframes settle { from { opacity: 0.2; transform: translateY(48px) scale(0.97); } }
 @keyframes lift { from { opacity: 0.2; transform: perspective(1200px) rotateX(18deg) scale(0.92); } }
-@media (max-width: 640px) { .download .actions > a { flex: none; width: 100%; font-size: 0.95rem; } }
+@media (max-width: 640px) { .download .actions > * { flex: none; width: 100%; font-size: 0.95rem; } }
 @media (max-width: 640px) {
   .section, .download { margin-top: 4.25rem; }
   .section > h2 { margin-bottom: 1.75rem; }
@@ -316,5 +316,5 @@
 }
 @media (max-width: 400px) {
   .hero > div > .actions { flex-direction: column; }
-  .actions > a { flex: none; width: 100%; font-size: 0.95rem; }
+  .actions > * { flex: none; width: 100%; font-size: 0.95rem; }
 }

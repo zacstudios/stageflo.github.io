@@ -190,17 +190,15 @@ export default function GatedDownloadLink({
 
   return (
     <>
-      <a
-        href={href}
+      {/* A button, not a link: right-clicking a link to the file would skip the form. */}
+      <button
+        type="button"
         className={className ?? "download-gate-inline-link"}
         aria-haspopup="dialog"
-        onClick={(event) => {
-          event.preventDefault();
-          setIsOpen(true);
-        }}
+        onClick={() => setIsOpen(true)}
       >
         {children}
-      </a>
+      </button>
 
       {isOpen && isMounted
         ? createPortal(
