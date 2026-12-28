@@ -57,7 +57,7 @@ export default function PrivacyPage() {
             <li>whether your phone link over the internet is on, its web address, and any connection error</li>
           </ul>
           <p>
-            If something in StageFlo crashes or fails, it sends an error report with the same ID and the technical details of the error, which can include file names. We use these reports to see which versions are in use and fix problems.
+            If something in StageFlo crashes or fails, it sends an error report with the same ID and the technical details of the error, which can include file names. We use these reports to see which versions are in use and fix problems. You can turn each of them off in Settings → Advanced → What StageFlo reports.
           </p>
         </section>
         <section className="card">
@@ -67,12 +67,21 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section className="card">
-          <h3>Sermon mode and cloud AI</h3>
+          <h3>Cloud AI during the sermon</h3>
           <p>
-            This is optional. It works only after you add your own key from Anthropic (Claude), OpenAI or Google (Gemini), and it is off each time StageFlo opens. While it is on, the words of the sermon, never the sound, go straight from your computer to the company you chose, under that company’s own privacy terms. Sermons can include people’s personal stories, so think about that before turning it on.
+            This is optional. It works only after you add your own key from Anthropic (Claude), OpenAI or Google (Gemini), and you turn on its switch, which then stays on until you turn it off. While it is on, the words of the sermon, never the sound, go straight from your computer to the company you chose, under that company’s own privacy terms. StageFlo tries to send only the sermon and leaves out the singing and most prayer, but a prayer during the sermon or a long announcement can still be sent. Sermons can include people’s personal stories, so think about that before turning it on.
           </p>
           <p>
-            “See what is sent” in StageFlo shows the exact words. They are not saved to a file. Your key is stored encrypted on your computer and is not included in backups.
+            “See what is sent” in StageFlo shows the exact words. That list is gone when StageFlo closes. Your key is stored encrypted on your computer and is not included in backups.
+          </p>
+        </section>
+        <section className="card">
+          <h3>Service summaries and heard verses</h3>
+          <p>
+            The songs and Bible verses of each service are kept on your computer for 3 months, 1 year or forever, as you choose, and you can delete each one. If you ask StageFlo to add the main points, the words of the sermon go to the AI company you chose, as above.
+          </p>
+          <p>
+            The words of the sermon are saved on your computer only so that a crash does not lose them, and are deleted during the following night, or the next time StageFlo opens after that. The list of heard verses, with a few of the words around each one, is kept for up to 12 hours.
           </p>
         </section>
         <section className="card">
@@ -84,7 +93,7 @@ export default function PrivacyPage() {
         <section className="card">
           <h3>Phones and online searches</h3>
           <p>
-            Phones on your own network connect directly to your computer. The phone link over the internet passes through Cloudflare and has its own stageflo.app address. Anyone with that address can open its pages, so set PINs for the pages you want to protect.
+            Phones on your own network connect directly to your computer. The phone link over the internet passes through Cloudflare and has its own stageflo.app address. Over the internet, every page asks for its PIN. You can turn the link off in Settings → Phones.
           </p>
           <p>
             When you search for lyrics online, your search words go to the lyrics websites. StageFlo also contacts GitHub and our website to check for updates.

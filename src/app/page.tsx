@@ -172,7 +172,7 @@ export default async function Home() {
       {
         "@type": "Question",
         name: "How does Voice to verse work?",
-        acceptedAnswer: { "@type": "Answer", text: "StageFlo listens through a microphone and lists the verses the preacher names or reads, in English, Malayalam or both. You choose what to show. If you add your own Claude, OpenAI or Gemini key, Sermon mode can also suggest verses said in the preacher's own words. That is off by default, sends the words but never the sound, and the AI company charges you for use." },
+        acceptedAnswer: { "@type": "Answer", text: "StageFlo listens through a microphone and lists the verses the preacher names, reads or retells, in English, Malayalam or both. You choose what to show. If you add your own Claude, OpenAI or Gemini key, cloud AI can find more of the verses said in the preacher's own words. That is off until you turn it on, sends the words but never the sound, and the AI company charges you for use." },
       },
       {
         "@type": "Question",

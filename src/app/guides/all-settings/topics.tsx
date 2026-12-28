@@ -17,12 +17,12 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
           <>
             <ol>
               <li>Install StageFlo from the downloads page and launch the app.</li>
-              <li>In Settings → Songs, import a song pack or add songs manually.</li>
-              <li>In Settings → Bible, download or import a translation.</li>
-              <li>Open Settings → Outputs, click <strong>Identify screens</strong>, add your audience and stage screens with <strong>Add Screen…</strong>, and press <strong>Apply</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
+              <li>In Settings → Songs &amp; Bible, import a song pack or add songs manually.</li>
+              <li>In Settings → Songs &amp; Bible, download or import a translation.</li>
+              <li>Open Settings → Screens, click <strong>Identify screens</strong>, add your audience and stage screens with <strong>Add Screen…</strong>, and press <strong>Apply</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
               <li>Make a plan from the <strong>Sunday Service</strong> template and add 2–3 songs and one scripture passage to its sections.</li>
-              <li>Choose a library folder in Settings → Backup &amp; Restore if you want the same library available on another PC.</li>
-              <li>Open Settings → Remote and scan <strong>Scan to join</strong> on a phone; pick the stage link for the singer view.</li>
+              <li>Choose a library folder in Settings → Backup if you want the same library available on another PC.</li>
+              <li>Open Settings → Phones and scan <strong>Scan to join</strong> on a phone; pick the stage link for the singer view.</li>
               <li>Practice Next/Previous with the hotkeys or the phone remote before going live.</li>
             </ol>
           </>
@@ -35,7 +35,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
           <>
             <p>Most teams use this sequence every week:</p>
             <ol>
-              <li>Set up your screens once in <strong>Settings → Outputs</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
+              <li>Set up your screens once in <strong>Settings → Screens</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
               <li>Start the week&apos;s plan from your order-of-service template and fill each section with songs, scriptures, media, and custom slides. See <a href="#plan-workflow">How to: Plan a Service</a>.</li>
               <li>Prepare the scripture: pick your version set, paste the sermon&apos;s references, and bookmark or word-study the key verses.</li>
               <li>Style text and backgrounds in the editor, or give an output its own look.</li>
@@ -63,6 +63,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Standby</strong> — Black or Clear keeps the audience screen open; the Go Live button shows a blue Standby outline. Click it to go live again, or with nothing selected, to turn the screens off.</li>
               <li><strong>Go Live with nothing selected</strong> — opens the audience, stage and center stage screens on standby, ready for the first item. The <strong>Stage</strong> button turns just the stage screen on or off.</li>
               <li><strong>Preview first</strong> — clicking a song or passage opens it in the preview; nothing reaches the audience until you go live.</li>
+              <li><strong>Undo</strong> — a plan item, a heard verse or a stage layout you remove can be brought back with <strong>Undo</strong>.</li>
               <li><strong>What is on the screens</strong> — while you preview something else, a green line above the preview, such as <strong>On the screens: Amazing grace</strong>, says what everyone is looking at.</li>
               <li><strong>Escape</strong> — clears the screens, but only when nothing is open in front. With a menu or box open, it closes that first.</li>
             </ul>
@@ -173,7 +174,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </p>
             <ul>
               <li><strong>Stage timers</strong> — click <strong>+</strong> under <strong>Timers</strong> in the preview panel and choose <strong>Countdown</strong> (a set length, such as 30 minutes), <strong>Countdown to Time</strong> (until a time of day, such as 10:30), <strong>Elapsed Time</strong> (counts up), or <strong>Clock</strong>. They show on the stage display.</li>
-              <li><strong>Run them</strong> — start, stop and reset each timer from its row. Open a row to rename it, set its time, and turn on <strong>Allows Overrun</strong> to keep counting past zero so you can see how far over you are.</li>
+              <li><strong>Run them</strong> — the main timer and what is up next are always in sight; the arrow opens the rest. Start, stop and reset each timer from its row. A plain number means minutes. Timers come back if StageFlo restarts on the same day. Open a row to rename it, set its time, and turn on <strong>Allows Overrun</strong> to keep counting past zero so you can see how far over you are.</li>
               <li><strong>On a slide</strong> — in the slide editor, add a countdown timer to a slide, such as a welcome screen that counts down to the start. Style it like text and place it anywhere; it shows on the audience screen with that slide. While that slide is open, its timer is listed under <strong>Custom Slide Timers</strong> in the preview panel, with the same controls.</li>
               <li><strong>Section timers</strong> — a plan section with a planned time has its own clock while the service is in it, at the top of the Timers panel with Pause, Restart and ±1 minute. <strong>Show on</strong> chooses Stage, Audience or both. See <a href="#plan-workflow">How to: Plan a Service</a>.</li>
               <li><strong>Hide or show</strong> — press <strong>Shift+K</strong> to hide the timer layer on the outputs and again to bring it back.</li>
@@ -275,7 +276,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <article className={styles.quickCard}>
                 <h3>Where Chords Show</h3>
                 <p>
-                  Chords can show on Stage Display and Remote confidence views when Settings → Display →
+                  Chords can show on Stage Display and Remote confidence views when Settings → Looks →
                   Stage Display → Show Chords is enabled. Projector and lower-third outputs show clean lyrics.
                 </p>
               </article>
@@ -292,7 +293,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         title: "Song settings",
         body: (
           <>
-            <p>Import, export, and manage your song database. Found in Settings → Songs.</p>
+            <p>Import, export, and manage your song database. Found in Settings → Songs &amp; Bible.</p>
             <ul>
               <li><strong>Song Pack</strong> — Import a pre-built song pack (OpenLyrics XML format) to populate your library instantly. Language packs for Malayalam, Tamil, Hindi, and others are available.</li>
               <li><strong>Import Songs</strong> — Import individual songs or bulk XML files from your file system.</li>
@@ -308,8 +309,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <Figure
               src="/screenshots/docs/settings-songs.png"
-              alt="Settings, Songs: library updates, duplicate handling, and OpenLyrics import and export."
-              caption="Settings → Songs."
+              alt="Settings, Songs &amp; Bible: library updates, duplicate handling, and OpenLyrics import and export."
+              caption="Settings → Songs &amp; Bible."
               width={1920}
               height={1400}
             />
@@ -338,7 +339,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <ul>
               <li><strong>Parallel versions</strong> — up to two versions go on the screens with your main one. In <strong>Filters</strong>, turn on more installed Bibles to read in the list; those never appear on the outputs. When the panel is wide, versions sit side by side in columns.</li>
               <li><strong>Version sets</strong> — save the versions you use together from the <strong>Sets</strong> button above the search box, and switch between them in one click.</li>
-              <li><strong>Previews</strong> — rest the pointer on a verse number to read the verse, its other versions and its top cross references. Click a cross reference to open it.</li>
+              <li><strong>Previews</strong> — rest the pointer on a verse number to read the verse and its other versions. Right-click a verse for its cross references and Word study.</li>
               <li><strong>Next chapter</strong> — use the arrows beside the chapter name, or press → again at the end of a chapter to carry on into the next one. A plan passage carries on with its next verse first.</li>
               <li><strong>Grid or list</strong> — one switch moves books, chapters and verses between a grid and a list. Recently used books and chapters are marked.</li>
               <li><strong>Book names</strong> — in <strong>Filters</strong>, turn on <strong>Book names in Malayalam</strong> (or Hindi or Telugu) to show book names, and the reference on screen, in your main version&apos;s language.</li>
@@ -369,7 +370,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
           <>
             <p>
               Word study shows the Greek or Hebrew word behind each word of the King James Version, using
-              Strong&apos;s numbers. Turn it on in Settings → Bible or from the Word study window; it adds
+              Strong&apos;s numbers. Turn it on in Settings → Songs &amp; Bible or from the Word study window; it adds
               about 40&nbsp;MB to the library and works offline.
             </p>
             <ul>
@@ -411,7 +412,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Manage Bible translations used in presentations. Found in Settings → Bible.
+              Manage Bible translations used in presentations. Found in Settings → Songs &amp; Bible.
             </p>
             <ul>
               <li><strong>Download a Translation</strong> — Browse available translations, select a version, and download it directly into StageFlo. No external files needed.</li>
@@ -424,6 +425,47 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               For multilingual services, install multiple translations. You can switch the active Bible
               while building slides without leaving the app.
             </div>
+          </>
+        ),
+      },
+      {
+        id: "listening",
+        title: "Listening, cloud AI and the service summary",
+        body: (
+          <>
+            <div className={styles.callout}>
+              Step by step, with pictures:{" "}
+              <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.
+            </div>
+            <p>
+              Languages, the microphone and cloud AI are set up once in{" "}
+              <strong>Settings → AI &amp; Listening</strong>. During the service everything is under{" "}
+              <strong>Heard verses</strong> in the preview panel.
+            </p>
+            <ul>
+              <li><strong>Microphone</strong> — turns listening on and off, and fills up when there is sound. <strong>Start listening when StageFlo opens</strong> does it for you.</li>
+              <li><strong>Live words</strong> — the small arrow shows what StageFlo is hearing.</li>
+              <li><strong>Maybe</strong> — a guess from a Bible story or a verse said in the preacher&apos;s own words. Read it before you send it.</li>
+              <li><strong>Remove</strong> and <strong>Clear</strong> — take verses off the list; <strong>Undo</strong> brings them back. The list also comes back after a restart, for up to 12 hours.</li>
+            </ul>
+            <h3>Cloud AI During the Sermon</h3>
+            <p>
+              Optional. With your own key from Claude, OpenAI or Gemini, StageFlo finds more verses that are said in
+              the preacher&apos;s own words. The switch stays as you leave it, also after a restart, and the cloud
+              button beside the heard verses is the same switch. While it is on, the words of the sermon, never the
+              sound, go to that company, which charges your account. StageFlo notices the preaching by itself and
+              leaves out the singing and most prayer. A prayer in the middle of the sermon, or a long announcement,
+              can still be sent, so turn it off if something is private. <strong>See what is sent</strong> shows the
+              exact words.
+            </p>
+            <h3>Service Summary</h3>
+            <p>
+              After the service, click <strong>Service summary</strong> above the heard verses. The page lists the
+              songs and Bible verses that were on the screens; verses that were only heard can be added. Correct it,
+              then copy it or save it as a PDF. With a cloud AI key, <strong>Add main points</strong> sends the words
+              of the sermon to the company you chose and writes the main points. Summaries are kept for 3 months, 1
+              year or forever: choose in Settings. The words of the sermon are deleted by the next morning.
+            </p>
           </>
         ),
       },
@@ -441,10 +483,11 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Multilingual support</strong> — works across English, Malayalam, Hindi, Tamil, Telugu, and more.</li>
               <li><strong>Fully offline</strong> — semantic model runs locally in-app; no cloud dependency during service.</li>
               <li><strong>Bible + songs</strong> — results can include both scripture and song matches in one workflow.</li>
+              <li><strong>Malayalam verses</strong> — turn on <strong>Search Malayalam verses by meaning</strong> to search a Malayalam Bible this way too. It downloads about 135&nbsp;MB once.</li>
               <li><strong>Keyword fallback</strong> — Bible and song search indexes are rebuilt in the background so title, lyric, and scripture searches stay fast.</li>
             </ul>
             <div className={styles.callout}>
-              Turn AI search on in Settings → Search. If keyword search returns nothing, open the AI tab in
+              Turn AI search on in Settings → AI &amp; Listening. If keyword search returns nothing, open the AI tab in
               the Song Library and search by topic, mood, story, or theme.
             </div>
           </>
@@ -469,6 +512,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <ul>
               <li><strong>New custom slide</strong> — start a blank slide and design it in the editor.</li>
               <li><strong>Import a presentation</strong> — bring in PowerPoint <em>as editable text layers</em> to change the words in StageFlo, or PowerPoint or PDF <em>with visual fidelity</em> to keep each slide exactly as designed.</li>
+              <li><strong>Follow the file</strong> — click the link button on an imported deck, <strong>Choose the file…</strong>, and changes to the PowerPoint or PDF come in by themselves, also from someone else through OneDrive, and in your plans. A new version waits while the slides are on the screens. If you changed the slides in StageFlo, it asks before replacing them.</li>
               <li><strong>Import a new version</strong> — import a file with the same name and StageFlo asks what to do. <strong>Replace</strong> puts the new slides in place of the old ones, also in your service plans; changes you made to those slides in StageFlo are lost. <strong>Import as New</strong> keeps both.</li>
               <li><strong>Hidden slides</strong> — slides hidden in PowerPoint are left out.</li>
               <li><strong>Decks</strong> — load a whole imported deck into the preview, or add the whole deck or a single slide to the plan.</li>
@@ -654,7 +698,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <p>
               Do this once for your room, before the first service. Everything is in{" "}
-              <strong>Settings → Outputs</strong>. An <strong>output</strong> is what a group of people sees:
+              <strong>Settings → Screens</strong>. An <strong>output</strong> is what a group of people sees:
             </p>
             <ul>
               <li><strong>Audience</strong> — the main screens for the congregation.</li>
@@ -669,7 +713,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Choose how the screens are used</strong> when an output has two or more: <strong>Only the selected screen</strong> (press <strong>Show here</strong> on the one to use; it then says <strong>Showing</strong>), <strong>Same picture</strong> on all of them, <strong>One wide picture</strong> across them, or <strong>Edge blend</strong> for overlapping projectors. With Same picture, One wide picture and Edge blend, the <strong>↑ ↓</strong> arrows on each screen&apos;s row set their order, left to right.</li>
               <li><strong>Pick a look</strong> in the output&apos;s <strong>Look</strong> section (or <strong>Layout</strong> for Stage, <strong>Style</strong> for Lower Third), and what it shows <strong>When cleared</strong>, such as a picture or a moving visualizer.</li>
               <li><strong>Fit the picture</strong> under <strong>Adjustments</strong>: <strong>Output Scale</strong>, overlap for edge blending, a <strong>Color</strong> overlay to match projectors, and <strong>Corner Pin</strong> for a projector at an angle. <strong>Test Pattern</strong>, under <strong>Tools</strong>, puts bars or a grid on every output to line them up.</li>
-              <li><strong>Press Apply.</strong> Changes on the Outputs page wait until you do; the top of the page says <strong>Changes not applied</strong> until then, so nothing jumps between screens while you set up.</li>
+              <li><strong>Press Apply.</strong> Changes on the Screens page wait until you do; the top of the page says <strong>Changes not applied</strong> until then, so nothing jumps between screens while you set up.</li>
             </ol>
             <p>
               The <strong>Your setup</strong>{" "}cards at the top show each output at a glance: on or off, its screens and
@@ -714,7 +758,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Everything about where each output goes, on one page per output. Found in Settings → Outputs. For a
+              Everything about where each output goes, on one page per output. Found in Settings → Screens. For a
               first setup, follow <a href="#set-up-screens">How to: Set Up Your Screens</a>.
             </p>
             <div className={styles.quickGrid}>
@@ -744,13 +788,13 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               </article>
             </div>
             <div className={styles.callout}>
-              Changes on the Outputs page wait for <strong>Apply</strong>; the top of the page says <strong>Changes not
+              Changes on the Screens page wait for <strong>Apply</strong>; the top of the page says <strong>Changes not
               applied</strong> until you press it. <strong>Refresh</strong> looks again for connected screens.
             </div>
             <Figure
               src="/screenshots/docs/settings-screens.png"
-              alt="Settings, Outputs: Your setup cards for Audience, Stage, Lower Third and Center Stage, and the Audience output's screens."
-              caption="Settings → Outputs. The yellow note appears when two outputs share one screen."
+              alt="Settings, Screens: Your setup cards for Audience, Stage, Lower Third and Center Stage, and the Audience output's screens."
+              caption="Settings → Screens. The yellow note appears when two outputs share one screen."
               width={1920}
               height={1400}
             />
@@ -772,7 +816,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Standard and your looks</strong> — tabs along the top. <strong>+ New look</strong> opens templates shown with the slide on the screens: Livestream, Green screen, Side screens, Text at the top, Main language only, Confidence, High contrast and more.</li>
               <li><strong>Lines</strong> — for the main, second and third language, the reference and the version name: <strong>Show</strong>, font, size, style and colour. In a look, each value reads <strong>Same as Standard</strong> until you change it.</li>
               <li><strong>Layout</strong> — text position (top, middle, bottom, or a <strong>Custom</strong> band), alignment, text style (plain, bars, a panel or a frame), background, and whether pictures on slides show.</li>
-              <li><strong>Used on</strong> — which outputs use the look; click one to open that output&apos;s page. Looks are chosen on each output&apos;s page in <a href="#settings-screens">Outputs</a>.</li>
+              <li><strong>Used on</strong> — which outputs use the look; click one to open that output&apos;s page. Looks are chosen on each output&apos;s page in <a href="#settings-screens">Screens</a>.</li>
               <li><strong>When cleared</strong> — a look with a colour or transparent background can keep it when the screen is cleared, so a keyed livestream doesn&apos;t suddenly show the standby picture.</li>
               <li><strong>Compare with Standard</strong> shows a look beside Standard.</li>
             </ul>
@@ -780,7 +824,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               Default sizes are 84 for the main language, 72 and 60 for the second and third, 36 for the reference
               and 28 for the version name, on a 1920×1080 slide; longer text shrinks to fit. A warning appears if the
               reference is nearly as large as the main text. <strong>Save as Default</strong> keeps your Standard as the
-              one <strong>Reset</strong> returns to. Fonts for each language are in <strong>Settings → Language fonts</strong>.
+              one <strong>Reset</strong> returns to. Fonts for each language are in <strong>Settings → Looks → Language fonts</strong>.
             </p>
             <Figure
               src="/screenshots/docs/settings-display.png"
@@ -801,7 +845,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               The stage screen is the confidence monitor for the preacher, singers and band. Each stage screen can
               have its own <strong>layout</strong>, such as a <strong>Band monitor</strong> with chords and a{" "}
               <strong>Pulpit</strong> screen with the next slide. Layouts are made in Settings → Looks, under{" "}
-              <strong>Stage layouts</strong>, and chosen in <strong>Outputs → Stage → Layout</strong> (with Same
+              <strong>Stage layouts</strong>, and chosen in <strong>Screens → Stage → Layout</strong> (with Same
               picture, for each stage screen).
             </p>
             <ul>
@@ -836,7 +880,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
           <>
             <p>
               The lower third puts the words along the bottom of a livestream. Choose which style is live, and copy
-              the links for OBS, on <strong>Outputs → Lower Third</strong>. How each style looks is changed in{" "}
+              the links for OBS, on <strong>Settings → Screens → Lower Third</strong>. How each style looks is changed in{" "}
               <strong>Settings → Looks → Lower Third styles</strong>.
             </p>
             <ul>
@@ -850,7 +894,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               meaning, with <strong>loved · John 3:16 · Strong&apos;s G25</strong> below.
             </p>
             <div className={styles.callout}>
-              In OBS, add a Browser Source and paste the <strong>Static</strong> link from Outputs → Lower Third. It
+              In OBS, add a Browser Source and paste the <strong>Static</strong> link from Settings → Screens → Lower Third. It
               follows the style you choose and updates as slides change — no re-linking needed between services.
             </div>
           </>
@@ -867,35 +911,33 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Found in Settings → Remote. Control slides from any phone, tablet, or browser and show a
+              Found in Settings → Phones. Control slides from any phone, tablet, or browser and show a
               stage monitor on any screen.
             </p>
             <div className={styles.quickGrid}>
               <article className={styles.quickCard}>
-                <h3>Local Network</h3>
+                <h3>Church Wi-Fi</h3>
                 <p>
-                  Opens a local web server on your machine. Any device on the same Wi-Fi can scan{" "}
-                  <strong>Scan to join</strong>: the address opens a page with the <strong>Stage link</strong>{" "}
-                  (<code>/stage</code>) for singers and band, the <strong>Music director</strong> page (<code>/md</code>)
-                  and the <strong>Phone remote</strong> (<code>/remote</code>). Each has its own copy button under{" "}
-                  <strong>Direct links</strong>.
+                  Phones on the same Wi-Fi scan <strong>Scan to join</strong>: the address opens a page with the{" "}
+                  <strong>Stage link</strong> (<code>/stage</code>) for singers and band, the{" "}
+                  <strong>Music director</strong> page (<code>/md</code>) and the <strong>Phone remote</strong>{" "}
+                  (<code>/remote</code>). <strong>Copy link</strong> beside each one copies its address.
                 </p>
               </article>
               <article className={styles.quickCard}>
-                <h3>Public Link (Cloudflare)</h3>
+                <h3>Internet</h3>
                 <p>
-                  Generates a live public URL for both remote controller and stage view. StageFlo first
-                  attempts a permanent <code>.stageflo.app</code> hostname (supports custom slug), then
-                  falls back to a temporary <code>trycloudflare.com</code> URL if needed. QR codes are
-                  provided for both links.
+                  Gives you a link that works anywhere, such as <code>your-church.stageflo.app</code>. Click{" "}
+                  <strong>Rename</strong> to choose its name. If your own link can&apos;t start, StageFlo uses a
+                  temporary one, marked <strong>For today</strong>.
                 </p>
               </article>
             </div>
             <div className={styles.callout}>
-              <strong>PINs</strong> — in Remote → Security, the <strong>Phone remote PIN</strong> is for the operator
-              (leave blank for open access on a trusted network). <strong>Stage link PIN</strong> is{" "}
-              <strong>Same as the remote</strong>, <strong>No PIN</strong>, or <strong>Its own PIN</strong>{" "}for the
-              singers and band. The stage link only ever reads: its PIN never opens the remote&apos;s controls.
+              <strong>PINs</strong> — each page has its own PIN, shown on the Phones page; click{" "}
+              <strong>Change</strong> for one of your own. Over the internet every page always asks for it, and this
+              can&apos;t be turned off. The switch beside a page asks for it on Wi-Fi too. The stage link only ever
+              reads: its PIN never opens the remote&apos;s controls.
             </div>
             <h3>On the Phone</h3>
             <ul>
@@ -926,8 +968,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <Figure
               src="/screenshots/docs/settings-remote.png"
-              alt="Settings, Remote: local server running with one Scan to join QR code and direct links for the stage link, music director and phone remote."
-              caption="Settings → Remote. One QR code for the whole team, with direct links under it."
+              alt="Settings, Phones: one Scan to join code, and the stage link, music director and phone remote with their PINs."
+              caption="Settings → Phones. One code for the whole team, and each page with its PIN and link."
               width={1920}
               height={1400}
             />
@@ -958,7 +1000,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <p>
               The music director page gives your band leader the live song with chords, the plan, and the
               key and BPM controls on their own phone. Open <code>/md</code> from the remote address and
-              enter the music director PIN, set in Settings → Remote → Music Director.
+              enter the music director PIN. Turn the page on in Settings → Phones; its PIN shows there.
             </p>
             <ul>
               <li><strong>Song number</strong> — the live song&apos;s VerseVIEW or CCLI number shows before its title, such as <strong>#10001 · Aa Inba Illame</strong>.</li>
@@ -994,20 +1036,19 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <article className={styles.quickCard}>
                 <h3>How to Share</h3>
                 <ol>
-                  <li>Open Settings → Remote.</li>
-                  <li>Enable Public Link mode.</li>
-                  <li>Copy the generated base URL.</li>
-                  <li>Share <code>/stage</code> for singers and <code>/remote</code> for control.</li>
+                  <li>Open Settings → Phones.</li>
+                  <li>Turn on <strong>Internet</strong>.</li>
+                  <li>Show the <strong>Internet</strong> code, or copy the link.</li>
+                  <li>Give singers the Stage link PIN, and the Phone remote PIN only to your operators.</li>
                 </ol>
               </article>
               <article className={styles.quickCard}>
-                <h3>Custom/Public Link Notes</h3>
+                <h3>Good to Know</h3>
                 <ul>
-                  <li>Preferred mode uses a permanent <code>.stageflo.app</code> hostname.</li>
-                  <li>You can set a custom slug for your permanent public link.</li>
-                  <li>If permanent link setup fails, StageFlo can use a temporary <code>trycloudflare.com</code> fallback.</li>
+                  <li>Your link stays the same every week. If you rename it, the old address stops working and printed codes have to be made again.</li>
+                                    <li>If your own link can&apos;t start, StageFlo uses a temporary <code>trycloudflare.com</code> one until it closes.</li>
                   <li>Treat this link as a live control surface during service time.</li>
-                  <li>Always use PIN protection before sharing outside trusted teams.</li>
+                  <li>Every page asks for its PIN over the internet, also when you never set one: StageFlo makes one for you.</li>
                 </ul>
               </article>
             </div>
@@ -1066,7 +1107,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <div className={styles.callout}>
               Full Companion URL example:{" "}
               <code>http://192.168.1.25:50111/remote/companion/next</code>. Replace the IP address with
-              the StageFlo computer shown in Settings → Remote.
+              the StageFlo computer shown in Settings → Phones.
             </div>
             <div className={styles.callout}>
               If Remote PIN protection is enabled, add <code>?pin=1234</code> to the URL or send an{" "}
@@ -1084,7 +1125,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Change the keys for live control in Settings → Hotkeys. Click + on any action to add a key, or
+              Change the keys for live control in Settings → Advanced → Keyboard shortcuts. Click + on any action to add a key, or
               × to remove one. Reset restores the defaults.
             </p>
             <div className={styles.quickGrid}>
@@ -1118,12 +1159,12 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <div className={styles.callout}>
               Hotkeys are ignored while you type in a text box. To turn all of them off, use the Hotkeys
-              button at the top of the main window or the switch in Settings → Hotkeys.
+              button at the top of the main window or the switch in Settings → Advanced → Keyboard shortcuts. Two actions can&apos;t share a key: StageFlo tells you where it&apos;s already used.
             </div>
             <Figure
               src="/screenshots/docs/settings-hotkeys.png"
-              alt="Settings, Hotkeys: next slide, previous slide, go live, black, and clear with their keys."
-              caption="Settings → Hotkeys."
+              alt="Settings, Advanced, Keyboard shortcuts: next slide, previous slide, go live, black, and clear with their keys."
+              caption="Settings → Advanced → Keyboard shortcuts."
               width={1920}
               height={1400}
             />
@@ -1141,7 +1182,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Found in Settings → Backup &amp; Restore. This is where you choose the active library folder,
+              Found in Settings → Backup. This is where you choose the active library folder,
               consolidate media, export plans, and create full backups.
             </p>
             <div className={styles.quickGrid}>
@@ -1178,13 +1219,21 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
                 </p>
               </article>
             </div>
+            <h3>Weekly Backup</h3>
+            <p>
+              StageFlo backs up your songs, plans, slides, Bibles and settings by itself once a week, never while you
+              are live, and keeps the last three. Pictures and videos are not in it. Click <strong>Choose Folder</strong>{" "}
+              to keep them on a USB stick or in OneDrive, in case the computer breaks, or <strong>Make One Now</strong>.
+              If you have StageFlo from the Microsoft Store, uninstalling it also deletes your library, so make a
+              backup first.
+            </p>
             <h3>Export Types</h3>
             <ul>
               <li><strong>Portable Plan Export (.sfplan)</strong> — exports the selected plan plus everything needed to open that plan on another PC, including songs, custom slides, overlays, song media and the Bible verse look. On another computer, verses use an installed translation when the original one is missing.</li>
               <li><strong>Library Backup (.sfbackup)</strong> — plans, songs, Bible data, settings, custom slides, and media references. It does not include the media files themselves.</li>
               <li><strong>Portable Library Backup (.sfportable)</strong> — everything in a Library Backup plus local media, backgrounds, and overlays, for moving to another PC.</li>
-              <li><strong>Consolidate Existing Media</strong> — copies old local file references into the selected library folder so another PC can use them from the shared library.</li>
-              <li><strong>Remove Unused Media Files</strong> — media, backgrounds and overlays you delete are removed from the library folder once nothing has used them for a week. Choose <strong>Clean Up</strong> to do it now; StageFlo shows how much space it will free first.</li>
+              <li><strong>Gather media</strong> (Settings → Advanced → Media clean-up) — copies old local file references into the selected library folder so another PC can use them from the shared library.</li>
+              <li><strong>Remove files nothing uses</strong> (same place) — media, backgrounds and overlays you delete are removed from the library folder once nothing has used them for a week. Choose <strong>Clean Up</strong> to do it now; StageFlo shows how much space it will free first.</li>
             </ul>
             <div className={styles.callout}>
               Large media files can make backups slow and heavy. For large libraries, keep the active
@@ -1193,8 +1242,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <Figure
               src="/screenshots/docs/settings-backup.png"
-              alt="Settings, Backup and Restore: library folder, library backup, and portable backup."
-              caption="Settings → Backup & Restore."
+              alt="Settings, Backup: weekly backup, library folder, and backups with and without media."
+              caption="Settings → Backup."
               width={1920}
               height={1400}
             />

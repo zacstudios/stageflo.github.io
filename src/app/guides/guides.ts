@@ -46,37 +46,37 @@ export const guides: Guide[] = [
     title: "Let StageFlo find the verses",
     summary: "It listens to the sermon and lists the verses. You choose what goes on screen.",
     where: "StageFlo · Preview panel",
-    lede: "StageFlo hears the preacher name or read a verse and has it ready for you. The sound never leaves the computer, and nothing goes on the screens by itself.",
+    lede: "StageFlo hears the preacher name, read or retell a verse and has it ready for you. The sound never leaves the computer, and nothing goes on the screens by itself.",
     steps: [
       {
-        title: "Click the microphone",
-        text: "It’s at the top of the preview panel, beside quick text and stage message.",
+        title: "Find Heard verses",
+        text: "It’s in the preview panel, with the microphone in its top line. The last button there opens the **Listening settings**.",
         image: "1-microphone",
-        alt: "The preview panel with the microphone button circled",
+        alt: "The preview panel with the Heard verses microphone circled",
       },
       {
-        title: "Tick the languages",
-        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone below them.",
+        title: "Tick the languages, once",
+        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone below them. StageFlo remembers this.",
         image: "2-languages",
-        alt: "The Voice to Verse box with Malayalam and English circled",
+        alt: "The Listening settings with Malayalam and English circled",
         tip: "The first time, StageFlo downloads one file for each language. After that it works without the internet.",
       },
       {
-        title: "Click Start listening",
-        text: "Leave it on through the sermon. You can close the box and StageFlo keeps listening.",
+        title: "Click the microphone",
+        text: "Click it once to listen and again to stop. It fills up when there is sound. Leave it on through the sermon.",
         image: "3-start",
-        alt: "The Start listening button circled",
+        alt: "The microphone in Heard verses circled",
       },
       {
         title: "Verses appear as they’re spoken",
-        text: "The words StageFlo hears show in the box, on a line for each language you ticked, with each verse under them. **Named** means the preacher said the reference; **Quoted** means they read the words.",
+        text: "The newest is the large card. Older ones take one line each, and the whole service is kept. **Named** means the preacher said the reference; **Quoted** means they read the words.",
         image: "4-heard",
-        alt: "The Voice to Verse box showing John 3:16 after hearing it named",
-        tip: "When the preacher says only “verse 22”, StageFlo offers it from the chapter being preached. **Heard verses** shows which one, such as **Following Psalms 22**. If it’s the wrong chapter, press the **X** beside it.",
+        alt: "Heard verses showing John 3:16 after hearing it named",
+        tip: "When the preacher says only “verse 22”, StageFlo offers it from the chapter being preached. A line such as **Following Psalms 22** shows which one. If it’s the wrong chapter, press the **X** beside it.",
       },
       {
         title: "Click Send live",
-        text: "**Send live** puts the verse on the screens. **Preview** lets you look at it first.",
+        text: "**Send live** puts the verse on the screens. **Preview** lets you look at it first; on an older verse it shows when you point at it.",
         image: "5-send-live",
         alt: "A heard verse with the Send live button circled",
       },
@@ -87,12 +87,13 @@ export const guides: Guide[] = [
         alt: "StageFlo with John 3:16 live on the screens",
       },
       {
-        title: "Stories come up as Maybe",
-        text: "When the preacher tells a well-known story, such as David and Goliath, StageFlo suggests where it’s told and marks it **Maybe**. The list stays under **Heard verses** in the preview panel, and on the phone remote.",
+        title: "Guesses are marked Maybe",
+        text: "When the preacher tells a Bible story or says a well-known verse in their own words, StageFlo suggests where it’s from under a yellow **Maybe**, above the others. Some will be wrong, so read it before you send it. The phone remote has the same list.",
         image: "7-maybe",
         alt: "Heard verses with John 3:16 and a David and Goliath suggestion marked Maybe",
       },
     ],
+    footer: "After the service, click Service summary above the heard verses for a page with the songs and Bible verses that were on the screens, to correct, copy or save as a PDF.",
   },
   // ── Screens and looks ──
   {
@@ -101,13 +102,13 @@ export const guides: Guide[] = [
     group: "Screens and looks",
     title: "Set up your screens",
     summary: "Put the Audience and Stage outputs on the right screens, once for your room.",
-    where: "StageFlo · Settings → Outputs",
+    where: "StageFlo · Settings → Screens",
     lede: "Tell StageFlo which screen is the projector and which is the stage monitor. You do this once; StageFlo remembers it, and finds the screens again when they're plugged back in.",
     before: {
       title: "Before you start",
       items: [
         "Connect the projector and monitors, and set them up in your computer's display settings as **separate displays**, not mirrored.",
-        "Open **Settings → Outputs**.",
+        "Open **Settings → Screens**.",
       ],
     },
     steps: [
@@ -132,7 +133,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Press Apply",
-        text: "Changes on the Outputs page wait until you press **Apply**: the top of the page says **Changes not applied** until then, so nothing jumps between screens while you set up.",
+        text: "Changes on the Screens page wait until you press **Apply**: the top of the page says **Changes not applied** until then, so nothing jumps between screens while you set up.",
         image: "4-apply",
         alt: "Changes not applied, with the Apply button circled",
       },
@@ -151,7 +152,7 @@ export const guides: Guide[] = [
     group: "Screens and looks",
     title: "Give the livestream its own look",
     summary: "Show only the main language, low on a transparent background, on the stream.",
-    where: "StageFlo · Settings → Looks and Outputs",
+    where: "StageFlo · Settings → Looks and Screens",
     lede: "The hall can keep both languages in the middle of the screen while the livestream shows one line low down, over the camera. A look changes how one output shows the slides; the slides themselves stay the same everywhere.",
     steps: [
       {
@@ -174,7 +175,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Open the Audience output's NDI settings",
-        text: "In **Settings → Outputs**, click **Audience**, then **NDI settings** in the NDI Output row.",
+        text: "In **Settings → Screens**, click **Audience**, then **NDI settings** in the NDI Output row.",
         image: "4-ndi-settings",
         alt: "The Audience page with NDI settings circled",
       },
@@ -216,7 +217,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Use it on the stage screen",
-        text: "In **Settings → Outputs → Stage**, choose **Band monitor** under **Layout**, then press **Apply**.",
+        text: "In **Settings → Screens → Stage**, choose **Band monitor** under **Layout**, then press **Apply**.",
         image: "4-choose",
         alt: "The Stage output's Layout set to Band monitor",
         tip: "With two stage screens on **Same picture**, select a screen first to give it its own layout.",
@@ -229,7 +230,7 @@ export const guides: Guide[] = [
     group: "Screens and looks",
     title: "Choose what shows when the screen is cleared",
     summary: "A colour, pictures that take turns, or a moving visualizer between items.",
-    where: "StageFlo · Settings → Outputs → Audience",
+    where: "StageFlo · Settings → Screens → Audience",
     lede: "When you clear the screen between songs, the Audience screens show the standby background. Pick something calm that fits your service.",
     steps: [
       {
@@ -390,7 +391,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Keep the section on time",
-        text: "The **Timers** panel shows the section's time so far against its plan, with pause, restart and **−1 / +1** minute. **Show on** chooses Stage, Audience or both.",
+        text: "The section's time and what's next are always in sight beside **Timers**. Click **Timers** for pause, restart and **−1 / +1** minute. **Show on** chooses Stage, Audience or both.",
         image: "5-section-timer",
         alt: "The section timer in the Timers panel circled",
       },
@@ -486,14 +487,14 @@ export const guides: Guide[] = [
     group: "Plans and services",
     title: "Choose your own keys",
     summary: "Set the keys for next, black, clear and more, to suit your keyboard or clicker.",
-    where: "StageFlo · Settings → Hotkeys",
+    where: "StageFlo · Settings → Advanced",
     lede: "StageFlo comes with keys for everything you do live. Change any of them, or add a second key for the same thing.",
     steps: [
       {
-        title: "Open Settings → Hotkeys",
-        text: "Every action is listed with its keys. The switch at the top turns all of them off.",
+        title: "Open Settings → Advanced",
+        text: "Click **Keyboard shortcuts**. Every action is listed with its keys. The switch at the top turns all of them off.",
         image: "1-open",
-        alt: "Settings with Hotkeys circled",
+        alt: "Settings, Advanced, with Keyboard shortcuts circled",
       },
       {
         title: "Click + beside an action",
@@ -509,7 +510,7 @@ export const guides: Guide[] = [
       },
       {
         title: "It’s saved straight away",
-        text: "Click the **×** on a key to remove it. **Reset** at the top brings back the original keys.",
+        text: "Click the **×** on a key to remove it. If a key is already used, StageFlo tells you where. **Reset** at the top brings back the original keys.",
         image: "4-saved",
         alt: "The new Shift+X key circled",
       },
@@ -522,27 +523,27 @@ export const guides: Guide[] = [
     group: "The team on their phones",
     title: "Connect the team's phones",
     summary: "One QR code for the stage link, the music director and the phone remote.",
-    where: "StageFlo · Settings → Remote",
+    where: "StageFlo · Settings → Phones",
     lede: "Singers can read the words on their phones, the band leader can set keys, and the operator can run slides from a phone. They all start from one address.",
     before: {
       title: "Before you start",
       items: [
-        "Phones on the **same Wi-Fi** as the computer use **Local Network**.",
-        "For phones anywhere, use **Public Internet** for a link such as mac1.stageflo.app.",
+        "Phones on the **same Wi-Fi** as the computer use **Church Wi-Fi**.",
+        "For phones anywhere, turn on **Internet** for a link such as mac1.stageflo.app.",
       ],
     },
     steps: [
       {
         title: "Show the team Scan to join",
-        text: "In **Settings → Remote**, each person scans the **Scan to join** code with their phone camera. **Direct links** under it copy each page's address.",
+        text: "In **Settings → Phones**, choose **Wi-Fi** or **Internet** under the code. Each person scans it with their phone camera. **Copy link** beside each page copies its address.",
         image: "1-scan-to-join",
-        alt: "Settings → Remote with Scan to join circled",
+        alt: "Settings → Phones with the Scan to join code circled",
       },
       {
-        title: "Decide who needs a PIN",
-        text: "The **Phone remote PIN** protects the controls. **Stage link PIN** can be the same, **No PIN** for the singers, or its own PIN. The stage link can only read.",
+        title: "Give each page’s PIN to the right people",
+        text: "Each page has its own PIN, shown here; click **Change** for one of your own. Over the internet every page always asks for it. The switch beside a page asks for it on Wi-Fi too.",
         image: "2-stage-link-pin",
-        alt: "The Security settings with Stage link PIN circled",
+        alt: "The phone pages with the Stage link PIN circled",
       },
       {
         title: "Each person picks their page",
@@ -564,14 +565,14 @@ export const guides: Guide[] = [
     group: "The team on their phones",
     title: "Set up the music director's phone",
     summary: "The band leader changes key and BPM, live or ahead of time.",
-    where: "StageFlo · Settings → Remote → Music director",
+    where: "StageFlo · Settings → Phones",
     lede: "The music director page shows the live song as a chart with chords, and lets the band leader set the key and BPM, live or for songs later in the plan. It can't change slides or the plan.",
     steps: [
       {
-        title: "Set a Music director PIN",
-        text: "In **Settings → Remote**, under **Music director**, type a PIN and click **Save**. Leaving it blank turns the page off.",
+        title: "Turn on the Music director page",
+        text: "In **Settings → Phones**, turn on the switch beside **Music director**. Its PIN shows in the same row.",
         image: "1-pin",
-        alt: "The Music director PIN field circled",
+        alt: "The Music director switch circled",
       },
       {
         title: "Open the page and enter the PIN",
@@ -595,7 +596,7 @@ export const guides: Guide[] = [
     group: "Livestream",
     title: "Put the words on your livestream with OBS",
     summary: "Add the lower third to OBS once; it follows every service.",
-    where: "StageFlo · Settings → Outputs → Lower Third",
+    where: "StageFlo · Settings → Screens → Lower Third",
     lede: "The lower third puts the lyrics and verses along the bottom of your stream. OBS shows it as a browser source, over your camera.",
     steps: [
       {
@@ -629,7 +630,7 @@ export const guides: Guide[] = [
     steps: [
       {
         title: "Click + under Timers",
-        text: "In the preview panel on the right, click **+** next to **Timers**.",
+        text: "In the preview panel on the right, click **+** next to **Timers**. The main timer and what’s up next stay in sight there.",
         image: "1-add-timer",
         alt: "The Timers panel with the add button circled",
       },
@@ -641,7 +642,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Set it and start it",
-        text: "Open the timer to set its name and time. **▶** starts it, **−1 / +1** change it by a minute, and **Show on** picks Stage, Audience or both.",
+        text: "Open the timer to set its name and time. A plain number, such as **30**, means minutes. **▶** starts it, **−1 / +1** change it by a minute, and **Show on** picks Stage, Audience or both.",
         image: "3-timer",
         alt: "A countdown timer with its controls",
         tip: "A section with a planned time has its own timer while the service is in it. See Run the service from the plan.",
@@ -666,7 +667,7 @@ export const guides: Guide[] = [
     lede: "Find a verse by reference or by its words, then add it to the plan, or paste every reference from the sermon notes at once.",
     before: {
       title: "Before you start",
-      items: ["Download or import a Bible in **Settings → Bible**."],
+      items: ["Download or import a Bible in **Settings → Songs & Bible**."],
     },
     steps: [
       {
@@ -701,7 +702,7 @@ export const guides: Guide[] = [
     group: "Your library",
     title: "Add songs to your library",
     summary: "Type a new song, download a song pack, or import OpenLyrics files.",
-    where: "StageFlo · Songs tab and Settings → Songs",
+    where: "StageFlo · Songs tab and Settings → Songs & Bible",
     lede: "Build your song library one song at a time, or bring in many at once.",
     steps: [
       {
@@ -712,16 +713,16 @@ export const guides: Guide[] = [
       },
       {
         title: "Or download a song pack",
-        text: "In **Settings → Songs**, choose a **Song Pack** and click **Download & Import Song Pack**.",
+        text: "In **Settings → Songs & Bible**, choose a song pack and click **Download & Import Song Pack**.",
         image: "2-song-pack",
         alt: "Download & Import Song Pack circled",
       },
       {
         title: "Or import OpenLyrics files",
-        text: "**Import…** under **OpenLyrics file** brings songs from other presentation apps that export OpenLyrics XML.",
+        text: "**Import…** beside **From a file** brings songs from other presentation apps that export OpenLyrics XML.",
         image: "3-openlyrics",
         alt: "The OpenLyrics Import button circled",
-        tip: "**On duplicate title** in the same page chooses whether a song you already have is skipped, replaced or merged.",
+        tip: "**When a song is already there**, on the same page, chooses whether StageFlo keeps yours, replaces the words or adds only what is missing.",
       },
     ],
   },
@@ -731,26 +732,26 @@ export const guides: Guide[] = [
     group: "Your library",
     title: "Back up your library",
     summary: "Keep a copy of your songs, plans and slides, or move them to a new computer.",
-    where: "StageFlo · Settings → Backup & Restore",
-    lede: "A backup is one file with your whole library. Save one now and then to a USB stick or a shared folder.",
+    where: "StageFlo · Settings → Backup",
+    lede: "A backup is one file with your whole library. StageFlo makes one every week, and you can make one at any time.",
     steps: [
       {
-        title: "Open Settings → Backup & Restore",
-        text: "It’s the last page in the list.",
+        title: "Open Settings → Backup",
+        text: "StageFlo already backs up by itself once a week, never while you’re live, and keeps the last three. Here you choose the folder, such as a USB stick or OneDrive.",
         image: "1-open",
-        alt: "Settings with Backup & Restore circled",
+        alt: "Settings with Backup circled",
       },
       {
-        title: "Export a library backup",
+        title: "Make one now: click Back Up",
         text: "This saves your plans, songs, Bibles, slides and settings. Picture and video files aren’t in it.",
         image: "2-library-backup",
-        alt: "The Export Library Backup button circled",
+        alt: "The Back Up button circled",
       },
       {
-        title: "Moving to another computer? Export a portable one",
-        text: "A **portable** backup also holds your pictures, videos, backgrounds and overlays, so the file is bigger.",
+        title: "Moving to another computer? Back Up with Media",
+        text: "**Back Up with Media** also holds your pictures, videos, backgrounds and overlays, so the file is bigger.",
         image: "3-portable",
-        alt: "The Export Portable Library Backup button circled",
+        alt: "The Back Up with Media button circled",
       },
       {
         title: "On the other computer, click Import File",

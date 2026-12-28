@@ -73,7 +73,7 @@ export default function FixAProblemPage() {
             <TopicCard id="microphone" title="StageFlo can’t hear the sermon">
             <ol>
               <li>Check that the microphone or sound desk is plugged in and turned on.</li>
-              <li>Click the microphone at the top of the preview panel and look at the chosen microphone. If it says <strong>not connected</strong>, plug it back in or choose another one.</li>
+              <li>Open <strong>Settings → AI &amp; Listening</strong> and look at the chosen microphone. If it says <strong>not connected</strong>, plug it back in or choose another one.</li>
               <li>Choose the sound desk by its name. <strong>System default</strong> uses whatever the computer has chosen, which may be a webcam or a phone.</li>
               <li>If it still won&apos;t start, close other programs that use the microphone, and check that your computer&apos;s privacy settings let StageFlo use it.</li>
             </ol>
@@ -82,22 +82,22 @@ export default function FixAProblemPage() {
               <p>Update to 2.2.1 or later: older versions could turn English off as soon as listening started. If the computer can&apos;t keep up with two languages, English rests for a few minutes and is then tried again. Keep a laptop plugged in, and close programs you don&apos;t need.</p>
             </TopicCard>
             <TopicCard title="The remote page doesn’t load on a phone">
-              <p>Confirm app and device are on the same local network, or switch to Public Link mode in Remote settings.</p>
+              <p>Check that the phone is on the same Wi-Fi as the computer, or turn on <strong>Internet</strong> in <strong>Settings → Phones</strong> and scan that code. On Windows, <strong>Phone won&apos;t connect?</strong> on the same page opens the firewall list: tick StageFlo for Private and Public.</p>
             </TopicCard>
             <TopicCard title="The words are on the wrong screen">
-              <p>Choose the right screen in Settings → Outputs, press Apply, and reopen the output windows.</p>
+              <p>Choose the right screen in Settings → Screens, press Apply, and reopen the output windows.</p>
             </TopicCard>
             <TopicCard title="The internet link for phones won’t start">
-              <p>Check internet connectivity; allow outbound access to Cloudflare tunnel endpoints. If permanent hostname setup fails, use fallback temporary link.</p>
+              <p>Check that the computer is online, then click <strong>Try again</strong> in <strong>Settings → Phones</strong>. Some church or school networks block Cloudflare, which carries the link; ask whoever runs the network to allow it.</p>
             </TopicCard>
             <TopicCard title="The shared library won’t open">
-              <p>Reconnect the cloud/network drive, wait for sync to finish, or choose the default local library from Settings → Backup &amp; Restore.</p>
+              <p>Reconnect the cloud/network drive, wait for sync to finish, or choose the default local library from Settings → Backup.</p>
             </TopicCard>
             <TopicCard title="It says another PC is using the library">
               <p>Close StageFlo on the other machine before opening the shared library here.</p>
             </TopicCard>
             <TopicCard title="A picture or video is missing">
-              <p>Consolidate existing media or re-import the file so StageFlo can copy it into the active library.</p>
+              <p>In <strong>Settings → Advanced → Media clean-up</strong>, click <strong>Gather</strong> to copy pictures and videos into the library, or import the file again.</p>
             </TopicCard>
             <TopicCard title="A web link slide is blank">
               <p>The website may block embedding. Use a different embeddable page or add the content as media.</p>
@@ -106,10 +106,10 @@ export default function FixAProblemPage() {
               <p>Adjust font size in Display Settings and increase the base size.</p>
             </TopicCard>
             <TopicCard title="A Bible doesn’t show after importing it">
-              <p>Go to Settings → Bible, verify the translation shows in Installed, and restart the app if needed.</p>
+              <p>Go to Settings → Songs &amp; Bible, verify the translation shows in Installed, and restart the app if needed.</p>
             </TopicCard>
             <TopicCard title="Send us a log with your report">
-              <p>Open Settings → Logs, set the level to <strong>Error</strong> or <strong>All levels</strong>, and use <strong>Export File</strong> or <strong>Copy Visible</strong> to send the log with your feedback. <strong>Open Folder</strong> shows where the log files are kept.</p>
+              <p>Open Settings → Advanced → Logs, set the level to <strong>Error</strong> or <strong>All levels</strong>, and use <strong>Export File</strong> or <strong>Copy Visible</strong> to send the log with your feedback. <strong>Open Folder</strong> shows where the log files are kept.</p>
             </TopicCard>
           </section>
         </TopicList>
