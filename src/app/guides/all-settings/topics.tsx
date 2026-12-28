@@ -642,6 +642,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
                 <ul>
                   <li><strong>Cut</strong> — instant change.</li>
                   <li><strong>Fade</strong>, <strong>Dissolve</strong>, <strong>Fade Up</strong>, <strong>Fade Down</strong> — soft changes.</li>
+                  <li><strong>Carousel</strong> — for songs: the live words in the middle, the last slide faint above and the next one faint below, rolling up as you go on. Best with two lines a slide. Everything else fades.</li>
                   <li><strong>Slide Left / Right / Up / Down</strong> — text slides in from a side.</li>
                   <li><strong>Zoom In</strong>, <strong>Zoom Out</strong> — text scales in or out.</li>
                   <li><strong>Flip</strong>, <strong>Bounce</strong>, <strong>Blur</strong> — livelier changes.</li>
