@@ -8,7 +8,7 @@ export const releases: { version: string; notes: ReactNode }[] = [
     notes: (
       <>
             <ul>
-              <li><strong>A new, calmer look</strong> — floating panels and softer movements, in the colours you know. What is on the church screens looks the same as before.</li>
+              <li><strong>A new, calmer look</strong> — floating panels and softer movements, in the colours you know, on the phone pages too. What is on the church screens looks the same as before.</li>
               <li><strong>Settings has six pages</strong> — Screens, Looks, Songs &amp; Bible, AI &amp; Listening, Phones and Backup, with rarely used things under <strong>Advanced</strong>.</li>
               <li><strong>Listening finds more verses</strong> — also well-known verses and Bible stories told in the preacher&apos;s own words, marked <strong>Maybe</strong> because some will be wrong. Everything heard is in one place, <strong>Heard verses</strong>, and comes back after a restart. See <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.</li>
               <li><strong>Service summary</strong> — a page with the songs and Bible verses that were on the screens, to correct, copy or save as a PDF. With a cloud AI key it can add the main points. See <Link href="/guides/all-settings/#listening">Listening and the service summary</Link>.</li>
@@ -16,6 +16,7 @@ export const releases: { version: string; notes: ReactNode }[] = [
               <li><strong>Weekly backup</strong> — StageFlo backs up your library by itself, never while you are live, and keeps the last three. See <Link href="/guides/backups/">Back up your library</Link>.</li>
               <li><strong>A new Phones page</strong> — one code to scan, and one line for each page with its PIN and link. Over the internet, every page now always asks for its PIN. PINs you already use still work, and phones on the church Wi-Fi are asked as before. See <Link href="/guides/team-phones/">Connect the team&apos;s phones</Link>.</li>
               <li><strong>Cloud AI has one switch</strong> — it now stays on until you turn it off. While it is on, the words of the sermon, never the sound, go to the AI company you chose. Singing and most prayer are left out, but a prayer during the sermon or a long announcement can still be sent.</li>
+              <li><strong>Phones keep up with the live words</strong> — if you scroll while the slide changes, the page catches up by itself, and a timer or message no longer moves the words you are reading.</li>
               <li><strong>Undo, and fewer slips</strong> — bring back a plan item, heard verse or stage layout you removed. Overlays and backgrounds wait for Go Live, and quitting asks first while the screens are on.</li>
               <li><strong>Screens and timers come back</strong> — screens after a crash or an unplugged cable, and timers after a restart on the same day.</li>
             </ul>
