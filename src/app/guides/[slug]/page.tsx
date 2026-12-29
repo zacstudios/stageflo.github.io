@@ -112,6 +112,25 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     loading="lazy"
                   />
                 </figure>
+                {step.choices ? (
+                  <div className={styles.choices}>
+                    {step.choices.map((choice) => (
+                      <details key={choice.title}>
+                        <summary>{choice.title}</summary>
+                        <ol>
+                          {choice.items.map((item) => (
+                            <li key={item}>
+                              <RichText text={item} />
+                            </li>
+                          ))}
+                        </ol>
+                        <a href={choice.link.href} target="_blank" rel="noreferrer">
+                          {choice.link.label} ↗
+                        </a>
+                      </details>
+                    ))}
+                  </div>
+                ) : null}
                 {step.tip ? (
                   <div className={styles.tip}>
                     <RichText text={step.tip} />

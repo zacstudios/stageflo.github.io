@@ -29,9 +29,12 @@ BY_HAND = {
     "voice-to-verse/4-heard": ([[4, 37, 95, 79]], "look"),
     "voice-to-verse/6-on-screen": ([[78, 8, 99, 52]], "look"),
     "voice-to-verse/7-maybe": ([[6, 32, 94, 73]], "look"),
+    "quick-text/4-live": ([[78, 12, 99, 38]], "look"),
+    "powerpoint/5-in-the-plan": ([[21, 14, 77, 46]], "look"),
     "timers/3-timer": ([[8, 39, 17, 48]], "tap"),
 }
 LOOK = {
+    "service-summary/2-correct",
     "hotkeys/4-saved",
     "run-service/3-next-item", "run-service/5-section-timer",
     "sections/5-result", "share-plan/3-message", "team-phones/1-scan-to-join", "team-phones/2-stage-link-pin", "timers/2-kind",

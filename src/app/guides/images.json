@@ -1,4 +1,24 @@
 {
+  "ai-key/1-company": {
+    "width": 974,
+    "height": 242
+  },
+  "ai-key/2-get-key": {
+    "width": 974,
+    "height": 242
+  },
+  "ai-key/3-paste": {
+    "width": 974,
+    "height": 242
+  },
+  "ai-key/4-on": {
+    "width": 974,
+    "height": 318
+  },
+  "ai-key/5-credit": {
+    "width": 974,
+    "height": 318
+  },
   "backups/1-open": {
     "width": 1180,
     "height": 820
@@ -30,6 +50,26 @@
   "bible/4-paste-dialog": {
     "width": 976,
     "height": 508
+  },
+  "connect-claude/1-connect": {
+    "width": 974,
+    "height": 136
+  },
+  "connect-claude/2-plan": {
+    "width": 1508,
+    "height": 454
+  },
+  "connect-claude/3-undo": {
+    "width": 768,
+    "height": 276
+  },
+  "connect-claude/4-allow": {
+    "width": 768,
+    "height": 484
+  },
+  "connect-claude/5-settings": {
+    "width": 974,
+    "height": 369
   },
   "hotkeys/1-open": {
     "width": 1180,
@@ -91,6 +131,46 @@
     "width": 780,
     "height": 1688
   },
+  "powerpoint/1-import": {
+    "width": 600,
+    "height": 218
+  },
+  "powerpoint/2-link": {
+    "width": 616,
+    "height": 348
+  },
+  "powerpoint/3-follow": {
+    "width": 616,
+    "height": 560
+  },
+  "powerpoint/4-add": {
+    "width": 616,
+    "height": 348
+  },
+  "powerpoint/5-in-the-plan": {
+    "width": 2880,
+    "height": 1760
+  },
+  "quick-text/1-button": {
+    "width": 664,
+    "height": 688
+  },
+  "quick-text/2-type": {
+    "width": 832,
+    "height": 534
+  },
+  "quick-text/3-show": {
+    "width": 832,
+    "height": 534
+  },
+  "quick-text/4-live": {
+    "width": 2880,
+    "height": 1760
+  },
+  "quick-text/5-back": {
+    "width": 832,
+    "height": 534
+  },
   "run-service/1-double-click": {
     "width": 1652,
     "height": 196
@@ -134,6 +214,22 @@
   "sections/5-result": {
     "width": 1652,
     "height": 510
+  },
+  "service-summary/1-open": {
+    "width": 672,
+    "height": 536
+  },
+  "service-summary/2-correct": {
+    "width": 1232,
+    "height": 1268
+  },
+  "service-summary/3-main-points": {
+    "width": 1232,
+    "height": 1268
+  },
+  "service-summary/4-save": {
+    "width": 1232,
+    "height": 1120
   },
   "set-up-screens/1-numbers": {
     "width": 973,

@@ -450,7 +450,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </ul>
             <h3>Cloud AI During the Sermon</h3>
             <p>
-              Optional. With your own key from Claude, OpenAI or Gemini, StageFlo finds more verses that are said in
+              Optional. With your own key from Claude, OpenAI or Gemini (
+              <Link href="/guides/ai-key/">how to get one</Link>), StageFlo finds more verses that are said in
               the preacher&apos;s own words. The switch stays as you leave it, also after a restart, and the cloud
               button beside the heard verses is the same switch. While it is on, the words of the sermon, never the
               sound, go to that company, which charges your account. StageFlo notices the preaching by itself and
@@ -466,6 +467,24 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               of the sermon to the company you chose and writes the main points. Summaries are kept for 3 months, 1
               year or forever: choose in Settings. The words of the sermon are deleted by the next morning.
             </p>
+          </>
+        ),
+      },
+      {
+        id: "claude",
+        title: "Claude",
+        body: (
+          <>
+            <p>
+              Connect the Claude desktop app in <strong>Settings → AI &amp; Listening</strong>, and ask it in your own
+              words to find songs and verses or build a plan. It is off until you connect it, and needs no cloud AI
+              key.
+            </p>
+            <ul>
+              <li><strong>Plans</strong> — Claude can make and change them. StageFlo shows what changed, with <strong>Undo</strong>.</li>
+              <li><strong>Screens</strong> — StageFlo asks you each time before Claude changes what is showing. <strong>Let AI control the screens</strong> stops the asking until StageFlo closes.</li>
+              <li><strong>Privacy</strong> — what Claude looks up in your library is sent to Anthropic. The file <strong>StageFlo for Claude</strong> holds the key to your StageFlo, so don&apos;t share it.</li>
+            </ul>
           </>
         ),
       },
@@ -890,6 +909,13 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               In OBS, add a Browser Source and paste the <strong>Static</strong> link from Settings → Screens → Lower Third. It
               follows the style you choose and updates as slides change — no re-linking needed between services.
             </div>
+            <h3>Osee GoStream switchers</h3>
+            <p>
+              For switchers with a web browser, such as the Duet 8 ISO. In <strong>Settings → Screens → Streaming</strong>,
+              open <strong>Osee GoStream switcher</strong>, type the switcher&apos;s IP address, choose which link to
+              send and click <strong>Connect</strong>. On the switcher, set a media player to <strong>Browser</strong>.
+              StageFlo sends the link again if a restart leaves it blank, and leaves another web page alone.
+            </p>
           </>
         ),
       },
@@ -1250,6 +1276,26 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               width={1920}
               height={1400}
             />
+          </>
+        ),
+      },
+      {
+        id: "reports",
+        title: "What StageFlo reports",
+        body: (
+          <>
+            <p>
+              StageFlo sends two small reports to its makers, with a random number for your computer. They don&apos;t
+              carry your songs, plans or slides, or anything said in a service. Each has its own switch in{" "}
+              <strong>Settings → Advanced → What StageFlo reports</strong>.
+            </p>
+            <ul>
+              <li><strong>How StageFlo is used</strong> — the version, the kind of computer, how often it is opened, whether it is live, and whether the internet link works and its name.</li>
+              <li><strong>When something goes wrong</strong> — the error message and where in StageFlo it happened. It can hold the name of a file on your computer.</li>
+            </ul>
+            <p>
+              More is on the <Link href="/privacy/">privacy page</Link>.
+            </p>
           </>
         ),
       },

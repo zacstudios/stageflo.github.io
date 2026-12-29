@@ -9,6 +9,8 @@ export type GuideStep = {
   image: string;
   alt: string;
   tip?: string;
+  /** Clicks that differ by what the person uses; each opens on its own, under the text. */
+  choices?: { title: string; link: { label: string; href: string }; items: string[] }[];
 };
 
 export type Guide = {
@@ -94,6 +96,132 @@ export const guides: Guide[] = [
       },
     ],
     footer: "After the service, click Service summary above the heard verses for a page with the songs and Bible verses that were on the screens, to correct, copy or save as a PDF.",
+  },
+  {
+    slug: "ai-key",
+    cover: "3-paste",
+    group: "The sermon",
+    title: "Get a key for cloud AI",
+    summary: "Optional. Your own key from Claude, ChatGPT or Gemini helps StageFlo find more verses.",
+    where: "StageFlo · Settings → AI & Listening",
+    lede: "StageFlo finds verses without this. With a key, an AI also reads the words of the sermon to find verses said in the preacher’s own words, and can write the main points for the service summary. A key is like a password that lets StageFlo use your account there.",
+    before: {
+      title: "Good to know first",
+      items: [
+        "**It costs a little.** You pay the company, not StageFlo. In our test with Claude, an hour of sermon cost about 8 US cents. Yours can differ.",
+        "**Most chat plans don’t cover it.** Paying for ChatGPT or Claude chat is usually separate from paying for a key.",
+        "**The words of the sermon are sent, never the sound.** A prayer in the middle of the sermon or a long announcement can go too, so ask your church leaders if you’re not sure.",
+        "You need an account with the company and a payment card. Do it before Sunday.",
+      ],
+    },
+    steps: [
+      {
+        title: "Choose the company",
+        text: "Open **Settings → AI & Listening** and find **Cloud AI during the sermon**. Choose Claude, ChatGPT or Gemini. If you already have an account with one, use that one.",
+        image: "1-company",
+        alt: "The cloud AI settings with the list of AI companies circled",
+      },
+      {
+        title: "Click Get a key",
+        text: "The company’s key page opens in your browser. Sign in, add some credit, make a key and copy it. The clicks for each company are under the picture.",
+        image: "2-get-key",
+        alt: "The cloud AI settings with the Get a key link circled",
+        choices: [
+          {
+            title: "Claude",
+            link: { label: "Open Claude’s key page", href: "https://platform.claude.com/keys/api-keys" },
+            items: [
+              "Sign in, or create an account.",
+              "Open **Billing** and click **Buy credits**.",
+              "Go back to **API keys** and click **Create key**. If it first offers other ways to connect, click **Somewhere else**.",
+              "Call it StageFlo. For **Linked account** choose yourself. For **Scope** choose one workspace, not Organization: StageFlo can’t use an Organization key.",
+              "**Expires** decides when the key stops. Choose **Never**, or put the date in your calendar so it doesn’t stop on a Sunday.",
+              "Copy the key now. It’s shown only once.",
+            ],
+          },
+          {
+            title: "ChatGPT (OpenAI)",
+            link: { label: "Open OpenAI’s key page", href: "https://platform.openai.com/api-keys" },
+            items: [
+              "Sign in, or create an account. It may ask to check your phone number.",
+              "Open **Billing**, add your payment details and buy credit. The smallest amount is $5.",
+              "**Auto-reload** starts switched on and buys more credit by itself. Turn it off if you don’t want that.",
+              "Go back to **API keys**, make a new secret key and call it StageFlo.",
+              "Copy the key now. It’s shown only once.",
+            ],
+          },
+          {
+            title: "Gemini (Google)",
+            link: { label: "Open Google’s key page", href: "https://aistudio.google.com/api-keys" },
+            items: [
+              "Sign in with a Google account. You must be 18 or older.",
+              "Click **Set up billing** and add credit, usually $5 or more.",
+              "**Don’t use the free version for a sermon.** Google may use what is sent to improve its products, and people may read it. In the UK, the EEA and Switzerland, Google’s terms ask for the paid version.",
+              "Click **Create API key** and copy it.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Paste it and click Save and turn on",
+        text: "Go back to StageFlo and paste the key. StageFlo checks it with the company before saving it.",
+        image: "3-paste",
+        alt: "The key pasted, with the Save and turn on button circled",
+        tip: "Never send the key by email or chat: anyone who has it can spend your credit. If that happens, delete it on the company’s page and make a new one.",
+      },
+      {
+        title: "It’s on",
+        text: "**Key saved on this computer** shows it worked, and the switch is on. During the sermon StageFlo lists what it finds, marked **Maybe**. Nothing goes on the screens by itself.",
+        image: "4-on",
+        alt: "The cloud AI settings with the key saved and the switch circled",
+        tip: "The cloud button beside the heard verses is the same switch. The key stays on this computer, so add it again on a second one.",
+      },
+      {
+        title: "Keep an eye on the cost",
+        text: "StageFlo shows about how much it has used today and this month. **Add credit** opens the company’s billing page, with what is left.",
+        image: "5-credit",
+        alt: "The cloud AI settings with the Add credit button circled",
+      },
+    ],
+    footer: "If StageFlo says the key was not accepted, copy it again, or make a new one. If there is no credit left, add some, then press **Try again**. Finding verses without cloud AI carries on either way. The companies change their pages now and then, so a button may have a slightly different name. Checked in December 2026.",
+  },
+  {
+    slug: "service-summary",
+    cover: "2-correct",
+    group: "The sermon",
+    title: "Make a summary after the service",
+    summary: "The songs and Bible verses that were on the screens, ready to copy or save as a PDF.",
+    where: "StageFlo · Preview panel",
+    lede: "StageFlo writes down which songs and verses were on the screens, and when. After the service you have a page to send to the team or put in the newsletter.",
+    steps: [
+      {
+        title: "Click Service summary",
+        text: "It’s in the preview panel, above the heard verses. You don’t have to turn anything on during the service.",
+        image: "1-open",
+        alt: "The Heard verses panel with the Service summary button circled",
+      },
+      {
+        title: "Read it and correct it",
+        text: "Click in the text and change what you like. It saves as you type.",
+        image: "2-correct",
+        alt: "The After the service window with the text of the summary circled",
+        tip: "If StageFlo was listening, it may also have heard verses that were not on the screens. **Add them** puts those in too. Some can be wrong, so check them.",
+      },
+      {
+        title: "Add the main points, if you like",
+        text: "With a cloud AI key, **Add main points** writes a short summary of the message and its main points. This sends the words of the sermon to the AI company and costs a few cents. Read it before you share it: the AI can get things wrong.",
+        image: "3-main-points",
+        alt: "The After the service window with the Add main points button circled",
+        tip: "StageFlo must have been listening to the sermon for this. The guide **Get a key for cloud AI** shows how to set up the key.",
+      },
+      {
+        title: "Copy it or save it",
+        text: "**Copy** is for a message or an email. **Save…** makes a PDF.",
+        image: "4-save",
+        alt: "The finished summary with the Save button circled",
+      },
+    ],
+    footer: "Earlier services are in the list at the top of the same window. They stay on this computer for three months. Change that under Keep service summaries in Settings → AI & Listening.",
   },
   // ── Screens and looks ──
   {
@@ -474,6 +602,146 @@ export const guides: Guide[] = [
         alt: "The Add to Plan button circled",
       },
     ],
+  },
+  {
+    slug: "quick-text",
+    cover: "2-type",
+    group: "Plans and services",
+    title: "Put any words on the screens",
+    summary: "A word to explain, a prayer point, a car that’s in the way: type it and show it.",
+    where: "StageFlo · Preview panel",
+    lede: "For words that are not in the plan. Type them, show them, and go straight back to the song.",
+    steps: [
+      {
+        title: "Click the T button",
+        text: "It’s at the top of the preview panel.",
+        image: "1-button",
+        alt: "The preview panel with the T button circled",
+      },
+      {
+        title: "Type or paste your words",
+        text: "They use the same look as your Bible verses, in any language.",
+        image: "2-type",
+        alt: "The Quick Text box with typed words circled",
+      },
+      {
+        title: "Click Show",
+        text: "The words go on the screens at once. To look first, click **Preview** instead: the screens stay as they are.",
+        image: "3-show",
+        alt: "The Quick Text box with the Show button circled",
+        tip: "**Ctrl+Enter**, or **⌘+Enter** on a Mac, does the same as **Show**.",
+      },
+      {
+        title: "Your words are live",
+        text: "They take the place of the song or verse that was up.",
+        image: "4-live",
+        alt: "StageFlo with the typed words live on the screens",
+      },
+      {
+        title: "Go back to where you were",
+        text: "Click the **T** again, then **Back to** and the name of the song.",
+        image: "5-back",
+        alt: "The Quick Text box with the Back to Amazing Grace button circled",
+      },
+    ],
+    footer: "Quick text isn’t saved. For words you use every week, make a slide instead. The phone remote has quick text too.",
+  },
+  {
+    slug: "powerpoint",
+    cover: "3-follow",
+    group: "Plans and services",
+    title: "Use a PowerPoint in the service",
+    summary: "Bring in the slides once. When somebody changes the file, StageFlo follows.",
+    where: "StageFlo · Slides tab",
+    lede: "Announcements or sermon slides made in PowerPoint become slides in StageFlo, in the same plan as your songs and verses.",
+    steps: [
+      {
+        title: "Import the file",
+        text: "In the **Slides** tab, click the grey page button and choose the PowerPoint. The words stay as text, so you can still change them.",
+        image: "1-import",
+        alt: "The Slides tab with the button for importing editable text circled",
+        tip: "The purple screen button beside it keeps every slide exactly as designed, as pictures, and also takes PDF files. It needs the free LibreOffice on the computer. On Windows, PowerPoint is enough for PowerPoint files.",
+      },
+      {
+        title: "Click the link button on the deck",
+        text: "Point at the imported deck and its buttons appear. You can skip this and the next step if the file won’t change.",
+        image: "2-link",
+        alt: "An imported deck with its link button circled",
+      },
+      {
+        title: "Tick Keep up to date with its file",
+        text: "When the file is saved again, the new slides come in by themselves, also in your plans. This works with a file in OneDrive that somebody else changes, once OneDrive has brought it to this computer.",
+        image: "3-follow",
+        alt: "The deck’s file box with Keep up to date with its file ticked",
+        tip: "A new version never comes in while the slides are on the screens. It waits until they are off. If you changed the slides in StageFlo, they stay until you click **Update now**.",
+      },
+      {
+        title: "Add the deck to the plan",
+        text: "Open your plan, point at the deck and click the book button.",
+        image: "4-add",
+        alt: "An imported deck with its Add entire deck to service plan button circled",
+      },
+      {
+        title: "It’s in the plan",
+        text: "The whole deck is one item. In the service, go through its slides like the verses of a song.",
+        image: "5-in-the-plan",
+        alt: "StageFlo with the Announcements deck open from the plan",
+      },
+    ],
+    footer: "Slides hidden in PowerPoint are left out. Charts and SmartArt come in as pictures, which needs PowerPoint or LibreOffice on the computer.",
+  },
+  {
+    slug: "connect-claude",
+    cover: "4-allow",
+    group: "Plans and services",
+    title: "Let Claude build the plan",
+    summary: "Optional. Connect the Claude app, then ask for a plan in your own words.",
+    where: "StageFlo · Settings → AI & Listening",
+    lede: "Tell Claude what Sunday looks like, and it finds the songs and verses in your library and puts them in a plan. You see every change and can undo it, and it asks before it touches the screens.",
+    before: {
+      title: "Before you start",
+      items: [
+        "Install the **Claude** desktop app on the same computer as StageFlo, and sign in. A browser or phone won’t do.",
+        "What Claude looks up in your library, such as the words of a song, is sent to Anthropic, the company that makes Claude.",
+        "This is not the cloud AI key. You don’t need a key here.",
+      ],
+    },
+    steps: [
+      {
+        title: "Click Connect the Claude app",
+        text: "It’s in **Settings → AI & Listening**, under **Claude**. Claude opens and asks to install StageFlo: choose **Install**.",
+        image: "1-connect",
+        alt: "The Claude settings with the Connect the Claude app button circled",
+        tip: "If Claude doesn’t open, double-click **StageFlo for Claude** in your Downloads folder. That file holds the key to your StageFlo, so don’t share it.",
+      },
+      {
+        title: "Ask for a plan",
+        text: "Keep StageFlo open and write to Claude as you would to a friend: *“Make a plan for Sunday 3 January. Start with Amazing Grace, then read Psalm 23:1-4.”* The plan appears in StageFlo.",
+        image: "2-plan",
+        alt: "A plan in StageFlo with a song and a Bible reading, made by Claude",
+        tip: "Claude can only use songs that are in your library. It can also answer questions, such as *“What is in Sunday’s plan?”* or *“Which of our songs are about hope?”*",
+      },
+      {
+        title: "Undo it if it isn’t right",
+        text: "A note in the corner says what changed. **Undo** takes back the whole piece of work.",
+        image: "3-undo",
+        alt: "The note about Claude’s plan changes with the Undo button circled",
+      },
+      {
+        title: "Nothing goes live without you",
+        text: "If you ask Claude to show something, StageFlo asks you first. Click **Allow** or **No**.",
+        image: "4-allow",
+        alt: "StageFlo asking whether Claude may show John 3:16, with Allow circled",
+        tip: "**Stop asking today** lets Claude change the screens without asking until StageFlo closes. Leave it alone if you’re not sure.",
+      },
+      {
+        title: "Change your mind any time",
+        text: "In the same settings you see the plan changes Claude made, each with its own **Undo**. **Let AI control the screens** is off unless you turn it on. **Disconnect** ends the connection.",
+        image: "5-settings",
+        alt: "The Claude settings with the switch for controlling the screens circled",
+      },
+    ],
+    footer: "Claude can read your songs, verses, plans and media list, and change plans, slides on the screens, timers and the stage message. It can’t change or delete your songs.",
   },
   {
     slug: "hotkeys",

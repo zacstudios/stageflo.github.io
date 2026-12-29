@@ -1,4 +1,59 @@
 {
+ "ai-key/1-company": {
+  "boxes": [
+   [
+    3.1,
+    49.2,
+    19.1,
+    66.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "ai-key/2-get-key": {
+  "boxes": [
+   [
+    22.9,
+    75.2,
+    29.6,
+    86.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "ai-key/3-paste": {
+  "boxes": [
+   [
+    83.2,
+    48.8,
+    96.7,
+    67.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "ai-key/4-on": {
+  "boxes": [
+   [
+    91.6,
+    18.2,
+    96.8,
+    28.6
+   ]
+  ],
+  "kind": "tap"
+ },
+ "ai-key/5-credit": {
+  "boxes": [
+   [
+    76.7,
+    37.1,
+    86.6,
+    50.6
+   ]
+  ],
+  "kind": "tap"
+ },
  "backups/1-open": {
   "boxes": [
    [
@@ -86,6 +141,50 @@
    ]
   ],
   "kind": "look"
+ },
+ "connect-claude/1-connect": {
+  "boxes": [
+   [
+    78.7,
+    42.6,
+    96.7,
+    73.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "connect-claude/3-undo": {
+  "boxes": [
+   [
+    68.9,
+    18.8,
+    87.9,
+    46.4
+   ]
+  ],
+  "kind": "tap"
+ },
+ "connect-claude/4-allow": {
+  "boxes": [
+   [
+    76.6,
+    70.2,
+    95.2,
+    89.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "connect-claude/5-settings": {
+  "boxes": [
+   [
+    91.6,
+    49.3,
+    96.8,
+    58.3
+   ]
+  ],
+  "kind": "tap"
  },
  "hotkeys/1-open": {
   "boxes": [
@@ -258,6 +357,116 @@
   ],
   "kind": "look"
  },
+ "powerpoint/1-import": {
+  "boxes": [
+   [
+    71.7,
+    51.4,
+    84.8,
+    87.6
+   ]
+  ],
+  "kind": "tap"
+ },
+ "powerpoint/2-link": {
+  "boxes": [
+   [
+    74.4,
+    62.6,
+    85.2,
+    81.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "powerpoint/3-follow": {
+  "boxes": [
+   [
+    81.8,
+    23.9,
+    91.4,
+    34.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "powerpoint/4-add": {
+  "boxes": [
+   [
+    66.6,
+    62.6,
+    77.4,
+    81.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "powerpoint/5-in-the-plan": {
+  "boxes": [
+   [
+    21,
+    14,
+    77,
+    46
+   ]
+  ],
+  "kind": "look"
+ },
+ "quick-text/1-button": {
+  "boxes": [
+   [
+    72.6,
+    3.8,
+    85.1,
+    15.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "quick-text/2-type": {
+  "boxes": [
+   [
+    6.2,
+    21.0,
+    95.6,
+    66.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "quick-text/3-show": {
+  "boxes": [
+   [
+    75.0,
+    73.4,
+    95.6,
+    89.9
+   ]
+  ],
+  "kind": "tap"
+ },
+ "quick-text/4-live": {
+  "boxes": [
+   [
+    78,
+    12,
+    99,
+    38
+   ]
+  ],
+  "kind": "look"
+ },
+ "quick-text/5-back": {
+  "boxes": [
+   [
+    6.2,
+    73.8,
+    48.1,
+    89.5
+   ]
+  ],
+  "kind": "tap"
+ },
  "run-service/1-double-click": {
   "boxes": [
    [
@@ -384,6 +593,50 @@
    ]
   ],
   "kind": "look"
+ },
+ "service-summary/1-open": {
+  "boxes": [
+   [
+    52.2,
+    20.3,
+    93.3,
+    34.5
+   ]
+  ],
+  "kind": "tap"
+ },
+ "service-summary/2-correct": {
+  "boxes": [
+   [
+    4.9,
+    17.7,
+    95.0,
+    70.3
+   ]
+  ],
+  "kind": "look"
+ },
+ "service-summary/3-main-points": {
+  "boxes": [
+   [
+    68.3,
+    79.2,
+    92.9,
+    86.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "service-summary/4-save": {
+  "boxes": [
+   [
+    79.7,
+    86.8,
+    95.0,
+    94.6
+   ]
+  ],
+  "kind": "tap"
  },
  "set-up-screens/1-numbers": {
   "boxes": [

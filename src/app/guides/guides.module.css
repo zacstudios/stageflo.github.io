@@ -134,6 +134,45 @@
   color: var(--ink);
 }
 
+.choices {
+  margin-left: 44px;
+  max-width: 62ch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-solid);
+}
+
+.choices details + details {
+  border-top: 1px solid var(--line);
+}
+
+.choices summary {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.choices ol {
+  margin: 0;
+  padding: 0 1rem 0 2.4rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.choices li + li {
+  margin-top: 0.4rem;
+}
+
+.choices strong {
+  color: var(--ink);
+}
+
+.choices a {
+  display: inline-block;
+  padding: 0.8rem 1rem 1rem;
+}
+
 .figure {
   margin: 0 0 0 44px;
 }
@@ -243,6 +282,7 @@
 
 @media (max-width: 560px) {
   .text,
+  .choices,
   .figure,
   .tip {
     margin-left: 0;
