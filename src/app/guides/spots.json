@@ -1,4 +1,59 @@
 {
+ "add-bible/1-open": {
+  "boxes": [
+   [
+    92.1,
+    12.9,
+    98.4,
+    41.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "add-bible/2-download": {
+  "boxes": [
+   [
+    3.1,
+    59.9,
+    21.1,
+    90.8
+   ]
+  ],
+  "kind": "tap"
+ },
+ "add-bible/3-choose-file": {
+  "boxes": [
+   [
+    81.9,
+    71.2,
+    96.8,
+    93.0
+   ]
+  ],
+  "kind": "tap"
+ },
+ "add-bible/4-details": {
+  "boxes": [
+   [
+    3.1,
+    77.8,
+    11.6,
+    94.7
+   ]
+  ],
+  "kind": "tap"
+ },
+ "add-bible/5-use": {
+  "boxes": [
+   [
+    3.0,
+    3.8,
+    54.0,
+    11.3
+   ]
+  ],
+  "kind": "tap"
+ },
  "ai-key/1-company": {
   "boxes": [
    [

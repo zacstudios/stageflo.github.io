@@ -920,6 +920,78 @@ export const guides: Guide[] = [
 
   // ── Library ──
   {
+    slug: "add-bible",
+    cover: "2-download",
+    group: "Your library",
+    title: "Add a Bible",
+    summary: "Download one in StageFlo, or bring in a free Bible file from the internet.",
+    where: "StageFlo · Settings → Songs & Bible",
+    lede: "You need at least one Bible before you can show verses. Add a second one to show two languages together.",
+    steps: [
+      {
+        title: "Open Settings → Songs & Bible, then Bible",
+        text: "**Installed** shows the Bibles you already have.",
+        image: "1-open",
+        alt: "The Songs & Bible settings with the Bible tab circled",
+      },
+      {
+        title: "Choose a Bible and click Download & Import",
+        text: "The list has Bibles in English, Malayalam, Hindi, Tamil, Telugu and Spanish. Wait for **Import complete!** It can’t be done while the screens are on.",
+        image: "2-download",
+        alt: "Add a Bible, with the Download & Import button circled",
+      },
+      {
+        title: "Not in the list? Use a file",
+        text: "Get a free Bible file from one of the places below, then click **Choose File…** and pick it. It has to be a **Zefania** or **OSIS** file, and its name ends in **.xml**.",
+        image: "3-choose-file",
+        alt: "Add a Bible, with the Choose File button circled",
+        choices: [
+          {
+            title: "Open Bibles: older Bibles in many languages",
+            link: { label: "Open Bibles on GitHub", href: "https://github.com/seven1m/open-bibles" },
+            items: [
+              "Czech, Danish, Dutch, English, Finnish, German, Hungarian, Italian, Korean, Norwegian, Polish, Russian, Swedish, Tagalog, Vietnamese and more. The page lists the licence of each one.",
+              "Click a file with **osis** or **zefania** in its name, then the download button above the text (**Download raw file**).",
+              "Files with **usfx** in the name don’t open in StageFlo. Neither does the King James file: download that Bible in StageFlo instead.",
+            ],
+          },
+          {
+            title: "Zefania Bibles: also Hindi and Malayalam",
+            link: { label: "Zefania Bibles on SourceForge", href: "https://sourceforge.net/projects/zefania-sharp/files/Bibles/" },
+            items: [
+              "Open the folder of your language, such as **HIN** for Hindi or **MAL** for Malayalam, and download the file. It is a zip file: open it first, and choose the **.xml** file inside.",
+              "**Hindi Indian Revised Version**: free to use and share, if you name its makers, Bridge Connectivity Solutions. Some verses end with references to other verses, and these show on the screens too.",
+              "**Malayalam 1910**: the old Sathyavedapusthakam. The file says it is in the public domain, so anyone may use it.",
+              "This site doesn’t say who owns each Bible. Check the others before you use them.",
+            ],
+          },
+          {
+            title: "Not sure a Bible is free? Look it up",
+            link: { label: "The list on eBible.org", href: "https://ebible.org/find/" },
+            items: [
+              "It lists Bibles in hundreds of languages. Open one to read its copyright. Those on a grey background need the owner’s permission before you share them.",
+              "This is for looking up only: its download files don’t open in StageFlo yet.",
+              "Most newer Bibles, such as the NIV and the ESV, belong to a publisher. Ask the publisher what your church may show.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Check the details and click Import",
+        text: "StageFlo fills in the names and the language from the file. **Script** always says **latin**, so change it if your Bible uses other letters: **malayalam**, **tamil**, **telugu**, or **devanagari** for Hindi.",
+        image: "4-details",
+        alt: "The details of a Malayalam Bible file with the Import button circled",
+      },
+      {
+        title: "Choose it in the Bible tab",
+        text: "The first box is your main Bible. Click **+** beside it to add a second one: both go on the screens together.",
+        image: "5-use",
+        alt: "The Bible tab with an English and a Malayalam Bible chosen, both circled",
+      },
+    ],
+    footer: "To remove a Bible, click the bin beside it under Installed.",
+  },
+  {
     slug: "bible",
     cover: "4-paste-dialog",
     group: "Your library",
@@ -929,7 +1001,7 @@ export const guides: Guide[] = [
     lede: "Find a verse by reference or by its words, then add it to the plan, or paste every reference from the sermon notes at once.",
     before: {
       title: "Before you start",
-      items: ["Download or import a Bible in **Settings → Songs & Bible**."],
+      items: ["Download or import a Bible in **Settings → Songs & Bible**. The guide **Add a Bible** shows how."],
     },
     steps: [
       {

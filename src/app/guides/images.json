@@ -1,4 +1,24 @@
 {
+  "add-bible/1-open": {
+    "width": 1170,
+    "height": 139
+  },
+  "add-bible/2-download": {
+    "width": 974,
+    "height": 152
+  },
+  "add-bible/3-choose-file": {
+    "width": 974,
+    "height": 215
+  },
+  "add-bible/4-details": {
+    "width": 974,
+    "height": 266
+  },
+  "add-bible/5-use": {
+    "width": 600,
+    "height": 718
+  },
   "ai-key/1-company": {
     "width": 974,
     "height": 242
