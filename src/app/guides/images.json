@@ -4,16 +4,16 @@
     "height": 820
   },
   "backups/2-library-backup": {
-    "width": 972,
-    "height": 104
+    "width": 940,
+    "height": 132
   },
   "backups/3-portable": {
-    "width": 972,
-    "height": 105
+    "width": 940,
+    "height": 85
   },
   "backups/4-import": {
-    "width": 972,
-    "height": 105
+    "width": 940,
+    "height": 85
   },
   "bible/1-search": {
     "width": 2880,
@@ -48,8 +48,8 @@
     "height": 103
   },
   "livestream-look/1-new-look": {
-    "width": 371,
-    "height": 210
+    "width": 974,
+    "height": 104
   },
   "livestream-look/2-templates": {
     "width": 936,
@@ -60,19 +60,19 @@
     "height": 820
   },
   "livestream-look/4-ndi-settings": {
-    "width": 288,
-    "height": 204
+    "width": 938,
+    "height": 105
   },
   "livestream-look/5-look-on-ndi": {
-    "width": 940,
-    "height": 140
+    "width": 938,
+    "height": 170
   },
   "lower-third/1-style": {
-    "width": 974,
+    "width": 940,
     "height": 196
   },
   "lower-third/2-static-link": {
-    "width": 974,
+    "width": 940,
     "height": 104
   },
   "lower-third/3-keying": {
@@ -135,25 +135,21 @@
     "width": 1652,
     "height": 510
   },
-  "set-up-screens/1-identify": {
-    "width": 974,
-    "height": 162
+  "set-up-screens/1-numbers": {
+    "width": 973,
+    "height": 428
   },
-  "set-up-screens/2-add-screen": {
+  "set-up-screens/2-choose": {
+    "width": 972,
+    "height": 233
+  },
+  "set-up-screens/3-apply": {
     "width": 940,
-    "height": 177
-  },
-  "set-up-screens/3-add-screen-sheet": {
-    "width": 480,
-    "height": 346
-  },
-  "set-up-screens/4-apply": {
-    "width": 319,
     "height": 68
   },
-  "set-up-screens/5-your-setup": {
-    "width": 974,
-    "height": 162
+  "set-up-screens/4-more": {
+    "width": 1180,
+    "height": 820
   },
   "share-plan/1-export": {
     "width": 1638,
@@ -204,32 +200,32 @@
     "height": 105
   },
   "stage-layout/1-new-layout": {
-    "width": 344,
-    "height": 210
+    "width": 974,
+    "height": 106
   },
   "stage-layout/2-name": {
-    "width": 973,
-    "height": 186
+    "width": 972,
+    "height": 198
   },
   "stage-layout/3-chords": {
     "width": 972,
     "height": 697
   },
   "stage-layout/4-choose": {
-    "width": 966,
-    "height": 131
+    "width": 972,
+    "height": 104
   },
   "standby/1-standby-background": {
-    "width": 972,
+    "width": 938,
     "height": 105
   },
   "standby/2-visualizer": {
-    "width": 972,
-    "height": 437
+    "width": 938,
+    "height": 356
   },
   "standby/3-check-cleared": {
-    "width": 787,
-    "height": 452
+    "width": 980,
+    "height": 386
   },
   "sunday-template/1-templates-button": {
     "width": 1638,
@@ -261,7 +257,7 @@
   },
   "team-phones/2-stage-link-pin": {
     "width": 972,
-    "height": 237
+    "height": 332
   },
   "team-phones/3-phone-home": {
     "width": 780,
@@ -301,11 +297,11 @@
   },
   "voice-to-verse/4-heard": {
     "width": 672,
-    "height": 634
+    "height": 620
   },
   "voice-to-verse/5-send-live": {
-    "width": 636,
-    "height": 342
+    "width": 668,
+    "height": 336
   },
   "voice-to-verse/6-on-screen": {
     "width": 2880,
@@ -313,6 +309,6 @@
   },
   "voice-to-verse/7-maybe": {
     "width": 660,
-    "height": 754
+    "height": 722
   }
 }

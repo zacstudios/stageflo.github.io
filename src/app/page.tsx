@@ -262,7 +262,7 @@ export default async function Home() {
         <section className={styles.section} id="voice-to-verse">
           <h2>It hears the sermon and finds the verse</h2>
           <p className={styles.note}>
-            New in 2.2, in English and Malayalam. Sound stays on your computer, and you choose what goes live.
+            In English and Malayalam. Sound stays on your computer, and you choose what goes live.
           </p>
           <Voice />
           <div className={styles.more}>

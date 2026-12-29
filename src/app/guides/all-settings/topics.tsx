@@ -19,9 +19,9 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li>Install StageFlo from the downloads page and launch the app.</li>
               <li>In Settings → Songs &amp; Bible, import a song pack or add songs manually.</li>
               <li>In Settings → Songs &amp; Bible, download or import a translation.</li>
-              <li>Open Settings → Screens, click <strong>Identify screens</strong>, add your audience and stage screens with <strong>Add Screen…</strong>, and press <strong>Apply</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
+              <li>Open Settings → Screens, choose what each screen shows, such as <strong>Audience</strong> and <strong>Stage</strong>, and press <strong>Apply</strong>. See <a href="#set-up-screens">How to: Set Up Your Screens</a>.</li>
               <li>Make a plan from the <strong>Sunday Service</strong> template and add 2–3 songs and one scripture passage to its sections.</li>
-              <li>Choose a library folder in Settings → Backup if you want the same library available on another PC.</li>
+              <li>Choose a library folder in Settings → Advanced if you want the same library available on another PC.</li>
               <li>Open Settings → Phones and scan <strong>Scan to join</strong> on a phone; pick the stage link for the singer view.</li>
               <li>Practice Next/Previous with the hotkeys or the phone remote before going live.</li>
             </ol>
@@ -339,7 +339,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <ul>
               <li><strong>Parallel versions</strong> — up to two versions go on the screens with your main one. In <strong>Filters</strong>, turn on more installed Bibles to read in the list; those never appear on the outputs. When the panel is wide, versions sit side by side in columns.</li>
               <li><strong>Version sets</strong> — save the versions you use together from the <strong>Sets</strong> button above the search box, and switch between them in one click.</li>
-              <li><strong>Previews</strong> — rest the pointer on a verse number to read the verse and its other versions. Right-click a verse for its cross references and Word study.</li>
+              <li><strong>Verse numbers</strong> — in the grid, click a number to put the verse in the preview; its words show above the numbers, in every version you picked. Right-click a verse for its cross references and Word study.</li>
               <li><strong>Next chapter</strong> — use the arrows beside the chapter name, or press → again at the end of a chapter to carry on into the next one. A plan passage carries on with its next verse first.</li>
               <li><strong>Grid or list</strong> — one switch moves books, chapters and verses between a grid and a list. Recently used books and chapters are marked.</li>
               <li><strong>Book names</strong> — in <strong>Filters</strong>, turn on <strong>Book names in Malayalam</strong> (or Hindi or Telugu) to show book names, and the reference on screen, in your main version&apos;s language.</li>
@@ -699,7 +699,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <p>
               Do this once for your room, before the first service. Everything is in{" "}
-              <strong>Settings → Screens</strong>. An <strong>output</strong> is what a group of people sees:
+              <strong>Settings → Screens</strong>. Every connected screen has one line, and you choose what it shows:
             </p>
             <ul>
               <li><strong>Audience</strong> — the main screens for the congregation.</li>
@@ -708,29 +708,23 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Center Stage</strong> — a screen behind the team, with the text in a band.</li>
             </ul>
             <ol>
-              <li><strong>Connect the screens</strong> to the computer and set them up in your computer&apos;s display settings as separate displays, not mirrored. Click <strong>Refresh</strong> if one doesn&apos;t appear.</li>
-              <li><strong>Find out which is which.</strong> Click <strong>Identify screens</strong>, next to <strong>Your setup</strong>: every screen shows its number. Click it again to hide them.</li>
-              <li><strong>Add a screen to an output.</strong> Click <strong>Add Screen…</strong> and answer three questions: which screen, what it shows (Audience, Stage, Lower Third or Center Stage) and its look. For a second Audience screen it also asks whether both show the <strong>Same picture</strong> or <strong>One wide picture</strong> across them.</li>
-              <li><strong>Choose how the screens are used</strong> when an output has two or more: <strong>Only the selected screen</strong> (press <strong>Show here</strong> on the one to use; it then says <strong>Showing</strong>), <strong>Same picture</strong> on all of them, <strong>One wide picture</strong> across them, or <strong>Edge blend</strong> for overlapping projectors. With Same picture, One wide picture and Edge blend, the <strong>↑ ↓</strong> arrows on each screen&apos;s row set their order, left to right.</li>
-              <li><strong>Pick a look</strong> in the output&apos;s <strong>Look</strong> section (or <strong>Layout</strong> for Stage, <strong>Style</strong> for Lower Third), and what it shows <strong>When cleared</strong>, such as a picture or a moving visualizer.</li>
-              <li><strong>Fit the picture</strong> under <strong>Adjustments</strong>: <strong>Output Scale</strong>, overlap for edge blending, a <strong>Color</strong> overlay to match projectors, and <strong>Corner Pin</strong> for a projector at an angle. <strong>Test Pattern</strong>, under <strong>Tools</strong>, puts bars or a grid on every output to line them up.</li>
-              <li><strong>Press Apply.</strong> Changes on the Screens page wait until you do; the top of the page says <strong>Changes not applied</strong> until then, so nothing jumps between screens while you set up.</li>
+              <li><strong>Connect the screens</strong> to the computer and set them up in your computer&apos;s display settings as separate displays, not mirrored. Click <strong>Find Screens Again</strong> if one doesn&apos;t appear.</li>
+              <li><strong>Find out which is which.</strong> Click <strong>Show Numbers on Screens</strong>: every screen shows its number. Click it again to hide them. Two screens of the same model also get their number after the name.</li>
+              <li><strong>Choose what each screen shows</strong> in the list on its line: Audience, Stage, Lower Third, Center Stage or Nothing. The list beside it chooses its look.</li>
+              <li><strong>With two Audience screens</strong> (or two of another kind), choose how they work together: <strong>Same picture</strong>, <strong>One wide picture</strong> across them, or <strong>Edge blend</strong> for overlapping projectors. The arrows set their order, left to right.</li>
+              <li><strong>Fit the picture</strong> under <strong>More</strong>, which shows when you point at a screen: <strong>Picture size</strong>, a <strong>Tint</strong> to match projectors, <strong>Cut corners</strong> to hide a corner that spills off the screen, and a <strong>Test Pattern</strong>. You can also give the screen a name.</li>
+              <li><strong>Press Apply.</strong> It shows after a change, with <strong>Undo All</strong> beside it. Nothing on the screens changes until you press it, so nothing jumps while you set up.</li>
             </ol>
             <p>
-              The <strong>Your setup</strong>{" "}cards at the top show each output at a glance: on or off, its screens and
-              its look. Click a card to open that output&apos;s page. A yellow note warns when two outputs share a
-              screen, as one would cover the other.
-            </p>
-            <p>
-              StageFlo remembers each screen, even when the computer numbers it differently after a restart, so the
-              outputs come back where you put them. If two outputs ever come up on each other&apos;s screens, click{" "}
-              <strong>Swap screens</strong>, next to <strong>Identify screens</strong>, choose the pair, such as{" "}
-              <strong>Audience ⇄ Stage</strong>, and press <strong>Apply</strong>.
+              StageFlo remembers each screen, even when the computer numbers it differently after a restart, so
+              everything comes back where you put it. To swap two screens, change their two lists and press{" "}
+              <strong>Apply</strong>. A yellow note warns when two things are on one screen, as one would cover the
+              other.
             </p>
             <div className={styles.callout}>
               <strong>A typical church:</strong> Audience on the projector (or two projectors with <strong>Same
-              picture</strong>), Stage on a monitor at the front of the stage, and the <strong>NDI Output</strong>{" "}
-              of Audience turned on with a <strong>Livestream</strong> look for the stream. Singers without a
+              picture</strong>), Stage on a monitor at the front of the stage, and Audience turned on under{" "}
+              <strong>Streaming</strong> with a <strong>Livestream</strong> look for the stream. Singers without a
               monitor use the stage link on their phones; see <a href="#settings-remote">Remote Control</a>.
             </div>
           </>
@@ -755,47 +749,43 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
       },
       {
         id: "settings-screens",
-        title: "Output settings",
+        title: "Screens",
         body: (
           <>
             <p>
-              Everything about where each output goes, on one page per output. Found in Settings → Screens. For a
-              first setup, follow <a href="#set-up-screens">How to: Set Up Your Screens</a>.
+              What each connected screen shows, all on one page. Found in Settings → Screens. For a first setup, follow <a href="#set-up-screens">How to: Set Up Your Screens</a>.
             </p>
             <div className={styles.quickGrid}>
               <article className={styles.quickCard}>
-                <h3>Your setup</h3>
-                <p>A card for Audience, Stage, Lower Third and Center Stage: on or off, its screens and its look. Click one for its page. <strong>Identify screens</strong> shows each screen&apos;s number on the screen itself.</p>
+                <h3>What each screen shows</h3>
+                <p>One line for each screen: Audience, Stage, Lower Third, Center Stage or Nothing, and its look or layout. <strong>Show Numbers on Screens</strong> shows each screen&apos;s number on the screen itself.</p>
               </article>
               <article className={styles.quickCard}>
-                <h3>Screens</h3>
-                <p>The output&apos;s screens, each with its own switch. <strong>Add Screen…</strong> adds one. With <strong>Only the selected screen</strong>, <strong>Show here</strong> picks the one in use; with Same picture, One wide picture or Edge blend, <strong>↑ ↓</strong> set the order.</p>
+                <h3>More</h3>
+                <p>Point at a screen for <strong>More</strong>: a live preview of what is on it, its name, <strong>Edit look…</strong>, picture size, tint, <strong>Cut corners</strong> and the test pattern. <strong>Also show here</strong> puts a second thing on the same screen.</p>
               </article>
               <article className={styles.quickCard}>
-                <h3>Look, Layout or Style</h3>
-                <p>How the output shows the slides: a look for Audience and Center Stage, a layout for Stage, a style for Lower Third. <strong>+ New</strong> and <strong>Edit…</strong> open it in Looks.</p>
+                <h3>Two or more of a kind</h3>
+                <p>Same picture, One wide picture, or Edge blend with the overlap in pixels. The arrows set the order. With Same picture, each screen can have its own look.</p>
               </article>
               <article className={styles.quickCard}>
-                <h3>When cleared</h3>
-                <p>The standby background for Audience (also used by NDI and Center Stage): none, a colour, pictures and videos that take turns, or a visualizer. The preview&apos;s <strong>Cleared</strong> shows it.</p>
+                <h3>When the screen is cleared</h3>
+                <p>What Audience shows then (also NDI and Center Stage): nothing, a colour, pictures and videos that take turns, or a visualizer. Click <strong>Change…</strong>. The preview&apos;s <strong>Cleared</strong> shows it.</p>
               </article>
               <article className={styles.quickCard}>
-                <h3>NDI Output</h3>
-                <p>Send the output as an NDI stream on the local network, with a source name and framerate. On Audience, the stream can have its own look, such as Livestream.</p>
-              </article>
-              <article className={styles.quickCard}>
-                <h3>Adjustments</h3>
-                <p><strong>Hardware</strong>: output scale, columns and edge-blend overlap. <strong>Color</strong>: a tint to match projectors. <strong>Corner Pin</strong>: correct a projector at an angle. <strong>Test Pattern</strong> is under Tools.</p>
+                <h3>Streaming</h3>
+                <p>The lower third link for OBS and its live style, and an NDI switch for each kind of screen, with a source name and framerate. The Audience stream can have its own look, such as Livestream.</p>
               </article>
             </div>
             <div className={styles.callout}>
-              Changes on the Screens page wait for <strong>Apply</strong>; the top of the page says <strong>Changes not
-              applied</strong> until you press it. <strong>Refresh</strong> looks again for connected screens.
+              Which screen shows what, and its look, wait for <strong>Apply</strong>. What shows when cleared, and NDI
+              on or off, change at once. A screen that is
+              unplugged stays in the list until you click <strong>Forget</strong>.
             </div>
             <Figure
               src="/screenshots/docs/settings-screens.png"
-              alt="Settings, Screens: Your setup cards for Audience, Stage, Lower Third and Center Stage, and the Audience output's screens."
-              caption="Settings → Screens. The yellow note appears when two outputs share one screen."
+              alt="Settings, Screens: one line for each connected screen, with what it shows and its look."
+              caption="Settings → Screens: one line for each screen."
               width={1920}
               height={1400}
             />
@@ -814,23 +804,25 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               shows only the main language over a transparent background. Found in Settings → Looks.
             </p>
             <ul>
-              <li><strong>Standard and your looks</strong> — tabs along the top. <strong>+ New look</strong> opens templates shown with the slide on the screens: Livestream, Green screen, Side screens, Text at the top, Main language only, Confidence, High contrast and more.</li>
-              <li><strong>Lines</strong> — for the main, second and third language, the reference and the version name: <strong>Show</strong>, font, size, style and colour. In a look, each value reads <strong>Same as Standard</strong> until you change it.</li>
-              <li><strong>Layout</strong> — text position (top, middle, bottom, or a <strong>Custom</strong> band), alignment, text style (plain, bars, a panel or a frame), background, and whether pictures on slides show.</li>
-              <li><strong>Used on</strong> — which outputs use the look; click one to open that output&apos;s page. Looks are chosen on each output&apos;s page in <a href="#settings-screens">Screens</a>.</li>
+              <li><strong>Text size</strong> — one slider for all languages together.</li>
+              <li><strong>A font for each language</strong> — such as Malayalam, Hindi and English, used in every look.</li>
+              <li><strong>Lines shown</strong> — the main, second and third language, the reference and the version name, each on or off. The main line is a song&apos;s own language and the main Bible version.</li>
+              <li><strong>Text colour, Text position and Background</strong> — one colour for all languages, with the second and third a little softer.</li>
+              <li><strong>More text options</strong> — font, size, bold and colour for each line, alignment, text style (plain, bars, a panel or a frame), and <strong>Reset…</strong>.</li>
+              <li><strong>Undo</strong> — at the top right after a change. It takes back one change at a time while Settings is open.</li>
+              <li><strong>Extra looks</strong> — listed at the bottom. <strong>+ New look</strong> opens templates: Livestream, Green screen, Side screens, Text at the top, Main language only, Confidence, High contrast and more. A look&apos;s page lists only what is <strong>Different from Standard</strong>; <strong>Also change</strong> adds something, and the <strong>X</strong> makes it the same as Standard again.</li>
               <li><strong>When cleared</strong> — a look with a colour or transparent background can keep it when the screen is cleared, so a keyed livestream doesn&apos;t suddenly show the standby picture.</li>
-              <li><strong>Compare with Standard</strong> shows a look beside Standard.</li>
+              <li><strong>Compare with Standard</strong>, under the preview, shows a look beside Standard. Choose where a look is used in <a href="#settings-screens">Screens</a>.</li>
             </ul>
             <p>
               Default sizes are 84 for the main language, 72 and 60 for the second and third, 36 for the reference
               and 28 for the version name, on a 1920×1080 slide; longer text shrinks to fit. A warning appears if the
-              reference is nearly as large as the main text. <strong>Save as Default</strong> keeps your Standard as the
-              one <strong>Reset</strong> returns to. Fonts for each language are in <strong>Settings → Looks → Language fonts</strong>.
+              reference is nearly as large as the main text.
             </p>
             <Figure
               src="/screenshots/docs/settings-display.png"
-              alt="Settings, Looks: Standard with a sample Malayalam and English slide, and where it is used."
-              caption="Settings → Looks: Standard, + New look, Stage layouts and Lower Third styles."
+              alt="Settings, Looks: a sample Malayalam and English slide, with one text size and a font for each language."
+              caption="Settings → Looks, with its tabs for Audience, Stage and Lower Third."
               width={1920}
               height={1400}
             />
@@ -845,13 +837,13 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <p>
               The stage screen is the confidence monitor for the preacher, singers and band. Each stage screen can
               have its own <strong>layout</strong>, such as a <strong>Band monitor</strong> with chords and a{" "}
-              <strong>Pulpit</strong> screen with the next slide. Layouts are made in Settings → Looks, under{" "}
-              <strong>Stage layouts</strong>, and chosen in <strong>Screens → Stage → Layout</strong> (with Same
-              picture, for each stage screen).
+              <strong>Pulpit</strong> screen with the next slide. Layouts are made in Settings → Looks → <strong>Stage</strong>,
+              under <strong>Extra layouts</strong>, and chosen for each stage screen in <strong>Settings →
+              Screens</strong>.
             </p>
             <ul>
               <li><strong>Template</strong> — <em>Classic</em> (full detail), <em>Focus</em> (larger text), or <em>Compact</em> (current slide only).</li>
-              <li><strong>Accent Color</strong> — highlight colour for the current panel.</li>
+              <li><strong>Accent colour</strong> — highlight colour for the current panel.</li>
               <li><strong>Clock</strong> and <strong>Stage Timer</strong> — a live clock (12 or 24 hour) and the running timer. A section&apos;s clock takes the timer slot when no timer runs.</li>
               <li><strong>Next Slide</strong> — preview the upcoming slide (not in Compact).</li>
               <li><strong>Info Panel</strong> — operator notes and context.</li>
@@ -881,8 +873,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
           <>
             <p>
               The lower third puts the words along the bottom of a livestream. Choose which style is live, and copy
-              the links for OBS, on <strong>Settings → Screens → Lower Third</strong>. How each style looks is changed in{" "}
-              <strong>Settings → Looks → Lower Third styles</strong>.
+              the links for OBS, in <strong>Settings → Screens → Streaming</strong>. How each style looks is changed in{" "}
+              <strong>Settings → Looks → Lower Third</strong>.
             </p>
             <ul>
               <li><strong>Style</strong> — such as Glass, Strip or Side Fade, each with its own look.</li>
@@ -935,10 +927,14 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               </article>
             </div>
             <div className={styles.callout}>
-              <strong>PINs</strong> — each page has its own PIN, shown on the Phones page; click{" "}
-              <strong>Change</strong> for one of your own. Over the internet every page always asks for it, and this
-              can&apos;t be turned off. The switch beside a page asks for it on Wi-Fi too. The stage link only ever
-              reads: its PIN never opens the remote&apos;s controls.
+              <strong>PINs</strong> — one PIN opens every page, shown on the Phones page; click{" "}
+              <strong>Change</strong> for one of your own. Turn off <strong>Same PIN for every page</strong> to give
+              each page its own, so that singers can&apos;t open the phone remote. If you used different PINs before,
+              they stay. Over the internet every page always asks for it, and this
+              can&apos;t be turned off. <strong>PIN on Wi-Fi too</strong> asks for it on the church network as well, and the
+              switch beside a page&apos;s name turns that page off. Stream Deck buttons keep working when the phone
+              remote is off. The stage link only ever
+              reads; it never runs the slides.
             </div>
             <h3>On the Phone</h3>
             <ul>
@@ -1001,13 +997,13 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <p>
               The music director page gives your band leader the live song with chords, the plan, and the
               key and BPM controls on their own phone. Open <code>/md</code> from the remote address and
-              enter the music director PIN. Turn the page on in Settings → Phones; its PIN shows there.
+              enter the PIN. Turn the page on in Settings → Phones; the PIN shows there.
             </p>
             <ul>
               <li><strong>Song number</strong> — the live song&apos;s VerseVIEW or CCLI number shows before its title, such as <strong>#10001 · Aa Inba Illame</strong>.</li>
               <li><strong>Key and BPM</strong> — change the key or BPM for the live song or for songs later in the plan.</li>
               <li><strong>Tap</strong> — tap the beat so every screen&apos;s pulse lines up with the band.</li>
-              <li><strong>Separate access</strong> — the music director PIN cannot control slides, and the operator&apos;s remote PIN does not open this page.</li>
+              <li><strong>Separate access</strong> — this page never runs the slides. Turn off <strong>Same PIN for every page</strong> to give it a PIN of its own.</li>
               <li><strong>Stage message</strong> — send a note to the stage display, such as a cue for the band. See <a href="#stage-message">Stage Message</a>.</li>
               <li>If the operator locks key and BPM, the music director&apos;s taps still line up the beat but leave the BPM alone.</li>
             </ul>
@@ -1040,7 +1036,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
                   <li>Open Settings → Phones.</li>
                   <li>Turn on <strong>Internet</strong>.</li>
                   <li>Show the <strong>Internet</strong> code, or copy the link.</li>
-                  <li>Give singers the Stage link PIN, and the Phone remote PIN only to your operators.</li>
+                  <li>Give the team the PIN. If only your operators should run the slides, turn off <strong>Same PIN for every page</strong> first and give each group the PIN of its page.</li>
                 </ol>
               </article>
               <article className={styles.quickCard}>
@@ -1183,8 +1179,8 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Found in Settings → Backup. This is where you choose the active library folder,
-              consolidate media, export plans, and create full backups.
+              Settings → Backup is for keeping a copy of your library, moving it to another computer and
+              bringing it back. The library folder and the weekly backup switch are in Settings → Advanced.
             </p>
             <div className={styles.quickGrid}>
               <article className={styles.quickCard}>
@@ -1223,16 +1219,22 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             <h3>Weekly Backup</h3>
             <p>
               StageFlo backs up your songs, plans, slides, Bibles and settings by itself once a week, never while you
-              are live, and keeps the last three. Pictures and videos are not in it. Click <strong>Choose Folder</strong>{" "}
-              to keep them on a USB stick or in OneDrive, in case the computer breaks, or <strong>Make One Now</strong>.
+              are live, and keeps the last three. Pictures and videos are not in it. Click <strong>Change…</strong>{" "}
+              to keep them on a USB stick or in OneDrive, in case the computer breaks, or <strong>Back Up Now</strong> to
+              make one yourself. If that folder can&apos;t be used, the backup is saved on this computer instead.
               If you have StageFlo from the Microsoft Store, uninstalling it also deletes your library, so make a
               backup first.
             </p>
-            <h3>Export Types</h3>
+            <h3>Bring Back a Backup</h3>
+            <p>
+              Click <strong>Choose File…</strong>. Your own songs, slides and plans stay, and what is missing is added.
+              StageFlo saves your library as it is first, and it can&apos;t be done while the screens are on.
+            </p>
+            <h3>File Types</h3>
             <ul>
               <li><strong>Portable Plan Export (.sfplan)</strong> — exports the selected plan plus everything needed to open that plan on another PC, including songs, custom slides, overlays, song media and the Bible verse look. On another computer, verses use an installed translation when the original one is missing.</li>
-              <li><strong>Library Backup (.sfbackup)</strong> — plans, songs, Bible data, settings, custom slides, and media references. It does not include the media files themselves.</li>
-              <li><strong>Portable Library Backup (.sfportable)</strong> — everything in a Library Backup plus local media, backgrounds, and overlays, for moving to another PC.</li>
+              <li><strong>Backup (.sfbackup)</strong>, from <strong>Back Up Now</strong> and the weekly backup — plans, songs, Bible data, settings, custom slides, and media references. It does not include the media files themselves.</li>
+              <li><strong>Everything (.sfportable)</strong>, from <strong>Save Everything…</strong> — everything in a backup plus local media, backgrounds, and overlays, for moving to another PC.</li>
               <li><strong>Gather media</strong> (Settings → Advanced → Media clean-up) — copies old local file references into the selected library folder so another PC can use them from the shared library.</li>
               <li><strong>Remove files nothing uses</strong> (same place) — media, backgrounds and overlays you delete are removed from the library folder once nothing has used them for a week. Choose <strong>Clean Up</strong> to do it now; StageFlo shows how much space it will free first.</li>
             </ul>
@@ -1243,7 +1245,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </div>
             <Figure
               src="/screenshots/docs/settings-backup.png"
-              alt="Settings, Backup: weekly backup, library folder, and backups with and without media."
+              alt="Settings, Backup: the last backup, moving to another computer, and bringing back a backup."
               caption="Settings → Backup."
               width={1920}
               height={1400}

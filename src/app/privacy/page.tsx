@@ -36,7 +36,7 @@ export default function PrivacyPage() {
       <main className="page-main policy">
         <header>
           <h1>Privacy Policy</h1>
-          <p>Effective date: December 27, 2026. StageFlo is made by Zac Studios LTD.</p>
+          <p>Effective date: December 29, 2026. StageFlo is made by Zac Studios LTD.</p>
         </header>
         <h2>The StageFlo app</h2>
         <section className="card">

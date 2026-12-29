@@ -91,7 +91,7 @@ export default function FixAProblemPage() {
               <p>Check that the computer is online, then click <strong>Try again</strong> in <strong>Settings → Phones</strong>. Some church or school networks block Cloudflare, which carries the link; ask whoever runs the network to allow it.</p>
             </TopicCard>
             <TopicCard title="The shared library won’t open">
-              <p>Reconnect the cloud/network drive, wait for sync to finish, or choose the default local library from Settings → Backup.</p>
+              <p>Reconnect the cloud/network drive, wait for sync to finish, or go back to the library on this computer in Settings → Advanced.</p>
             </TopicCard>
             <TopicCard title="It says another PC is using the library">
               <p>Close StageFlo on the other machine before opening the shared library here.</p>
