@@ -211,7 +211,8 @@ input[type="checkbox"]:checked {
   background: var(--bg);
   box-shadow: 0 24px 64px rgba(20, 20, 40, 0.35);
 }
-.download-gate-modal h3 { padding-right: 3.5rem; }
+/* As tall as the × beside it, so the words below a short title do not run into it. */
+.download-gate-modal h3 { min-height: 2.25rem; padding-right: 3.5rem; }
 .download-gate-modal p { margin-top: 0.5rem; color: var(--muted); line-height: 1.5; }
 .download-gate-close {
   position: absolute;

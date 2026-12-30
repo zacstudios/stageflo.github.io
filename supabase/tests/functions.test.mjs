@@ -192,3 +192,18 @@ test("the church is kept when it is given, and nobody can change it afterwards",
   await signUp("", form({ church: { odd: true } }));
   assert.equal(tables.download_leads[1].church, "");
 });
+
+test("a sign-up on a phone gets the email with every version to choose from", async () => {
+  const phone = form({ downloadUrl: "https://stageflo.app/get/" });
+  const choices = ["mac", "windows", "mac-intel"].map((computer) => `https://stageflo.app/get/?for=${computer}"`);
+  assert.equal((await signUp("", phone)).status, 200);
+  for (const choice of choices) assert.ok(emails[0].html.includes(choice), choice);
+
+  tables.download_leads[0].email_sent_at = daysAgo(1);
+  await signUp("", phone);
+  for (const choice of choices) assert.ok(emails[1].html.includes(choice), `asking again: ${choice}`);
+
+  await signUp("", form());
+  assert.ok(emails[2].html.includes(choices[1]));
+  assert.ok(!emails[2].html.includes(choices[0]), "on a computer only the one they asked for");
+});

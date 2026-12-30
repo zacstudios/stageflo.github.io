@@ -9,6 +9,7 @@ import "./home/fonts.css";
 import styles from "./home/home.module.css";
 import FreeSpotsCounter from "./components/freeSpotsCounter";
 import GatedDownloadLink from "./components/gatedDownloadLink";
+import { ByDevice, PhoneLink } from "./components/phoneLink";
 import TopNav from "./components/topNav";
 import ZacLogo from "./components/zacLogo";
 import {
@@ -227,36 +228,37 @@ export default async function Home() {
             <h1>Worship slides in every language your church sings</h1>
             <p>It hears the sermon and finds the verse. Your operator decides what goes live.</p>
             <div className={styles.actions}>
-              <GatedDownloadLink
-                className="button button-primary"
-                href={latestMacArm64DownloadUrl}
-                source="desktop"
-                formTitle="Download StageFlo for macOS (Apple Silicon)"
-                phoneLabel="Email me the Mac link"
-              >
-                Download for Mac
-              </GatedDownloadLink>
-              <GatedDownloadLink
-                className="button button-secondary"
-                href={latestWindowsDownloadUrl}
-                source="desktop"
-                formTitle="Download StageFlo for Windows"
-                phoneLabel="Email me the Windows link"
-              >
-                Download for Windows
-              </GatedDownloadLink>
+              <ByDevice phone={<PhoneLink />}>
+                <GatedDownloadLink
+                  className="button button-primary"
+                  href={latestMacArm64DownloadUrl}
+                  source="desktop"
+                  formTitle="Download StageFlo for macOS (Apple Silicon)"
+                >
+                  Download for Mac
+                </GatedDownloadLink>
+                <GatedDownloadLink
+                  className="button button-secondary"
+                  href={latestWindowsDownloadUrl}
+                  source="desktop"
+                  formTitle="Download StageFlo for Windows"
+                >
+                  Download for Windows
+                </GatedDownloadLink>
+              </ByDevice>
             </div>
             <p className={styles.small}>
-              Free for now. Intel Mac?{" "}
-              <GatedDownloadLink
-                className="download-gate-inline-link"
-                href={latestMacX64DownloadUrl}
-                source="desktop"
-                formTitle="Download StageFlo for macOS (Intel)"
-                phoneLabel="Email me the Intel link"
-              >
-                Get the Intel version
-              </GatedDownloadLink>
+              <ByDevice phone="Free for now. For Mac and Windows computers.">
+                Free for now. Intel Mac?{" "}
+                <GatedDownloadLink
+                  className="download-gate-inline-link"
+                  href={latestMacX64DownloadUrl}
+                  source="desktop"
+                  formTitle="Download StageFlo for macOS (Intel)"
+                >
+                  Get the Intel version
+                </GatedDownloadLink>
+              </ByDevice>
             </p>
           </div>
           <Console />
@@ -347,24 +349,24 @@ export default async function Home() {
             <h2>Ready for this Sunday</h2>
             <p>Free for now. Paid plans are coming.</p>
             <div className={styles.actions}>
-              <GatedDownloadLink
-                className="button button-primary"
-                href={latestMacArm64DownloadUrl}
-                source="desktop"
-                formTitle="Download StageFlo for macOS (Apple Silicon)"
-                phoneLabel="Email me the Mac link"
-              >
-                Download for Mac
-              </GatedDownloadLink>
-              <GatedDownloadLink
-                className="button button-secondary"
-                href={latestWindowsDownloadUrl}
-                source="desktop"
-                formTitle="Download StageFlo for Windows"
-                phoneLabel="Email me the Windows link"
-              >
-                Download for Windows
-              </GatedDownloadLink>
+              <ByDevice phone={<PhoneLink />}>
+                <GatedDownloadLink
+                  className="button button-primary"
+                  href={latestMacArm64DownloadUrl}
+                  source="desktop"
+                  formTitle="Download StageFlo for macOS (Apple Silicon)"
+                >
+                  Download for Mac
+                </GatedDownloadLink>
+                <GatedDownloadLink
+                  className="button button-secondary"
+                  href={latestWindowsDownloadUrl}
+                  source="desktop"
+                  formTitle="Download StageFlo for Windows"
+                >
+                  Download for Windows
+                </GatedDownloadLink>
+              </ByDevice>
             </div>
           </div>
           <FreeSpotsCounter />

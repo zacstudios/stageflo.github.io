@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useOnPhone } from "../lib/phone";
 
 /**
  * The site menu, the same on every page so a link never moves or disappears between pages.
@@ -31,6 +32,7 @@ function normalise(path: string): string {
 
 export default function TopNav({ brandLabel, brandHref = "/" }: TopNavProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const onPhone = useOnPhone();
   const pathname = normalise(usePathname() ?? "/");
 
   const closeMenu = () => setIsOpen(false);
@@ -94,7 +96,8 @@ export default function TopNav({ brandLabel, brandHref = "/" }: TopNavProps) {
         onClick={closeMenu}
         aria-current={downloadCurrent ? "page" : undefined}
       >
-        Download
+        {/* Nothing downloads on a phone: the link goes to their email. */}
+        {onPhone ? "Get the link" : "Download"}
       </Link>
 
       <button

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GatedDownloadLink from "../components/gatedDownloadLink";
+import { ByDevice, PhoneLink } from "../components/phoneLink";
 import TopNav from "../components/topNav";
 import {
   CURRENT_VERSION,
@@ -78,48 +79,47 @@ export default async function DownloadsPage() {
           </section>
 
         <section className="section-block" id="desktop">
-          <div className="install-grid downloads-platform-grid">
-            <article className="install-card reveal download-feature-card">
-              <h2>Mac</h2>
-              <p>Apple menu, then About This Mac, shows which chip you have.</p>
-              <div className="cta-row downloads-card-actions">
-                <GatedDownloadLink
-                  className="button button-primary"
-                  href={latestMacArm64DownloadUrl}
-                  source="desktop"
-                  formTitle="Download StageFlo for macOS (Apple Silicon)"
-                  phoneLabel="Email me the link"
-                >
-                  Apple Silicon (M1–M4)
-                </GatedDownloadLink>
-                <GatedDownloadLink
-                  className="button button-secondary"
-                  href={latestMacX64DownloadUrl}
-                  source="desktop"
-                  formTitle="Download StageFlo for macOS (Intel)"
-                  phoneLabel="Email me the Intel link"
-                >
-                  Intel Mac
-                </GatedDownloadLink>
-              </div>
-            </article>
-
-            <article className="install-card reveal download-feature-card">
-              <h2>Windows</h2>
-              <p>Windows 10 or 11.</p>
-              <div className="cta-row downloads-card-actions">
-                <GatedDownloadLink
-                  className="button button-primary"
-                  href={latestWindowsDownloadUrl}
-                  source="desktop"
-                  formTitle="Download StageFlo for Windows"
-                  phoneLabel="Email me the link"
-                >
-                  Windows installer
-                </GatedDownloadLink>
-              </div>
-            </article>
-          </div>
+          <ByDevice phone={<PhoneLink />}>
+            <div className="install-grid downloads-platform-grid">
+              <article className="install-card reveal download-feature-card">
+                <h2>Mac</h2>
+                <p>Apple menu, then About This Mac, shows which chip you have.</p>
+                <div className="cta-row downloads-card-actions">
+                  <GatedDownloadLink
+                    className="button button-primary"
+                    href={latestMacArm64DownloadUrl}
+                    source="desktop"
+                    formTitle="Download StageFlo for macOS (Apple Silicon)"
+                  >
+                    Apple Silicon (M1–M4)
+                  </GatedDownloadLink>
+                  <GatedDownloadLink
+                    className="button button-secondary"
+                    href={latestMacX64DownloadUrl}
+                    source="desktop"
+                    formTitle="Download StageFlo for macOS (Intel)"
+                  >
+                    Intel Mac
+                  </GatedDownloadLink>
+                </div>
+              </article>
+  
+              <article className="install-card reveal download-feature-card">
+                <h2>Windows</h2>
+                <p>Windows 10 or 11.</p>
+                <div className="cta-row downloads-card-actions">
+                  <GatedDownloadLink
+                    className="button button-primary"
+                    href={latestWindowsDownloadUrl}
+                    source="desktop"
+                    formTitle="Download StageFlo for Windows"
+                  >
+                    Windows installer
+                  </GatedDownloadLink>
+                </div>
+              </article>
+            </div>
+          </ByDevice>
         </section>
 
         <section className="install section-block" id="resources">

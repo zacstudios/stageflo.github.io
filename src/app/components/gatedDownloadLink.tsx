@@ -2,15 +2,13 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { isPhone } from "../lib/phone";
+import { useOnPhone } from "../lib/phone";
 
 type GatedDownloadLinkProps = {
   href: string;
   children: React.ReactNode;
   className?: string;
   formTitle?: string;
-  /** What the button says on a phone, where the file is no use and the link is emailed instead. */
-  phoneLabel?: string;
   source: "desktop" | "resource";
 };
 
@@ -50,7 +48,6 @@ export default function GatedDownloadLink({
   children,
   className,
   formTitle = "Get your download",
-  phoneLabel = "Email me the link",
   source,
 }: GatedDownloadLinkProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -63,12 +60,11 @@ export default function GatedDownloadLink({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
-  const [onPhone, setOnPhone] = useState(false);
+  const onPhone = useOnPhone();
   const dialog = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
-    setOnPhone(isPhone());
   }, []);
 
   useEffect(() => {
@@ -215,7 +211,7 @@ export default function GatedDownloadLink({
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
       >
-        {onPhone ? phoneLabel : children}
+        {children}
       </button>
 
       {isOpen && isMounted
@@ -260,7 +256,7 @@ export default function GatedDownloadLink({
                   <span className="download-confirmation-check" aria-hidden="true">✓</span>
                   <div>
                     <p className="download-confirmation-kicker">Check your email</p>
-                    <p>We sent the link to {email.trim()}. Open it on your Mac or Windows computer.</p>
+                    <p>We sent the link to {email.trim()}. Open it on the computer you will use.</p>
                   </div>
                 </div>
                 <div className="download-gate-actions download-confirmation-actions">

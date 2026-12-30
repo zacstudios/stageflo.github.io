@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { newestDownloadUrl } from "../_shared/newestDownload.ts";
+import { downloadButtonsHtml } from "../_shared/downloadButtons.ts";
 import { greetingName } from "../_shared/leadInput.ts";
 import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
@@ -77,7 +77,6 @@ function escapeHtml(value: string) {
 
 function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url" | "unsubscribe_token">) {
   const safeName = escapeHtml(greetingName(lead.name));
-  const safeDownloadUrl = escapeHtml(newestDownloadUrl(lead.download_url));
 
   return `
     <div style="margin:0;padding:0;background:#eef2ff;font-family:Arial,sans-serif;color:#111827;">
@@ -99,13 +98,7 @@ function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url" |
                   <p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#111827;">Hi ${safeName},</p>
                   <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#374151;">Thanks for trying StageFlo. Start with one simple flow: create your plan, add songs and scripture, then run a full preview before service.</p>
 
-                  <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">
-                    <tr>
-                      <td>
-                        <a href="${safeDownloadUrl}" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#7c3aed;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;">Start Setup Flow</a>
-                      </td>
-                    </tr>
-                  </table>
+                  ${downloadButtonsHtml(lead.download_url, "Download StageFlo")}
 
                   <div style="margin:0 0 18px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
                     <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#111827;font-weight:700;">Installation help</p>
