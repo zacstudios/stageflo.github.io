@@ -91,6 +91,7 @@ export const guides: Guide[] = [
       {
         title: "The verse is on the screens",
         text: "It uses your usual Bible look. Press **→** for the next verse.",
+        tip: "When StageFlo hears two verses in a row, the one after them waits just under the newest verse, marked **Next**. It lights up when the preacher starts reading it. Click its **Send live** to show it.",
         image: "6-on-screen",
         alt: "StageFlo with John 3:16 live on the screens",
       },

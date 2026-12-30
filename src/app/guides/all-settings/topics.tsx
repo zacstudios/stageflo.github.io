@@ -446,6 +446,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <li><strong>Languages</strong> — Malayalam, Hindi, Telugu, Tamil, Kannada, Marathi or English: one at a time, with English beside it if you like. Each is downloaded once.</li>
               <li><strong>Microphone</strong> — turns listening on and off, and fills up when there is sound. <strong>Start listening when StageFlo opens</strong> does it for you.</li>
               <li><strong>Live words</strong> — the small arrow shows what StageFlo is hearing.</li>
+              <li><strong>Next</strong> — after two verses heard in a row, the one after them is ready to send. It lights up when the preacher starts it.</li>
               <li><strong>Maybe</strong> — a guess from a Bible story or a verse said in the preacher&apos;s own words. Read it before you send it.</li>
               <li><strong>Remove</strong> and <strong>Clear</strong> — take verses off the list; <strong>Undo</strong> brings them back. The list also comes back after a restart, for up to 12 hours.</li>
             </ul>

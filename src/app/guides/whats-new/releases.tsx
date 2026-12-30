@@ -4,6 +4,18 @@ import type { ReactNode } from "react";
 /** Newest first. Add a release at the top. */
 export const releases: { version: string; notes: ReactNode }[] = [
   {
+    version: "2.4.1",
+    notes: (
+      <>
+            <ul>
+              <li><strong>The next verse is ready while the preacher reads on</strong> — after two verses heard in a row, the one after them waits under <strong>Heard verses</strong> with its own <strong>Send live</strong> button. It lights up when StageFlo hears the preacher start it. Nothing goes on the screens until you click. This is in the main app, not on the phone pages yet. See <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.</li>
+              <li><strong>More verses found in Kannada, Marathi, Tamil and Telugu</strong> — with fewer wrong ones, after trying them on ten more real sermons. It will still miss some and get some wrong, so read each one first.</li>
+              <li><strong>The live preview in Settings → Screens</strong> — connects again by itself if no picture comes.</li>
+            </ul>
+      </>
+    ),
+  },
+  {
     version: "2.4.0",
     notes: (
       <>
