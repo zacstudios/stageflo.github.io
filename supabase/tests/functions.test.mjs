@@ -207,3 +207,39 @@ test("a sign-up on a phone gets the email with every version to choose from", as
   assert.ok(emails[2].html.includes(choices[1]));
   assert.ok(!emails[2].html.includes(choices[0]), "on a computer only the one they asked for");
 });
+
+test("every email has a plain version, somewhere to reply, and one way out", async () => {
+  await signUp("", form());
+  const person = lead(1);
+  for (const step of [2, 3]) {
+    await onboarding("", { headers: admin });
+    person[`onboarding_step_${step}_sent_at`] = daysAgo(3);
+  }
+  assert.deepEqual(
+    emails.map((email) => email.subject),
+    ["Your StageFlo download", "Put your first song on the screen", "Bring your songs with you"],
+  );
+  for (const email of emails) {
+    assert.equal(email.reply_to, "zac@stageflo.app");
+    assert.match(email.text, /Unsubscribe: https:\/\/stageflo\.app\/unsubscribe\/\?t=/);
+    for (const version of [email.text, email.html]) {
+      assert.ok(!/\*\*|\]\(|undefined/.test(version), "no leftover marks");
+    }
+  }
+});
+
+test("the email about Sunday waits for a Thursday or Friday", async (context) => {
+  // 2027-01-04 is a Monday.
+  const sentOn = (day) => {
+    reset();
+    context.mock.timers.setTime(Date.parse(`2027-01-${day}T10:00:00Z`));
+    lead(1, { onboarding_step_2_sent_at: "2027-01-02T10:00:00Z", onboarding_step_3_sent_at: "2027-01-04T10:00:00Z" });
+    return onboarding("", { headers: admin }).then(() => emails.map((email) => email.subject));
+  };
+  context.mock.timers.enable({ apis: ["Date"] });
+  assert.deepEqual(await sentOn("05"), []);
+  assert.deepEqual(await sentOn("06"), []);
+  assert.deepEqual(await sentOn("07"), ["Ready for Sunday?"]);
+  assert.deepEqual(await sentOn("08"), ["Ready for Sunday?"]);
+  assert.deepEqual(await sentOn("10"), []);
+});
