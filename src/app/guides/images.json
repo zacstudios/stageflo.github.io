@@ -5,11 +5,11 @@
   },
   "add-bible/2-download": {
     "width": 974,
-    "height": 152
+    "height": 181
   },
   "add-bible/3-choose-file": {
     "width": 974,
-    "height": 215
+    "height": 244
   },
   "add-bible/4-details": {
     "width": 974,
@@ -405,7 +405,7 @@
   },
   "voice-to-verse/2-languages": {
     "width": 1508,
-    "height": 674
+    "height": 702
   },
   "voice-to-verse/3-start": {
     "width": 672,
@@ -413,7 +413,7 @@
   },
   "voice-to-verse/4-heard": {
     "width": 672,
-    "height": 620
+    "height": 544
   },
   "voice-to-verse/5-send-live": {
     "width": 668,
@@ -424,7 +424,7 @@
     "height": 1760
   },
   "voice-to-verse/7-maybe": {
-    "width": 660,
-    "height": 722
+    "width": 672,
+    "height": 648
   }
 }

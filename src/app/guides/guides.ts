@@ -49,6 +49,12 @@ export const guides: Guide[] = [
     summary: "It listens to the sermon and lists the verses. You choose what goes on screen.",
     where: "StageFlo · Preview panel",
     lede: "StageFlo hears the preacher name, read or retell a verse and has it ready for you. The sound never leaves the computer, and nothing goes on the screens by itself.",
+    before: {
+      title: "Before you start",
+      items: [
+        "Add a Bible in the language of the sermon. Without one, StageFlo finds only the verses the preacher names, not the ones they quote. The guide **Add a Bible** shows how.",
+      ],
+    },
     steps: [
       {
         title: "Find Heard verses",
@@ -57,11 +63,11 @@ export const guides: Guide[] = [
         alt: "The preview panel with the Heard verses microphone circled",
       },
       {
-        title: "Tick the languages, once",
-        text: "Tick every language the preacher uses: **Malayalam**, **English** or both. Pick the microphone below them. StageFlo remembers this.",
+        title: "Choose the language, once",
+        text: "Choose the language the preacher speaks: **Malayalam**, **Hindi**, **Telugu**, **Tamil**, **Kannada**, **Marathi** or **English**. Leave **Also listen for English** ticked if they mix in some English. Pick the microphone below. StageFlo remembers this.",
         image: "2-languages",
-        alt: "The Listening settings with Malayalam and English circled",
-        tip: "The first time, StageFlo downloads one file for each language. After that it works without the internet.",
+        alt: "The Listening settings with Malayalam chosen and English ticked, both circled",
+        tip: "The first time, click **Download** under Heard verses, before the service. It’s about 140 MB for an Indian language and 660 MB for English. After that, listening works without the internet.",
       },
       {
         title: "Click the microphone",
@@ -90,7 +96,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Guesses are marked Maybe",
-        text: "When the preacher tells a Bible story or says a well-known verse in their own words, StageFlo suggests where it’s from, marked with a yellow **Maybe**. Some will be wrong, so read it before you send it. The phone remote has the same list.",
+        text: "When the preacher tells a Bible story or says a well-known verse in their own words, StageFlo suggests where it’s from, marked with a yellow **Maybe**. This works in English and Malayalam; in the other languages it needs cloud AI. Some will be wrong, so read it before you send it. The phone remote has the same list.",
         image: "7-maybe",
         alt: "Heard verses with John 3:16 and a David and Goliath suggestion marked Maybe",
       },
@@ -936,49 +942,39 @@ export const guides: Guide[] = [
       },
       {
         title: "Choose a Bible and click Download & Import",
-        text: "The list has Bibles in English, Malayalam, Hindi, Tamil, Telugu and Spanish. Wait for **Import complete!** It can’t be done while the screens are on.",
+        text: "The list has Bibles in English, Malayalam, Hindi, Tamil, Telugu, Kannada, Marathi and Spanish. For some, a line below names who made them. Wait for **Import complete!** It can’t be done while the screens are on.",
         image: "2-download",
         alt: "Add a Bible, with the Download & Import button circled",
       },
       {
         title: "Not in the list? Use a file",
-        text: "Get a free Bible file from one of the places below, then click **Choose File…** and pick it. It has to be a **Zefania** or **OSIS** file, and its name ends in **.xml**.",
+        text: "Get a free Bible file from one of the places below, then click **Choose File…** and pick it. A zip file can stay as it is: no need to open it first.",
         image: "3-choose-file",
         alt: "Add a Bible, with the Choose File button circled",
         choices: [
           {
+            title: "eBible.org: free Bibles in hundreds of languages",
+            link: { label: "The list on eBible.org", href: "https://ebible.org/find/" },
+            items: [
+              "Find your language and click the Bible. On its page, find **USFM** in the list of downloads and click the file beside it. Its name ends in **_usfm.zip**.",
+              "Bibles on a white background may be shared freely, though some not for profit. Those on a grey background need the owner’s permission.",
+              "Most newer Bibles, such as the NIV and the ESV, belong to a publisher. Ask the publisher what your church may show.",
+            ],
+          },
+          {
             title: "Open Bibles: older Bibles in many languages",
             link: { label: "Open Bibles on GitHub", href: "https://github.com/seven1m/open-bibles" },
             items: [
-              "Czech, Danish, Dutch, English, Finnish, German, Hungarian, Italian, Korean, Norwegian, Polish, Russian, Swedish, Tagalog, Vietnamese and more. The page lists the licence of each one.",
-              "Click a file with **osis** or **zefania** in its name, then the download button above the text (**Download raw file**).",
-              "Files with **usfx** in the name don’t open in StageFlo. Neither does the King James file: download that Bible in StageFlo instead.",
-            ],
-          },
-          {
-            title: "Zefania Bibles: also Hindi and Malayalam",
-            link: { label: "Zefania Bibles on SourceForge", href: "https://sourceforge.net/projects/zefania-sharp/files/Bibles/" },
-            items: [
-              "Open the folder of your language, such as **HIN** for Hindi or **MAL** for Malayalam, and download the file. It is a zip file: open it first, and choose the **.xml** file inside.",
-              "**Hindi Indian Revised Version**: free to use and share, if you name its makers, Bridge Connectivity Solutions. Some verses end with references to other verses, and these show on the screens too.",
-              "**Malayalam 1910**: the old Sathyavedapusthakam. The file says it is in the public domain, so anyone may use it.",
-              "This site doesn’t say who owns each Bible. Check the others before you use them.",
-            ],
-          },
-          {
-            title: "Not sure a Bible is free? Look it up",
-            link: { label: "The list on eBible.org", href: "https://ebible.org/find/" },
-            items: [
-              "It lists Bibles in hundreds of languages. Open one to read its copyright. Those on a grey background need the owner’s permission before you share them.",
-              "This is for looking up only: its download files don’t open in StageFlo yet.",
-              "Most newer Bibles, such as the NIV and the ESV, belong to a publisher. Ask the publisher what your church may show.",
+              "Czech, Danish, Dutch, Finnish, German, Hungarian, Italian, Korean, Norwegian, Polish, Portuguese, Russian, Swedish, Tagalog, Vietnamese and more. The page lists the licence of each one.",
+              "Click a file with **osis**, **zefania** or **usfx** in its name, then the download button above the text (**Download raw file**).",
+              "For the King James Version, use the download in StageFlo instead.",
             ],
           },
         ],
       },
       {
         title: "Check the details and click Import",
-        text: "StageFlo fills in the names and the language from the file. **Script** always says **latin**, so change it if your Bible uses other letters: **malayalam**, **tamil**, **telugu**, or **devanagari** for Hindi.",
+        text: "StageFlo fills in the names, the language and the script from the file. Check them, and make the short name one you’ll recognise: it’s what you choose in the Bible tab.",
         image: "4-details",
         alt: "The details of a Malayalam Bible file with the Import button circled",
       },

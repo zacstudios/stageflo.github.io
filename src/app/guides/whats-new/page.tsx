@@ -30,7 +30,7 @@ export default function WhatsNewPage() {
         <header className={guideStyles.header}>
           <h1 className={guideStyles.title}>What&rsquo;s new</h1>
           <p className={guideStyles.lede}>
-            StageFlo now hears the sermon and finds the verse. After an update you can also read this in the app,
+            StageFlo now finds the verses in sermons in seven languages. After an update you can also read this in the app,
             under Help → What&rsquo;s New.
           </p>
         </header>

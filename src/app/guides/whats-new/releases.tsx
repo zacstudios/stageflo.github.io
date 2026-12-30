@@ -4,6 +4,21 @@ import type { ReactNode } from "react";
 /** Newest first. Add a release at the top. */
 export const releases: { version: string; notes: ReactNode }[] = [
   {
+    version: "2.4.0",
+    notes: (
+      <>
+            <ul>
+              <li><strong>Listening in five more languages</strong> — Hindi, Telugu, Tamil, Kannada and Marathi, besides Malayalam and English. StageFlo lists the verses the preacher names or reads out, and you choose what to show. It will miss some and get some wrong, so read each one first. See <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.</li>
+              <li><strong>English beside any of them</strong> — one <strong>Download</strong> button fetches both languages, once. After that, listening works without the internet.</li>
+              <li><strong>Seven free Bibles to download</strong> — Hindi, Telugu, Tamil, Malayalam, Kannada, Marathi and Spanish. The Hindi, Telugu, Tamil and Spanish ones replace the earlier downloads and are worded differently; the Bibles you already have stay as they are. See <Link href="/guides/add-bible/">Add a Bible</Link>.</li>
+              <li><strong>Free Bibles in hundreds more languages</strong> — USFM and USFX files from eBible.org now open in StageFlo, zip file and all.</li>
+              <li><strong>No lost first words</strong> — a verse named just as listening starts is now found.</li>
+              <li><strong>More reliable speech downloads</strong> — if the usual website can&apos;t be reached, StageFlo uses its own copies and carries on from where it stopped.</li>
+            </ul>
+      </>
+    ),
+  },
+  {
     version: "2.3.0",
     notes: (
       <>

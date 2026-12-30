@@ -416,7 +416,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
             </p>
             <ul>
               <li><strong>Download a Translation</strong> — Browse available translations, select a version, and download it directly into StageFlo. No external files needed.</li>
-              <li><strong>Import XML</strong> — Import a Zefania-format or compatible Bible XML file. Useful for languages not available in the built-in library.</li>
+              <li><strong>From a file</strong> — Add a Bible in USFM, USFX, OSIS or Zefania format, also as a zip file. Useful for languages that are not in the list. See <Link href="/guides/add-bible/">Add a Bible</Link>.</li>
               <li><strong>Installed Translations</strong> — View and delete installed translations to manage storage.</li>
               <li><strong>Verse Ranges</strong> — Add a full chapter, one verse such as John 1:1, or a range such as John 1:1-6.</li>
               <li><strong>Word Study</strong> — Turn word study on or off. It loads the KJV with Strong&apos;s numbers and the Greek and Hebrew dictionaries, about 40&nbsp;MB. See <a href="#word-study">Word Study</a>.</li>
@@ -443,6 +443,7 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
               <strong>Heard verses</strong> in the preview panel.
             </p>
             <ul>
+              <li><strong>Languages</strong> — Malayalam, Hindi, Telugu, Tamil, Kannada, Marathi or English: one at a time, with English beside it if you like. Each is downloaded once.</li>
               <li><strong>Microphone</strong> — turns listening on and off, and fills up when there is sound. <strong>Start listening when StageFlo opens</strong> does it for you.</li>
               <li><strong>Live words</strong> — the small arrow shows what StageFlo is hearing.</li>
               <li><strong>Maybe</strong> — a guess from a Bible story or a verse said in the preacher&apos;s own words. Read it before you send it.</li>

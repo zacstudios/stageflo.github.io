@@ -172,7 +172,7 @@ export default async function Home() {
       {
         "@type": "Question",
         name: "How does Voice to verse work?",
-        acceptedAnswer: { "@type": "Answer", text: "StageFlo listens through a microphone and lists the verses the preacher names, reads or retells, in English, Malayalam or both. You choose what to show. If you add your own Claude, OpenAI or Gemini key, cloud AI can find more of the verses said in the preacher's own words. That is off until you turn it on, sends the words but never the sound, and the AI company charges you for use." },
+        acceptedAnswer: { "@type": "Answer", text: "StageFlo listens through a microphone and lists the verses the preacher names or reads, in English, Malayalam, Hindi, Telugu, Tamil, Kannada or Marathi. In English and Malayalam it also suggests verses that are retold. You choose what to show. If you add your own Claude, OpenAI or Gemini key, cloud AI can find more of the verses said in the preacher's own words. That is off until you turn it on, sends the words but never the sound, and the AI company charges you for use." },
       },
       {
         "@type": "Question",
@@ -262,7 +262,7 @@ export default async function Home() {
         <section className={styles.section} id="voice-to-verse">
           <h2>It hears the sermon and finds the verse</h2>
           <p className={styles.note}>
-            In English and Malayalam. Sound stays on your computer, and you choose what goes live.
+            In English, Malayalam, Hindi, Telugu, Tamil, Kannada and Marathi. Sound stays on your computer, and you choose what goes live.
           </p>
           <Voice />
           <div className={styles.more}>
