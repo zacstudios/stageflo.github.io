@@ -2,12 +2,15 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { isPhone } from "../lib/phone";
 
 type GatedDownloadLinkProps = {
   href: string;
   children: React.ReactNode;
   className?: string;
   formTitle?: string;
+  /** What the button says on a phone, where the file is no use and the link is emailed instead. */
+  phoneLabel?: string;
   source: "desktop" | "resource";
 };
 
@@ -47,6 +50,7 @@ export default function GatedDownloadLink({
   children,
   className,
   formTitle = "Get your download",
+  phoneLabel = "Email me the link",
   source,
 }: GatedDownloadLinkProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,10 +62,12 @@ export default function GatedDownloadLink({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
+  const [onPhone, setOnPhone] = useState(false);
   const dialog = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
+    setOnPhone(isPhone());
   }, []);
 
   useEffect(() => {
@@ -180,11 +186,21 @@ export default function GatedDownloadLink({
         throw new Error(`${message} (status ${response.status})`);
       }
 
+      if (onPhone) {
+        const answer = (await response.json().catch(() => ({}))) as { emailStatus?: string };
+        // The email is all they get here, so do not say it is on its way when it is not.
+        if (answer.emailStatus === "failed") throw new Error("The email did not go out");
+      }
+
       setSubmitState("success");
-      window.open(href, "_blank", "noopener,noreferrer");
+      if (!onPhone) window.open(href, "_blank", "noopener,noreferrer");
     } catch {
       setSubmitState("error");
-      setErrorMessage("We could not submit your details right now. Please try again, or continue to download.");
+      setErrorMessage(
+        onPhone
+          ? "We could not send the email right now. Please try again."
+          : "We could not submit your details right now. Please try again, or continue to download.",
+      );
     }
   };
 
@@ -197,7 +213,7 @@ export default function GatedDownloadLink({
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
       >
-        {children}
+        {onPhone ? phoneLabel : children}
       </button>
 
       {isOpen && isMounted
@@ -221,7 +237,9 @@ export default function GatedDownloadLink({
               <span aria-hidden="true">&times;</span>
             </button>
             <p>
-              Share your name and email to continue. We will use this to send download updates and important fixes.
+              {onPhone
+                ? "StageFlo runs on Mac and Windows. We will email you the link to open on your computer."
+                : "Share your name and email to continue. We will use this to send download updates and important fixes."}
             </p>
             <p className="download-gate-helper">We respect your privacy. You can unsubscribe from emails anytime.</p>
 
@@ -231,7 +249,22 @@ export default function GatedDownloadLink({
               </p>
             ) : null}
 
-            {submitState === "success" ? (
+            {submitState === "success" && onPhone ? (
+              <div className="download-confirmation">
+                <div className="download-confirmation-status" role="status" aria-live="polite">
+                  <span className="download-confirmation-check" aria-hidden="true">✓</span>
+                  <div>
+                    <p className="download-confirmation-kicker">Check your email</p>
+                    <p>We sent the link to {email.trim()}. Open it on your Mac or Windows computer.</p>
+                  </div>
+                </div>
+                <div className="download-gate-actions download-confirmation-actions">
+                  <button type="button" className="button button-primary" onClick={resetAndClose}>
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : submitState === "success" ? (
               <div className="download-confirmation">
                 <div className="download-confirmation-status" role="status" aria-live="polite">
                   <span className="download-confirmation-check" aria-hidden="true">✓</span>
@@ -344,7 +377,7 @@ export default function GatedDownloadLink({
                   <button type="button" className="button button-secondary" onClick={resetAndClose} disabled={submitState === "submitting"}>
                     Cancel
                   </button>
-                  {submitState === "error" ? (
+                  {submitState === "error" && !onPhone ? (
                     <button
                       type="button"
                       className="button button-secondary"
@@ -362,7 +395,7 @@ export default function GatedDownloadLink({
                     disabled={submitState === "submitting" || !endpointAvailable}
                   >
                     <span className="download-gate-submit-copy">
-                      {submitState === "submitting" ? "Submitting..." : "Continue to Download"}
+                      {submitState === "submitting" ? "Submitting..." : onPhone ? "Email me the link" : "Continue to Download"}
                     </span>
                     <span className="download-gate-submit-arrow" aria-hidden="true">
                       {submitState === "submitting" ? "..." : "→"}

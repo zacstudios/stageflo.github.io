@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { newestDownloadUrl } from "../_shared/newestDownload.ts";
 import { greetingName } from "../_shared/leadInput.ts";
 import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
@@ -126,7 +127,7 @@ function buildEmailShell(title: string, safeName: string, bodyHtml: string, ctaT
 
 function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url" | "unsubscribe_token">, step: OnboardingStep) {
   const safeName = escapeHtml(greetingName(lead.name));
-  const safeDownloadUrl = escapeHtml(lead.download_url);
+  const safeDownloadUrl = escapeHtml(newestDownloadUrl(lead.download_url));
 
   if (step === 2) {
     const bodyHtml = `

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { addRow, emails, load, meanwhile, reset, tables } from "./server.mjs";
+import { addRow, emails, emailService, load, meanwhile, reset, tables } from "./server.mjs";
 
 const signUp = await load("capture-download-lead");
 const unsubscribe = await load("unsubscribe");
@@ -38,7 +38,7 @@ test("a sign-up gets the welcome email, with our link and a way out", async () =
   assert.equal(emails.length, 1);
   const token = tables.download_leads[0].unsubscribe_token;
   assert.match(emails[0].html, /Hi Asha Thomas,/);
-  assert.ok(emails[0].html.includes(DOWNLOAD));
+  assert.ok(emails[0].html.includes("https://stageflo.app/get/?for=windows"), "the newest version, not the one of today");
   assert.ok(emails[0].html.includes(`https://stageflo.app/unsubscribe/?t=${token}`));
   assert.equal(
     emails[0].headers["List-Unsubscribe"],
@@ -173,4 +173,10 @@ test("a new copy that sends two messages at once is counted once, without an err
   // The next real start is one more.
   await usage("", message("launch"));
   assert.equal(tables.app_installations[0].launch_count, 2);
+});
+
+test("the form is told when the email did not go out, because a phone gets nothing else", async () => {
+  assert.equal((await signUp("", form())).body.emailStatus, "sent");
+  emailService.down = true;
+  assert.equal((await signUp("", form())).body.emailStatus, "failed");
 });

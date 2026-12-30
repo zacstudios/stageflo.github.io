@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { bringBackIfParked } from "../_shared/addresses.ts";
 
 type UsagePayload = {
   eventType?: "launch" | "heartbeat";
@@ -88,7 +89,8 @@ Deno.serve(async (request) => {
   const tunnelActive = Boolean(payload.tunnelActive);
   const tunnelHostname = normalizeText(payload.tunnelHostname);
   const isPresenting = payload.presenting === true;
-  const reportedAt = normalizeText(payload.reportedAt) || new Date().toISOString();
+  // Our own time, not the computer's: with a wrong clock it would look closed while it is open.
+  const reportedAt = new Date().toISOString();
   const launchCount = normalizeCount(payload.launchCount);
 
   if (!installId) {
@@ -110,6 +112,27 @@ Deno.serve(async (request) => {
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false },
   });
+
+  // Remember the day as well: the installation itself only keeps the last time it was seen.
+  // The server's own date, because a computer with a wrong clock would count on a wrong day.
+  const rememberDay = async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const { error } = await supabase
+      .from("app_daily_activity")
+      .upsert({ day, install_id: installId }, { onConflict: "day,install_id", ignoreDuplicates: true });
+    if (!error && isPresenting) {
+      await supabase.from("app_daily_activity").update({ presented: true }).eq("day", day).eq("install_id", installId);
+    }
+  };
+
+  if (tunnelMode === "named") {
+    try {
+      await bringBackIfParked(supabase, tunnelHostname);
+    } catch (error) {
+      // The next report tries again. This one still has to be counted.
+      console.error("Could not bring back a parked address:", error);
+    }
+  }
 
   const alreadyKnown = async (justStored = false): Promise<Response | null> => {
     const { data: existingRow, error: lookupError } = await supabase
@@ -151,6 +174,8 @@ Deno.serve(async (request) => {
     if (updateError) {
       return json({ error: "Failed to update installation" }, 500);
     }
+
+    await rememberDay();
 
     return json({
       ok: true,
@@ -194,6 +219,8 @@ Deno.serve(async (request) => {
     }
     return json({ error: "Failed to store installation" }, 500);
   }
+
+  await rememberDay();
 
   return json({
     ok: true,

@@ -88,6 +88,7 @@ export default async function DownloadsPage() {
                   href={latestMacArm64DownloadUrl}
                   source="desktop"
                   formTitle="Download StageFlo for macOS (Apple Silicon)"
+                  phoneLabel="Email me the link"
                 >
                   Apple Silicon (M1–M4)
                 </GatedDownloadLink>
@@ -96,6 +97,7 @@ export default async function DownloadsPage() {
                   href={latestMacX64DownloadUrl}
                   source="desktop"
                   formTitle="Download StageFlo for macOS (Intel)"
+                  phoneLabel="Email me the Intel link"
                 >
                   Intel Mac
                 </GatedDownloadLink>
@@ -111,6 +113,7 @@ export default async function DownloadsPage() {
                   href={latestWindowsDownloadUrl}
                   source="desktop"
                   formTitle="Download StageFlo for Windows"
+                  phoneLabel="Email me the link"
                 >
                   Windows installer
                 </GatedDownloadLink>

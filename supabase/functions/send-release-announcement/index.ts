@@ -73,11 +73,9 @@ const RELEASES: Record<string, Release> = {
       "After updating, <strong>Help &rarr; What&rsquo;s New</strong> shows the full list of changes.",
     ],
     downloads: {
-      mac: "https://github.com/zacstudios/stageflo.github.io/releases/download/v2.1.68/stageflo-2.1.68-arm64.dmg",
-      macIntel:
-        "https://github.com/zacstudios/stageflo.github.io/releases/download/v2.1.68/stageflo-2.1.68-x64.dmg",
-      windows:
-        "https://github.com/zacstudios/stageflo.github.io/releases/download/v2.1.68/stageflo-2.1.68-setup.exe",
+      mac: "https://stageflo.app/get/?for=mac",
+      macIntel: "https://stageflo.app/get/?for=mac-intel",
+      windows: "https://stageflo.app/get/?for=windows",
     },
   },
 };

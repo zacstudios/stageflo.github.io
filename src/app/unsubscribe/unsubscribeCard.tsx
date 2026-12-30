@@ -1,19 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { functionUrl } from "../lib/functions";
 
 type State = "asking" | "working" | "stopped" | "started" | "failed";
-
-function endpointUrl(): string {
-  const base = (
-    process.env.NEXT_PUBLIC_SUPABASE_FUNCTION_URL?.trim() ||
-    process.env.NEXT_PUBLIC_DOWNLOAD_LEAD_ENDPOINT?.trim() ||
-    ""
-  )
-    .replace(/\/+$/, "")
-    .replace(/\/capture-download-lead$/, "");
-  return base && `${base}/unsubscribe`;
-}
 
 const TEXT: Record<State, { title: string; body: string }> = {
   asking: {
@@ -34,7 +24,7 @@ export default function UnsubscribeCard() {
 
   const send = async (again: boolean) => {
     const token = new URLSearchParams(window.location.search).get("t") ?? "";
-    const url = endpointUrl();
+    const url = functionUrl("unsubscribe");
     if (!token || !url) {
       setState("failed");
       return;

@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { newestDownloadUrl } from "../_shared/newestDownload.ts";
 import { greetingName } from "../_shared/leadInput.ts";
 import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
@@ -21,32 +22,6 @@ type LeadRecord = {
   download_url: string;
   email_attempt_count: number;
   unsubscribe_token: string;
-};
-
-type EmailEventStatus = "pending" | "sent" | "failed" | "skipped";
-
-type EmailEventRecord = {
-  id: string;
-  lead_id: string;
-  event_name: string;
-  status: EmailEventStatus;
-  attempted_at: string;
-  provider: string;
-  provider_message_id: string;
-  error_message: string;
-};
-
-type AppInstallRecord = {
-  install_id: string;
-  last_version: string;
-  last_seen_at: string;
-};
-
-type UsageSummary = {
-  totalInstalls: number;
-  active7d: number;
-  active30d: number;
-  versionCounts: Array<{ version: string; installs: number }>;
 };
 
 const corsHeaders = {
@@ -91,38 +66,6 @@ function isAuthorized(request: Request, adminApiKey: string) {
   return Boolean(key) && key === adminApiKey;
 }
 
-function buildUsageSummary(rows: AppInstallRecord[]): UsageSummary {
-  const now = Date.now();
-  const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-  const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
-
-  let active7d = 0;
-  let active30d = 0;
-  const versionCounts = new Map<string, number>();
-
-  for (const row of rows) {
-    const parsedTime = Date.parse(row.last_seen_at);
-    const version = row.last_version?.trim() || "unknown";
-
-    versionCounts.set(version, (versionCounts.get(version) ?? 0) + 1);
-
-    if (!Number.isNaN(parsedTime)) {
-      const ageMs = now - parsedTime;
-      if (ageMs <= thirtyDaysMs) active30d += 1;
-      if (ageMs <= sevenDaysMs) active7d += 1;
-    }
-  }
-
-  return {
-    totalInstalls: rows.length,
-    active7d,
-    active30d,
-    versionCounts: Array.from(versionCounts.entries())
-      .map(([version, installs]) => ({ version, installs }))
-      .sort((a, b) => b.installs - a.installs || b.version.localeCompare(a.version)),
-  };
-}
-
 function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -134,7 +77,7 @@ function escapeHtml(value: string) {
 
 function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url" | "unsubscribe_token">) {
   const safeName = escapeHtml(greetingName(lead.name));
-  const safeDownloadUrl = escapeHtml(lead.download_url);
+  const safeDownloadUrl = escapeHtml(newestDownloadUrl(lead.download_url));
 
   return `
     <div style="margin:0;padding:0;background:#eef2ff;font-family:Arial,sans-serif;color:#111827;">
@@ -282,13 +225,13 @@ Deno.serve(async (request) => {
   if (request.method === "GET") {
     const url = new URL(request.url);
     const limitParam = Number(url.searchParams.get("limit") ?? "50");
-    const limit = Number.isFinite(limitParam) ? Math.min(Math.max(limitParam, 1), 200) : 50;
+    const limit = Number.isFinite(limitParam) ? Math.min(Math.max(limitParam, 1), 1000) : 50;
     const statusFilter = (url.searchParams.get("status") ?? "").trim();
     const search = (url.searchParams.get("q") ?? "").trim().toLowerCase();
 
     let query = supabase
       .from("download_leads")
-      .select("id,created_at,name,email,source,download_url,page,email_status,email_attempt_count,email_last_attempt_at,email_sent_at,email_error,email_provider_message_id,onboarding_step_2_sent_at,onboarding_step_3_sent_at,onboarding_step_4_sent_at,onboarding_sequence_completed_at,onboarding_attempt_count,onboarding_last_attempt_at,onboarding_last_error")
+      .select("id,created_at,name,email,source,download_url,page,email_status,email_attempt_count,email_last_attempt_at,email_sent_at,email_error,email_provider_message_id,onboarding_step_2_sent_at,onboarding_step_3_sent_at,onboarding_step_4_sent_at,onboarding_sequence_completed_at,onboarding_attempt_count,onboarding_last_attempt_at,onboarding_last_error,marketing_opt_in,unsubscribed_at,redownload_count")
       .order("created_at", { ascending: false })
       .limit(limit);
 
@@ -306,49 +249,7 @@ Deno.serve(async (request) => {
       return json({ error: "Failed to load leads" }, 500);
     }
 
-    const { data: installRows, error: usageError } = await supabase
-      .from("app_installations")
-      .select("install_id,last_version,last_seen_at")
-      .limit(10000)
-      .returns<AppInstallRecord[]>();
-
-    if (usageError) {
-      return json({ error: "Failed to load usage summary" }, 500);
-    }
-
-    const leadIds = (data ?? []).map((row) => String(row.id));
-    const eventsByLead: Record<string, EmailEventRecord[]> = {};
-
-    if (leadIds.length > 0) {
-      const { data: events, error: eventsError } = await supabase
-        .from("email_events")
-        .select("id,lead_id,event_name,status,attempted_at,provider,provider_message_id,error_message")
-        .in("lead_id", leadIds)
-        .order("attempted_at", { ascending: false })
-        .limit(1000)
-        .returns<EmailEventRecord[]>();
-
-      if (eventsError) {
-        return json({ error: "Failed to load email events" }, 500);
-      }
-
-      for (const event of events ?? []) {
-        const key = String(event.lead_id);
-        if (!eventsByLead[key]) {
-          eventsByLead[key] = [];
-        }
-        if (eventsByLead[key].length < 5) {
-          eventsByLead[key].push(event);
-        }
-      }
-    }
-
-    return json({
-      ok: true,
-      leads: data ?? [],
-      usage: buildUsageSummary(installRows ?? []),
-      eventsByLead,
-    });
+    return json({ ok: true, leads: data ?? [] });
   }
 
   if (request.method !== "POST") {

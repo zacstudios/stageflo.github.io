@@ -114,6 +114,18 @@ supabase functions deploy capture-app-usage \
   --no-verify-jwt \
   --use-api
 
+echo "Deploying reports-admin Edge Function..."
+supabase functions deploy reports-admin \
+  --project-ref "$PROJECT_REF" \
+  --no-verify-jwt \
+  --use-api
+
+echo "Deploying weekly-report Edge Function..."
+supabase functions deploy weekly-report \
+  --project-ref "$PROJECT_REF" \
+  --no-verify-jwt \
+  --use-api
+
 echo "Deploying usage-admin Edge Function..."
 supabase functions deploy usage-admin \
   --project-ref "$PROJECT_REF" \

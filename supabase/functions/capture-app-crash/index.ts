@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { alertAboutCrashes } from "../_shared/crashAlert.ts";
 
 type CrashReport = {
   installId?: string;
@@ -125,6 +126,15 @@ Deno.serve(async (request) => {
   if (insertError) {
     return json({ error: "Failed to store crash reports" }, 500);
   }
+
+  const alerting = alertAboutCrashes(
+    supabase,
+    rows.map((row) => ({ ...row, created_at: new Date().toISOString() })),
+  ).catch((error) => console.error("Could not check whether to send an alert", error));
+  // The report is stored, and that is all the app is waiting to hear: the alert can finish after.
+  const { EdgeRuntime } = globalThis as { EdgeRuntime?: { waitUntil: (work: Promise<unknown>) => void } };
+  if (EdgeRuntime) EdgeRuntime.waitUntil(alerting);
+  else await alerting;
 
   return json({ ok: true, stored: rows.length });
 });

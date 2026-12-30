@@ -117,3 +117,9 @@ verify_jwt = false
 
 [functions.crash-admin]
 verify_jwt = false
+
+[functions.reports-admin]
+verify_jwt = false
+
+[functions.weekly-report]
+verify_jwt = false

@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { newestDownloadUrl } from "../_shared/newestDownload.ts";
 import { emailedRecently, greetingName, officialDownloadUrl } from "../_shared/leadInput.ts";
 import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
@@ -92,7 +93,7 @@ function escapeHtml(value: string) {
 
 function buildThankYouEmailHtml(payload: EmailLead) {
   const safeName = escapeHtml(greetingName(payload.name));
-  const safeDownloadUrl = escapeHtml(payload.downloadUrl);
+  const safeDownloadUrl = escapeHtml(newestDownloadUrl(payload.downloadUrl));
 
   return `
     <div style="margin:0;padding:0;background:#eef2ff;font-family:Arial,sans-serif;color:#111827;">
@@ -170,7 +171,7 @@ function buildThankYouEmailHtml(payload: EmailLead) {
 
 function buildRedownloadEmailHtml(payload: EmailLead) {
   const safeName = escapeHtml(greetingName(payload.name));
-  const safeDownloadUrl = escapeHtml(payload.downloadUrl);
+  const safeDownloadUrl = escapeHtml(newestDownloadUrl(payload.downloadUrl));
 
   return `
     <div style="margin:0;padding:0;background:#eef2ff;font-family:Arial,sans-serif;color:#111827;">
@@ -493,5 +494,5 @@ Deno.serve(async (request) => {
       },
     });
 
-  return json({ ok: true, accepted: true, emailQueued: true, emailStatus: "accepted" });
+  return json({ ok: true, accepted: true, emailQueued: true, emailStatus: emailResult.status });
 });

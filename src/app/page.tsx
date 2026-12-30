@@ -225,13 +225,14 @@ export default async function Home() {
         <section className={styles.hero} id="home">
           <div>
             <h1>Worship slides in every language your church sings</h1>
-            <p>Free for now. Paid plans are coming.</p>
+            <p>It hears the sermon and finds the verse. Your operator decides what goes live.</p>
             <div className={styles.actions}>
               <GatedDownloadLink
                 className="button button-primary"
                 href={latestMacArm64DownloadUrl}
                 source="desktop"
                 formTitle="Download StageFlo for macOS (Apple Silicon)"
+                phoneLabel="Email me the Mac link"
               >
                 Download for Mac
               </GatedDownloadLink>
@@ -240,17 +241,19 @@ export default async function Home() {
                 href={latestWindowsDownloadUrl}
                 source="desktop"
                 formTitle="Download StageFlo for Windows"
+                phoneLabel="Email me the Windows link"
               >
                 Download for Windows
               </GatedDownloadLink>
             </div>
             <p className={styles.small}>
-              Intel Mac?{" "}
+              Free for now. Intel Mac?{" "}
               <GatedDownloadLink
                 className="download-gate-inline-link"
                 href={latestMacX64DownloadUrl}
                 source="desktop"
                 formTitle="Download StageFlo for macOS (Intel)"
+                phoneLabel="Email me the Intel link"
               >
                 Get the Intel version
               </GatedDownloadLink>
@@ -260,7 +263,7 @@ export default async function Home() {
         </section>
 
         <section className={styles.section} id="voice-to-verse">
-          <h2>It hears the sermon and finds the verse</h2>
+          <h2>The preacher says it, and the verse is ready</h2>
           <p className={styles.note}>
             In English, Malayalam, Hindi, Telugu, Tamil, Kannada and Marathi. Sound stays on your computer, and you choose what goes live.
           </p>
@@ -342,12 +345,14 @@ export default async function Home() {
         <section className={styles.download}>
           <div>
             <h2>Ready for this Sunday</h2>
+            <p>Free for now. Paid plans are coming.</p>
             <div className={styles.actions}>
               <GatedDownloadLink
                 className="button button-primary"
                 href={latestMacArm64DownloadUrl}
                 source="desktop"
                 formTitle="Download StageFlo for macOS (Apple Silicon)"
+                phoneLabel="Email me the Mac link"
               >
                 Download for Mac
               </GatedDownloadLink>
@@ -356,6 +361,7 @@ export default async function Home() {
                 href={latestWindowsDownloadUrl}
                 source="desktop"
                 formTitle="Download StageFlo for Windows"
+                phoneLabel="Email me the Windows link"
               >
                 Download for Windows
               </GatedDownloadLink>

@@ -7,6 +7,7 @@
  *   2. Otherwise generates a random biblical slug (adjective + noun + 4-char hex)
  *   3. Creates a Cloudflare Named Tunnel via the CF API
  *   4. Creates a DNS CNAME  <slug>.stageflo.app → <tunnel-id>.cfargotunnel.com
+ *      (when Cloudflare is full, an address unused for 60 days is parked to make room)
  *   5. Stores everything in tunnel_registrations and returns the credentials + slug
  *
  * Required Supabase secrets (set via `supabase secrets set`):
@@ -18,6 +19,7 @@
  */
 
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { bringBack, giveAddress } from "../_shared/addresses.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -175,57 +177,6 @@ async function createCfTunnel(
   };
 }
 
-async function createDnsRecord(
-  zoneId: string,
-  token: string,
-  slug: string,
-  tunnelId: string
-): Promise<void> {
-  // Check if a CNAME already exists for this slug (e.g. from a previous failed attempt)
-  const { data: listData } = await cfRequest(
-    `/zones/${zoneId}/dns_records?type=CNAME&name=${slug}.stageflo.app`,
-    "GET",
-    undefined,
-    token
-  ) as { data: { result?: { id: string; content: string }[] } };
-
-  const existing = listData.result?.[0];
-  if (existing) {
-    // Record exists — update it to point to the new tunnel
-    const { ok, data } = await cfRequest(
-      `/zones/${zoneId}/dns_records/${existing.id}`,
-      "PATCH",
-      {
-        content: `${tunnelId}.cfargotunnel.com`,
-        proxied: true,
-        ttl: 1,
-      },
-      token
-    );
-    if (!ok) {
-      throw new Error(`CF DNS update failed: ${JSON.stringify(data)}`);
-    }
-    return;
-  }
-
-  const { ok, data } = await cfRequest(
-    `/zones/${zoneId}/dns_records`,
-    "POST",
-    {
-      type: "CNAME",
-      name: `${slug}.stageflo.app`,
-      content: `${tunnelId}.cfargotunnel.com`,
-      proxied: true,
-      ttl: 1, // auto (proxied)
-    },
-    token
-  );
-
-  if (!ok) {
-    throw new Error(`CF DNS create failed: ${JSON.stringify(data)}`);
-  }
-}
-
 async function deleteCfTunnel(
   accountId: string,
   token: string,
@@ -370,7 +321,7 @@ Deno.serve(async (request) => {
   // ── 1. Idempotent: return existing registration for this device ─────────────
   const { data: existing, error: existingErr } = await supabase
     .from("tunnel_registrations")
-    .select("slug, cf_tunnel_id, cf_credentials")
+    .select("slug, cf_tunnel_id, cf_credentials, parked_at")
     .eq("device_id", deviceId)
     .maybeSingle();
 
@@ -380,11 +331,19 @@ Deno.serve(async (request) => {
   }
 
   if (existing) {
-    // Touch last_connected_at
-    await supabase
-      .from("tunnel_registrations")
-      .update({ last_connected_at: new Date().toISOString() })
-      .eq("device_id", deviceId);
+    if (existing.parked_at) {
+      try {
+        await bringBack(supabase, { token: cfToken, accountId: cfAccountId, zoneId: cfZoneId }, existing);
+      } catch (err) {
+        console.error("Could not bring back a parked address:", err instanceof Error ? err.message : String(err));
+        return json({ error: "Failed to create DNS record" }, 502);
+      }
+    } else {
+      await supabase
+        .from("tunnel_registrations")
+        .update({ last_connected_at: new Date().toISOString() })
+        .eq("device_id", deviceId);
+    }
 
     return json({
       slug: existing.slug,
@@ -442,7 +401,7 @@ Deno.serve(async (request) => {
 
   // ── 4. Create DNS record ──────────────────────────────────────────────────
   try {
-    await createDnsRecord(cfZoneId, cfToken, slug, tunnelId);
+    await giveAddress(supabase, { token: cfToken, accountId: cfAccountId, zoneId: cfZoneId }, { slug, cf_tunnel_id: tunnelId });
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
     console.error("CF DNS create error:", detail);
@@ -462,7 +421,8 @@ Deno.serve(async (request) => {
 
   if (dbErr) {
     console.error("DB insert error:", JSON.stringify(dbErr));
-    // Best-effort rollback
+    // Best-effort rollback, the DNS record too: a leftover one takes up room for good.
+    await deleteDnsRecord(cfZoneId, cfToken, slug);
     await deleteCfTunnel(cfAccountId, cfToken, tunnelId);
     return json({ error: "Database error" }, 500);
   }
