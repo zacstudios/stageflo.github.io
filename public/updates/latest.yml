@@ -1,8 +1,8 @@
-version: 2.4.0
+version: 2.4.1
 files:
-  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-setup.exe
-    sha512: jyWE8BgN2qG87GMH5ZZ4EYO522uCuOjk9oY/RubK3zmp1bQh5hhOupwXFVhhRGnTlqbQmldK1f7mSV0SH8MNDA==
-    size: 269671923
-path: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-setup.exe
-sha512: jyWE8BgN2qG87GMH5ZZ4EYO522uCuOjk9oY/RubK3zmp1bQh5hhOupwXFVhhRGnTlqbQmldK1f7mSV0SH8MNDA==
-releaseDate: '2026-12-30T00:29:21.693Z'
+  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-setup.exe
+    sha512: 5j4eBxt8Kh9DsDwrx61bFcbHmUUFLhCBYKBm29h/Z2MHEHU7sJZMJLyD+TTicv/EAUl9OHFxNyyv5DtNwjG9Cg==
+    size: 269674224
+path: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-setup.exe
+sha512: 5j4eBxt8Kh9DsDwrx61bFcbHmUUFLhCBYKBm29h/Z2MHEHU7sJZMJLyD+TTicv/EAUl9OHFxNyyv5DtNwjG9Cg==
+releaseDate: '2026-12-30T12:35:11.157Z'
