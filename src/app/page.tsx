@@ -177,12 +177,12 @@ export default async function Home() {
       {
         "@type": "Question",
         name: "Which languages can I use?",
-        acceptedAnswer: { "@type": "Answer", text: "English, Malayalam, Hindi, Tamil, Telugu and more, side by side. Each screen can show different languages." },
+        acceptedAnswer: { "@type": "Answer", text: "English, Malayalam, Hindi, Tamil, Telugu, Kannada, Marathi and more, side by side. Each screen can show different languages." },
       },
       {
         "@type": "Question",
         name: "Is it a good fit for Indian and diaspora churches?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes. Malayalam, Hindi, Tamil and Telugu sit beside English in lyrics, Bible verses, the stage display and livestream lower thirds." },
+        acceptedAnswer: { "@type": "Answer", text: "Yes. Malayalam, Hindi, Tamil, Telugu, Kannada and Marathi sit beside English in lyrics, Bible verses, the stage display and livestream lower thirds." },
       },
       {
         "@type": "Question",
@@ -380,6 +380,8 @@ export default async function Home() {
           <Link href="/supporters/">Supporters</Link>
           {" · "}
           <a href="https://github.com/zacstudios/Stageflo.app" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {" · "}
+          <a href="https://github.com/zacstudios/stageflo.github.io/releases/tag/bibles-1" target="_blank" rel="noopener noreferrer">Bible text credits</a>
           {" · "}
           <a href="mailto:zac@stageflo.app">zac@stageflo.app</a>
         </small>

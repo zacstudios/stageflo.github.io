@@ -12,11 +12,14 @@ const LANGUAGES = [
   { code: "hi", label: "हिन्दी" },
   { code: "ta", label: "தமிழ்" },
   { code: "te", label: "తెలుగు" },
+  { code: "kn", label: "ಕನ್ನಡ" },
+  { code: "mr", label: "मराठी" },
 ] as const;
 
 type Code = (typeof LANGUAGES)[number]["code"];
 
-/* Public-domain Bible text, checked against the Bible XML files linked on the downloads page. */
+/* Bible text checked against the Bibles StageFlo offers. Kannada and Marathi are the Indian Revised Version
+   (Bridge Connectivity Solutions, CC BY-SA 4.0), credited through the footer link; the rest is public domain. */
 const SLIDES: { ref: string; text: Record<Code, string> }[] = [
   {
     ref: "Psalm 23:1",
@@ -26,6 +29,8 @@ const SLIDES: { ref: string; text: Record<Code, string> }[] = [
       hi: "यहोवा मेरा चरवाहा है, मुझे कुछ घटी न होगी।",
       ta: "கர்த்தர் என் மேய்ப்பராயிருக்கிறார்; நான் தாழ்ச்சியடையேன்.",
       te: "యెహోవా నా కాపరి నాకు లేమి కలుగదు.",
+      kn: "ಯೆಹೋವನು ನನಗೆ ಕುರುಬನು; ಕೊರತೆಪಡೆನು.",
+      mr: "परमेश्वर माझा मेंढपाळ आहे, मला कशाचीही उणीव भासणार नाही.",
     },
   },
   {
@@ -36,6 +41,8 @@ const SLIDES: { ref: string; text: Record<Code, string> }[] = [
       hi: "आदि में परमेश्वर ने आकाश और पृथ्वी की सृष्टि की।",
       ta: "ஆதியிலே தேவன் வானத்தையும் பூமியையும் சிருஷ்டித்தார்.",
       te: "ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.",
+      kn: "ಆದಿಯಲ್ಲಿ ದೇವರು ಆಕಾಶವನ್ನು, ಭೂಮಿಯನ್ನು ಸೃಷ್ಟಿಮಾಡಿದನು.",
+      mr: "प्रारंभी देवाने आकाश व पृथ्वी ही निर्माण केली.",
     },
   },
   {
@@ -46,6 +53,8 @@ const SLIDES: { ref: string; text: Record<Code, string> }[] = [
       hi: "परमेश्वर प्रेम है।",
       ta: "தேவன் அன்பாகவே இருக்கிறார்.",
       te: "దేవుడు ప్రేమాస్వరూపి.",
+      kn: "ದೇವರು ಪ್ರೀತಿಸ್ವರೂಪನಾಗಿದ್ದಾನೆ.",
+      mr: "देव प्रीती आहे.",
     },
   },
 ];
@@ -54,7 +63,7 @@ const OUTPUTS = ["Projector", "Stage", "Livestream"] as const;
 type Output = (typeof OUTPUTS)[number];
 
 /* What the console does by itself until someone presses a key. */
-const DEMO: (Code | Output | "next")[] = ["hi", "next", "Stage", "ta", "next", "Livestream", "te", "Projector", "next", "ml"];
+const DEMO: (Code | Output | "next")[] = ["hi", "next", "Stage", "ta", "next", "Livestream", "te", "Projector", "next", "kn", "next", "mr", "next", "ml"];
 
 export default function Console() {
   const root = useRef<HTMLDivElement>(null);

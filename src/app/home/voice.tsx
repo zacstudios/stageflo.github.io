@@ -5,10 +5,16 @@ import Aurora, { PALETTES } from "./aurora";
 import { useAutoplay, useTyped } from "./motion";
 import styles from "./home.module.css";
 
-/* What StageFlo 2.2 does: named verses in either language, and well-known stories marked "Maybe". */
+/* Named verses in each language it listens in, and well-known stories (English and
+   Malayalam) marked "Maybe". Bible text as in console.tsx. */
 const HEARD = [
   { spoken: "Turn with me to Psalm twenty-three", lang: "en", ref: "Psalm 23:1", text: "The LORD is my shepherd; I shall not want.", kind: "Named" },
+  { spoken: "भजन संहिता तेईस, वचन एक", lang: "hi", ref: "Psalm 23:1", text: "यहोवा मेरा चरवाहा है, मुझे कुछ घटी न होगी।", kind: "Named" },
   { spoken: "ഉല്പത്തി ഒന്നിന്റെ ഒന്ന്", lang: "ml", ref: "Genesis 1:1", text: "ആദിയിൽ ദൈവം ആകാശവും ഭൂമിയും സൃഷ്ടിച്ചു.", kind: "Named" },
+  { spoken: "ஆதியாகமம் முதலாம் அதிகாரம் ஒன்றாம் வசனம்", lang: "ta", ref: "Genesis 1:1", text: "ஆதியிலே தேவன் வானத்தையும் பூமியையும் சிருஷ்டித்தார்.", kind: "Named" },
+  { spoken: "మొదటి యోహాను నాలుగవ అధ్యాయం ఎనిమిదవ వచనం", lang: "te", ref: "1 John 4:8", text: "దేవుడు ప్రేమాస్వరూపి.", kind: "Named" },
+  { spoken: "ಇಪ್ಪತ್ತಮೂರನೇ ಕೀರ್ತನೆ ಒಂದನೇ ವಚನ", lang: "kn", ref: "Psalm 23:1", text: "ಯೆಹೋವನು ನನಗೆ ಕುರುಬನು; ಕೊರತೆಪಡೆನು.", kind: "Named" },
+  { spoken: "उत्पत्ती अध्याय एक वचन एक", lang: "mr", ref: "Genesis 1:1", text: "प्रारंभी देवाने आकाश व पृथ्वी ही निर्माण केली.", kind: "Named" },
   { spoken: "The shepherd boy with a sling and five stones", lang: "en", ref: "1 Samuel 17:45", text: "Then said David to the Philistine, Thou comest to me with a sword, and with a spear, and with a shield", kind: "Maybe" },
 ] as const;
 
