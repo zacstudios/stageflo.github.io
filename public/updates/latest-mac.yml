@@ -1,17 +1,17 @@
-version: 2.4.0
+version: 2.4.1
 files:
-  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-x64.zip
-    sha512: DCbikSeROZR8aaw+YSe56OfqhFXr+n7A21rFQGCXBaHTeEl1To+IUT3Vb5veQ/WuJ7oNbbpvEQZ7OFg5UlUjfA==
-    size: 333456257
-  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-arm64.zip
-    sha512: psgS2s3SgSvlH9V9jYzz3VvABhna236fsAaVM0TWp8u5bbESmL5PGUN9mXZ4L/7PUVUrAJvauo+RuZseCC3+Kg==
-    size: 329142228
-  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-x64.dmg
-    sha512: uhmoTD3BqrgqAwBNNr1Y3O9IESMOO105dMoHHQKtS0VxZQ4Gmlhiw50PuJE5iny+540p9E7JNObhzE8X1iNzWQ==
-    size: 333446903
-  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-arm64.dmg
-    sha512: UTyQfSU1g23R+DtZQCBC7NmJaQ1exBpRJ3Fl5ixpv9rd7IpqewOKS2huLfaygdfe2rOT6UJizaJ2cabo4CZG1A==
-    size: 329193033
-path: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.0/stageflo-2.4.0-x64.zip
-sha512: DCbikSeROZR8aaw+YSe56OfqhFXr+n7A21rFQGCXBaHTeEl1To+IUT3Vb5veQ/WuJ7oNbbpvEQZ7OFg5UlUjfA==
-releaseDate: '2026-12-30T00:17:50.258Z'
+  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-x64.zip
+    sha512: i/7qrpkEw7W1gfyGeNMAzDuVvy5Ph16Dj/pDvR7v/4I9JkLqpbopdt3dh9NL+MKmrEpjMQZ5ly6juzPPdG8CxA==
+    size: 333462090
+  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-arm64.zip
+    sha512: t5yTyxSiRnW3uSGZmBY9m0ehaPd2dqzMbKXwJubyc2C41GPTr0jACMMetcVBtKxESGvbokuvPWOnMKL/m1QH4g==
+    size: 329147599
+  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-x64.dmg
+    sha512: YA5WhPj0uILFyI6vhTITVLdN3Mcec4bS6kkhxs0VrEL0Y8D2RAsXkSEofioRcMR30GM3ZzpKexkRaf3tZHtQ7Q==
+    size: 333453544
+  - url: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-arm64.dmg
+    sha512: Og705BxBmbVzZxmwOB0eWHKYVSKDEx3u83UCsvaFL+PXLIQfj7AqD085Vb9ajEc0DB0YtEwahg9m+VFaC1aEkw==
+    size: 329208853
+path: https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-x64.zip
+sha512: i/7qrpkEw7W1gfyGeNMAzDuVvy5Ph16Dj/pDvR7v/4I9JkLqpbopdt3dh9NL+MKmrEpjMQZ5ly6juzPPdG8CxA==
+releaseDate: '2026-12-30T12:23:01.458Z'
