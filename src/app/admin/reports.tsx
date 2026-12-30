@@ -28,6 +28,7 @@ type SignUp = {
   id: string;
   created_at: string;
   name: string;
+  church: string;
   email: string;
   download_url: string;
   email_status: string;
@@ -299,12 +300,12 @@ function SignUps({ adminKey, changed }: { adminKey: string; changed: () => void 
   const failed = (person: SignUp) => person.email_status === "failed";
   // Those that need something come first; the rest stay newest first.
   const shown = (people ?? [])
-    .filter((person) => `${person.name} ${person.email}`.toLowerCase().includes(words))
+    .filter((person) => `${person.name} ${person.church} ${person.email}`.toLowerCase().includes(words))
     .toSorted((a, b) => Number(failed(b)) - Number(failed(a)));
 
   return (
     <section className={styles.card}>
-      <input className={styles.search} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name or email" aria-label="Search name or email" />
+      <input className={styles.search} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, church or email" aria-label="Search name, church or email" />
       <p role="status" className={styles.note}>{message || (people ? count(shown.length, "person", "people") : "Loading…")}</p>
       {shown.map((person) => {
         const tips = [person.onboarding_step_2_sent_at, person.onboarding_step_3_sent_at, person.onboarding_step_4_sent_at].filter(Boolean).length;
@@ -313,6 +314,7 @@ function SignUps({ adminKey, changed }: { adminKey: string; changed: () => void 
           <div key={person.id} className={styles.line}>
             <span className={styles.grow}>
               <strong>{person.name}</strong>
+              {person.church ? <span>{person.church}</span> : null}
               <small>{person.email}</small>
               <small>{failed(person) ? <span className={`${styles.chip} ${styles.look}`}>! Welcome email did not arrive</span> : wants}</small>
             </span>

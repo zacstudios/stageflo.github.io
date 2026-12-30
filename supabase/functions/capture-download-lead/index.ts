@@ -5,6 +5,8 @@ import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.
 
 type LeadPayload = {
   name?: string;
+  /** Optional. The form's hidden "company" box is only there to catch robots. */
+  church?: string;
   email?: string;
   marketingOptIn?: boolean;
   consent?: boolean;
@@ -339,6 +341,7 @@ Deno.serve(async (request) => {
   }
 
   const name = payload.name?.trim() ?? "";
+  const church = typeof payload.church === "string" ? payload.church.replace(/\s+/g, " ").trim().slice(0, 120) : "";
   const email = payload.email?.trim().toLowerCase() ?? "";
   const source = payload.source ?? "desktop";
   const downloadUrl = officialDownloadUrl(payload.downloadUrl?.trim() ?? "");
@@ -379,6 +382,7 @@ Deno.serve(async (request) => {
     .from("download_leads")
     .insert({
       name,
+      church,
       email,
       marketing_opt_in: Boolean(payload.marketingOptIn),
       consent: true,
@@ -404,6 +408,11 @@ Deno.serve(async (request) => {
 
     if (lookupError || !existingLead) {
       return json({ error: "Failed to store lead" }, 500);
+    }
+
+    // Only when it was still empty: anyone can type someone else's email address into the form.
+    if (church) {
+      await supabase.from("download_leads").update({ church }).eq("id", existingLead.id).eq("church", "");
     }
 
     // The download itself has started in the browser either way.

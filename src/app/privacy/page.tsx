@@ -103,7 +103,7 @@ export default function PrivacyPage() {
         <section className="card">
           <h3>What you give us</h3>
           <p>
-            When you request a download, we collect your name and email address. When you send feedback, we collect what you write in the form. With both, we also keep basic browser details and the time you sent it.
+            When you request a download, we collect your name and email address, and your church’s name if you give it. When you send feedback, we collect what you write in the form. With both, we also keep basic browser details and the time you sent it.
           </p>
         </section>
         <section className="card">

@@ -32,6 +32,7 @@ const DEFAULTS = {
     created_at: new Date().toISOString(),
     unsubscribe_token: randomUUID(),
     unsubscribed_at: null,
+    church: "",
     onboarding_step_2_sent_at: null,
     onboarding_step_3_sent_at: null,
     onboarding_step_4_sent_at: null,

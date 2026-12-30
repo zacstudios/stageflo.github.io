@@ -180,3 +180,15 @@ test("the form is told when the email did not go out, because a phone gets nothi
   emailService.down = true;
   assert.equal((await signUp("", form())).body.emailStatus, "failed");
 });
+
+test("the church is kept when it is given, and nobody can change it afterwards", async () => {
+  const asha = form();
+  assert.equal((await signUp("", asha)).status, 200);
+  assert.equal(tables.download_leads[0].church, "");
+  await signUp("", { body: { ...asha.body, church: "  Grace   Church " } });
+  assert.equal(tables.download_leads[0].church, "Grace Church");
+  await signUp("", { body: { ...asha.body, church: "Another Church" } });
+  assert.equal(tables.download_leads[0].church, "Grace Church");
+  await signUp("", form({ church: { odd: true } }));
+  assert.equal(tables.download_leads[1].church, "");
+});

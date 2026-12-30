@@ -55,6 +55,7 @@ export default function GatedDownloadLink({
 }: GatedDownloadLinkProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
+  const [church, setChurch] = useState("");
   const [email, setEmail] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -133,6 +134,7 @@ export default function GatedDownloadLink({
 
     const payload = {
       name: name.trim(),
+      church: church.trim(),
       email: email.trim().toLowerCase(),
       marketingOptIn,
       consent,
@@ -241,7 +243,10 @@ export default function GatedDownloadLink({
                 ? "StageFlo runs on Mac and Windows. We will email you the link to open on your computer."
                 : "Share your name and email to continue. We will use this to send download updates and important fixes."}
             </p>
-            <p className="download-gate-helper">We respect your privacy. You can unsubscribe from emails anytime.</p>
+            {/* Phones get less, so the button to send stays on the screen. */}
+            {onPhone ? null : (
+              <p className="download-gate-helper">We respect your privacy. You can unsubscribe from emails anytime.</p>
+            )}
 
             {!endpointAvailable ? (
               <p className="download-gate-error">
@@ -323,6 +328,18 @@ export default function GatedDownloadLink({
                   disabled={submitState === "submitting"}
                 />
 
+                <label htmlFor="download-church">Church (optional)</label>
+                <input
+                  id="download-church"
+                  name="organization"
+                  type="text"
+                  value={church}
+                  onChange={(event) => setChurch(event.target.value)}
+                  autoComplete="organization"
+                  maxLength={120}
+                  disabled={submitState === "submitting"}
+                />
+
                 <label htmlFor="download-email">Email</label>
                 <input
                   id="download-email"
@@ -374,9 +391,11 @@ export default function GatedDownloadLink({
                 {submitState === "error" ? <p className="download-gate-error">{errorMessage}</p> : null}
 
                 <div className="download-gate-actions">
-                  <button type="button" className="button button-secondary" onClick={resetAndClose} disabled={submitState === "submitting"}>
-                    Cancel
-                  </button>
+                  {onPhone ? null : (
+                    <button type="button" className="button button-secondary" onClick={resetAndClose} disabled={submitState === "submitting"}>
+                      Cancel
+                    </button>
+                  )}
                   {submitState === "error" && !onPhone ? (
                     <button
                       type="button"
