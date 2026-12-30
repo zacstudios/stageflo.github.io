@@ -45,7 +45,6 @@ const UPDATE_EVERY_MS = 60 * 1000;
 
 const count = (total: number, one: string, many = `${one}s`) => `${total} ${total === 1 ? one : many}`;
 const shortDay = (value: string) => new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: value.length === 10 ? "UTC" : undefined });
-const monthName = (month: string) => new Date(`${month}-01T00:00:00Z`).toLocaleDateString(undefined, { month: "short", timeZone: "UTC" });
 const computerType = (platform: string, arch = "") =>
   platform === "win32" ? "Windows" : platform === "darwin" ? (arch === "x64" ? "Mac (Intel)" : "Mac") : platform;
 
@@ -72,6 +71,36 @@ function Bars({ label, bars }: { label: string; bars: Array<{ name: string; valu
         </div>
       ))}
     </div>
+  );
+}
+
+/** Two bars for each week, so people who asked for StageFlo can be compared with those who opened it. */
+function WeekBars({ weeks }: { weeks: Report["weeks"] }) {
+  const highest = Math.max(1, ...weeks.flatMap((week) => [week.signUps, week.newComputers]));
+  const name = (index: number) => (index === weeks.length - 1 ? "This week" : shortDay(weeks[index].from));
+  const said = weeks.map((week, index) => `${name(index)}: ${count(week.signUps, "sign-up")}, ${count(week.newComputers, "new computer")}`);
+  return (
+    <>
+      <p className={styles.legend} aria-hidden="true">
+        <span><i /> Sign-ups</span>
+        <span><i className={styles.second} /> New computers</span>
+      </p>
+      <div className={`${styles.bars} ${styles.pairs}`} role="img" aria-label={`Sign-ups and new computers each week. ${said.join(". ")}`}>
+        {weeks.map((week, index) => (
+          <div key={week.from} className={styles.bar} title={said[index]}>
+            <div>
+              {[week.signUps, week.newComputers].map((value, which) => (
+                <div key={which}>
+                  <b>{value}</b>
+                  <i className={which ? styles.second : undefined} style={{ height: `calc((100% - 1.4rem) * ${value / highest})` }} />
+                </div>
+              ))}
+            </div>
+            <span>{name(index)}</span>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -121,7 +150,7 @@ function Overview({ report, open }: { report: Report; open: (tab: Tab, group?: G
           <small>{report.open} {report.open === 1 ? "has" : "have"} StageFlo open</small>
         </div>
         <div className={styles.card}>
-          <b>{report.signUps.week}</b>{report.signUps.week === 1 ? "sign-up" : "sign-ups"} this week
+          <b>{report.signUps.week}</b>{report.signUps.week === 1 ? "sign-up" : "sign-ups"} in 7 days
           <small>{count(report.newThisWeek, "new computer")}</small>
         </div>
         <div className={styles.card}>
@@ -191,8 +220,8 @@ function Overview({ report, open }: { report: Report; open: (tab: Tab, group?: G
           )}
         </div>
         <div className={styles.card}>
-          <h2>Sign-ups each month</h2>
-          <Bars label="Sign-ups each month" bars={report.signUps.months.map((month) => ({ name: monthName(month.month), value: month.count }))} />
+          <h2>New each week</h2>
+          <WeekBars weeks={report.weeks} />
         </div>
       </section>
 

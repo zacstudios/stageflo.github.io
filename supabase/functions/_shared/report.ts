@@ -10,6 +10,7 @@ const REGULAR_LAUNCHES = 5;
 const RECENT_RELEASES = 3;
 const DAYS_SHOWN = 30;
 const SUNDAYS_SHOWN = 12;
+const WEEKS_SHOWN = 8;
 const PAGE_SIZE = 1000;
 
 type InstallRow = {
@@ -51,7 +52,9 @@ export type Report = {
   oldVersion: string;
   old: number;
   stopped: number;
-  signUps: { total: number; week: number; wantTips: number; failedEmails: number; months: Array<{ month: string; count: number }> };
+  signUps: { total: number; week: number; wantTips: number; failedEmails: number };
+  /** Each week from Monday. Totals only: a sign-up has a name, a computer never does. */
+  weeks: Array<{ from: string; signUps: number; newComputers: number }>;
   days: DayCount[];
   sundays: DayCount[];
   problems: Problem[];
@@ -152,11 +155,15 @@ export async function buildReport(database: Database, now = Date.now()): Promise
   const onRelease = (version: string) => regular.filter((computer) => release(computer.version) === version).length;
   const old = regular.filter((computer) => computer.old).length;
 
-  const months = Array.from({ length: 8 }, (_, index) => {
-    const date = new Date(now);
-    date.setUTCDate(1);
-    date.setUTCMonth(date.getUTCMonth() - 7 + index);
-    return date.toISOString().slice(0, 7);
+  const thisMonday = Date.parse(dayOf(now)) - ((new Date(now).getUTCDay() + 6) % 7) * DAY_MS;
+  const weeks = Array.from({ length: WEEKS_SHOWN }, (_, index) => {
+    const from = thisMonday - (WEEKS_SHOWN - 1 - index) * 7 * DAY_MS;
+    const inWeek = (time: string) => Date.parse(time) >= from && Date.parse(time) < from + 7 * DAY_MS;
+    return {
+      from: dayOf(from),
+      signUps: leads.filter((lead) => inWeek(lead.created_at)).length,
+      newComputers: installs.filter((row) => inWeek(row.first_seen_at)).length,
+    };
   });
 
   // Days before the counting began would look like days when nobody used StageFlo.
@@ -187,8 +194,8 @@ export async function buildReport(database: Database, now = Date.now()): Promise
       week: leads.filter((lead) => within(lead.created_at, 7)).length,
       wantTips: leads.filter((lead) => lead.marketing_opt_in && !lead.unsubscribed_at).length,
       failedEmails: leads.filter((lead) => lead.email_status === "failed").length,
-      months: months.map((month) => ({ month, count: leads.filter((lead) => lead.created_at.startsWith(month)).length })),
     },
+    weeks,
     days: countDays(days.filter((day) => day >= firstDay), activity),
     sundays: countDays(sundays.filter((day) => day >= firstDay), activity),
     problems: groupCrashes(crashes.filter((crash) => !tests.has(crash.install_id)), now),

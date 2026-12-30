@@ -89,6 +89,23 @@ test("past days and Sundays are counted, and days before the counting are left o
   assert.deepEqual(report.days[3], { day: "2027-01-05", open: 0, presented: 0 });
 });
 
+test("sign-ups and new computers are counted side by side for each week from Monday", async () => {
+  const now = Date.parse("2027-01-13T12:00:00Z"); // a Wednesday
+  for (const time of ["2027-01-10T23:59:59Z", "2027-01-11T00:00:00Z", "2027-01-13T09:00:00Z", "2026-06-01T09:00:00Z"]) {
+    addRow("download_leads", { email: `${time}@example.com`, email_status: "sent", created_at: time });
+  }
+  copy("this week", { first_seen_at: "2027-01-12T09:00:00Z" });
+  copy("last week", { first_seen_at: "2027-01-04T00:00:00Z" });
+  copy("mine", { is_test: true, first_seen_at: "2027-01-12T09:00:00Z" });
+  const { weeks } = await buildReport(globalThis.fakeDatabase, now);
+  assert.equal(weeks.length, 8);
+  assert.deepEqual(weeks.slice(-3), [
+    { from: "2026-12-28", signUps: 0, newComputers: 0 },
+    { from: "2027-01-04", signUps: 1, newComputers: 1 },
+    { from: "2027-01-11", signUps: 2, newComputers: 1 },
+  ]);
+});
+
 test("the counts stay right past a thousand rows", async () => {
   for (let i = 0; i < 2300; i += 1) addRow("download_leads", { email: `${i}@example.com`, email_status: "sent", created_at: ago(1) });
   assert.equal((await buildReport(globalThis.fakeDatabase)).signUps.total, 2300);

@@ -31,7 +31,7 @@
 .more { margin-top: 0.75rem; }
 .page button:disabled { opacity: 0.55; cursor: default; }
 
-/* One series in each chart, so one colour: checked against this background. */
+/* Both colours are checked against this background and for colour blindness. */
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 176px; margin-top: 0.75rem; }
 .bar { flex: 1; min-width: 0; height: 100%; display: grid; grid-template: minmax(0, 1fr) 1.4rem / minmax(0, 1fr); }
 .bar div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
@@ -39,6 +39,14 @@
 .bar i { flex: none; display: block; width: 100%; max-width: 34px; background: #8b5cf6; border-radius: 4px 4px 0 0; }
 .bar span { justify-self: center; align-self: end; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 .bar:hover i { background: #a78bfa; }
+.pairs .bar > div { flex-direction: row; align-items: stretch; gap: 2px; }
+.pairs .bar > div > div { flex: 1; max-width: 26px; min-width: 0; height: 100%; }
+.pairs .bar:last-child > span { justify-self: end; }
+.second, .bar .second { background: #0ea5a4; }
+.bar:hover .second { background: #22bdbb; }
+.legend { display: flex; gap: 1.1rem; font-size: 0.82rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 0.3rem; border-radius: 3px; background: #8b5cf6; }
+.legend .second { background: #0ea5a4; }
 .many { gap: 2px; }
 .many .bar:first-child span { justify-self: start; }
 .many .bar:last-child span { justify-self: end; }
@@ -86,5 +94,7 @@
   .line { gap: 0.75rem; }
   .line time { min-width: 0; }
   .bars { gap: 6px; }
+  /* Eight dates do not fit side by side on a phone, so every other week is named. */
+  .pairs .bar:nth-child(odd) > span { visibility: hidden; }
   .many { gap: 2px; }
 }
