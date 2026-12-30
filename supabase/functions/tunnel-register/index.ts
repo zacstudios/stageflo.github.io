@@ -7,7 +7,7 @@
  *   2. Otherwise generates a random biblical slug (adjective + noun + 4-char hex)
  *   3. Creates a Cloudflare Named Tunnel via the CF API
  *   4. Creates a DNS CNAME  <slug>.stageflo.app → <tunnel-id>.cfargotunnel.com
- *      (when Cloudflare is full, an address unused for 60 days is parked to make room)
+ *      (when Cloudflare is full, an address nobody uses any more is parked to make room)
  *   5. Stores everything in tunnel_registrations and returns the credentials + slug
  *
  * Required Supabase secrets (set via `supabase secrets set`):

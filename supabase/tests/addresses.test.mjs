@@ -11,13 +11,13 @@ const start = (device, body = {}) => register("", { headers: { "x-device-id": de
 const parked = () => tables.tunnel_registrations.filter((row) => row.parked_at).map((row) => row.slug);
 
 /** An address given out before. `asked` is when the app last asked, `closed` when it was last connected. */
-function address(slug, { asked = 90, closed = 90, ...tunnel } = {}) {
+function address(slug, { asked = 90, closed = 90, made = 200, ...tunnel } = {}) {
   const device = randomUUID();
   const id = randomUUID();
   cloudflare.tunnels.set(id, { id, status: "down", conns_active_at: ago(200), conns_inactive_at: ago(closed), ...tunnel });
   cloudflare.records.set(`${slug}.stageflo.app`, `${id}.cfargotunnel.com`);
   addRow("tunnel_registrations", {
-    slug, cf_tunnel_id: id, cf_credentials: { token: slug }, device_id: device, parked_at: null, last_connected_at: ago(asked),
+    slug, cf_tunnel_id: id, cf_credentials: { token: slug }, device_id: device, parked_at: null, created_at: ago(made), last_connected_at: ago(asked),
   });
   return device;
 }
@@ -109,4 +109,31 @@ test("a report is counted even when the address cannot be brought back", async (
   assert.equal((await usage("", { body: report })).status, 200);
   assert.equal(tables.app_installations.length, 1);
   assert.deepEqual(parked(), ["church-one"]);
+});
+
+test("a copy that was only tried out makes room after three days, and gets the same address back", async () => {
+  const device = address("holy-dove-1a2b", { made: 4, asked: 4, closed: 3.9 });
+  address("holy-dove-3c4d", { made: 2, asked: 2, closed: 1.9 });
+  address("regular-lamb-1a2b", { made: 30, asked: 7, closed: 7 });
+  cloudflare.room = 3;
+  assert.equal((await start(randomUUID())).status, 200);
+  assert.deepEqual(parked(), ["holy-dove-1a2b"]);
+
+  cloudflare.room = 4;
+  const back = await start(device, { desired_slug: "holy-dove-1a2b" });
+  assert.equal(back.body.hostname, "holy-dove-1a2b.stageflo.app");
+  assert.ok(cloudflare.records.has("holy-dove-1a2b.stageflo.app"));
+  assert.deepEqual(parked(), []);
+});
+
+test("one-day copies do not lose their address when they were used later, or have a chosen name", async () => {
+  // Cloudflare and the usage reports know more than the last time the app asked.
+  address("holy-dove-1a2b", { made: 20, asked: 20, closed: 6 });
+  address("holy-dove-3c4d", { made: 20, asked: 20, closed: 20 });
+  addRow("app_installations", { install_id: "a", tunnel_hostname: "holy-dove-3c4d.stageflo.app", last_seen_at: ago(6) });
+  address("grace-church", { made: 20, asked: 20, closed: 20 });
+  address("holy-dove-5e6f", { made: 9, asked: 8.4, closed: 8.4 }); // Saturday evening, then Sunday morning
+  cloudflare.room = 4;
+  assert.equal((await start(randomUUID())).status, 502);
+  assert.deepEqual(parked(), []);
 });

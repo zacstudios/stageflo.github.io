@@ -2,15 +2,26 @@
 
 const DOMAIN = "stageflo.app";
 const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
 /** Nobody has used an address for this long before it is taken back. */
 const UNUSED_DAYS = 60;
+/**
+ * The same for a copy that was only tried out on one day, as most are. They would fill every place
+ * within days of a release, and one that is opened again gets its address back.
+ */
+const TRIED_ONCE_UNUSED_DAYS = 3;
+/** Setting up on Saturday evening for Sunday morning is already more than trying it out. */
+const TRIED_ONCE_MS = 12 * HOUR_MS;
 /** Cloudflare's "Record quota exceeded". */
 const FULL = 81045;
 /** How many addresses to look at in one go, so the app is not kept waiting. */
 const MAX_CHECKS = 15;
+/** How we name an address, now and before. Any other name was chosen by the church itself. */
+const OUR_NAME = /^([a-z]+-)?[a-z]+-[0-9a-f]{1,4}$/;
 
 export type Cloudflare = { token: string; accountId: string; zoneId: string };
 type Registration = { slug: string; cf_tunnel_id: string };
+type Candidate = Registration & { created_at: string; last_connected_at: string };
 type Answer<Result> = {
   ok: boolean;
   status: number;
@@ -78,18 +89,26 @@ async function lastUsed(cloudflare: Cloudflare, tunnelId: string): Promise<numbe
   return Number.isFinite(closed) ? closed : tunnel.status === "inactive" ? "never" : null;
 }
 
+/** Whether nobody has used this address for long enough, when this was the last time. */
+function unusedLongEnough({ slug, created_at }: Candidate, lastUse: number, now: number): boolean {
+  const triedOnce = OUR_NAME.test(slug) && lastUse - Date.parse(created_at) < TRIED_ONCE_MS;
+  return lastUse <= now - (triedOnce ? TRIED_ONCE_UNUSED_DAYS : UNUSED_DAYS) * DAY_MS;
+}
+
 /** Parks the address that has been unused longest. Answers false when all of them are in use. */
 async function makeRoom(database: Database, cloudflare: Cloudflare, now: number): Promise<boolean> {
-  const longAgo = new Date(now - UNUSED_DAYS * DAY_MS).toISOString();
-  const { data: candidates } = await database
+  const { data } = await database
     .from("tunnel_registrations")
-    .select("slug, cf_tunnel_id")
+    .select("slug, cf_tunnel_id, created_at, last_connected_at")
     .is("parked_at", null)
-    .lt("last_connected_at", longAgo)
+    .lt("last_connected_at", new Date(now - TRIED_ONCE_UNUSED_DAYS * DAY_MS).toISOString())
     .order("last_connected_at", { ascending: true })
-    .limit(MAX_CHECKS);
+    .limit(500);
+  const candidates = ((data ?? []) as Candidate[])
+    .filter((address) => unusedLongEnough(address, Date.parse(address.last_connected_at), now))
+    .slice(0, MAX_CHECKS);
 
-  for (const address of (candidates ?? []) as Registration[]) {
+  for (const address of candidates) {
     const remember = (time: string) =>
       database.from("tunnel_registrations").update({ last_connected_at: time }).eq("slug", address.slug);
 
@@ -97,7 +116,7 @@ async function makeRoom(database: Database, cloudflare: Cloudflare, now: number)
     // nothing. Cloudflare knows, also for a church that has turned the usage reports off.
     const used = await lastUsed(cloudflare, address.cf_tunnel_id);
     if (used === null) continue;
-    if (used === "now" || (used !== "never" && used > now - UNUSED_DAYS * DAY_MS)) {
+    if (used === "now" || (used !== "never" && !unusedLongEnough(address, used, now))) {
       await remember(new Date(used === "now" ? now : used).toISOString());
       continue;
     }
@@ -109,7 +128,7 @@ async function makeRoom(database: Database, cloudflare: Cloudflare, now: number)
       .order("last_seen_at", { ascending: false })
       .limit(1);
     const seen = recentlySeen?.[0]?.last_seen_at;
-    if (seen && Date.parse(seen) > now - UNUSED_DAYS * DAY_MS) {
+    if (seen && !unusedLongEnough(address, Date.parse(seen), now)) {
       await remember(seen);
       continue;
     }
