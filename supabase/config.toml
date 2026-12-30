@@ -112,5 +112,8 @@ verify_jwt = false
 [functions.capture-download-lead]
 verify_jwt = false
 
+[functions.unsubscribe]
+verify_jwt = false
+
 [functions.crash-admin]
 verify_jwt = false

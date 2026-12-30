@@ -1,4 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { emailedRecently, greetingName, officialDownloadUrl } from "../_shared/leadInput.ts";
+import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
 type LeadPayload = {
   name?: string;
@@ -10,6 +12,11 @@ type LeadPayload = {
   page?: string;
   submittedAt?: string;
   userAgent?: string;
+};
+
+/** What an email needs to know about the person it goes to. */
+type EmailLead = Required<Pick<LeadPayload, "email" | "name" | "downloadUrl">> & {
+  unsubscribeToken: string;
 };
 
 type SendEmailResult = {
@@ -83,8 +90,8 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function buildThankYouEmailHtml(payload: Required<Pick<LeadPayload, "name" | "downloadUrl">>) {
-  const safeName = escapeHtml(payload.name);
+function buildThankYouEmailHtml(payload: EmailLead) {
+  const safeName = escapeHtml(greetingName(payload.name));
   const safeDownloadUrl = escapeHtml(payload.downloadUrl);
 
   return `
@@ -141,7 +148,7 @@ function buildThankYouEmailHtml(payload: Required<Pick<LeadPayload, "name" | "do
                     </p>
                   </div>
 
-                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected.</p>
+                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected. ${unsubscribeLinkHtml(payload.unsubscribeToken)}</p>
                 </td>
               </tr>
 
@@ -161,8 +168,8 @@ function buildThankYouEmailHtml(payload: Required<Pick<LeadPayload, "name" | "do
   `;
 }
 
-function buildRedownloadEmailHtml(payload: Required<Pick<LeadPayload, "name" | "downloadUrl">>) {
-  const safeName = escapeHtml(payload.name);
+function buildRedownloadEmailHtml(payload: EmailLead) {
+  const safeName = escapeHtml(greetingName(payload.name));
   const safeDownloadUrl = escapeHtml(payload.downloadUrl);
 
   return `
@@ -219,7 +226,7 @@ function buildRedownloadEmailHtml(payload: Required<Pick<LeadPayload, "name" | "
                     </p>
                   </div>
 
-                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected.</p>
+                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected. ${unsubscribeLinkHtml(payload.unsubscribeToken)}</p>
                 </td>
               </tr>
 
@@ -240,7 +247,7 @@ function buildRedownloadEmailHtml(payload: Required<Pick<LeadPayload, "name" | "
 }
 
 async function sendEmailViaResend(
-  payload: Required<Pick<LeadPayload, "email" | "name" | "downloadUrl">>,
+  payload: EmailLead,
   subject: string,
   html: string,
 ): Promise<SendEmailResult> {
@@ -268,6 +275,7 @@ async function sendEmailViaResend(
       to: [payload.email],
       subject,
       html,
+      headers: unsubscribeHeaders(payload.unsubscribeToken),
     }),
   });
 
@@ -292,11 +300,11 @@ async function sendEmailViaResend(
   };
 }
 
-async function sendThankYouEmail(payload: Required<Pick<LeadPayload, "email" | "name" | "downloadUrl">>): Promise<SendEmailResult> {
+async function sendThankYouEmail(payload: EmailLead): Promise<SendEmailResult> {
   return sendEmailViaResend(payload, "Welcome to StageFlo: your download is ready", buildThankYouEmailHtml(payload));
 }
 
-async function sendRedownloadEmail(payload: Required<Pick<LeadPayload, "email" | "name" | "downloadUrl">>): Promise<SendEmailResult> {
+async function sendRedownloadEmail(payload: EmailLead): Promise<SendEmailResult> {
   return sendEmailViaResend(payload, "Your StageFlo download link is ready again", buildRedownloadEmailHtml(payload));
 }
 
@@ -332,10 +340,10 @@ Deno.serve(async (request) => {
   const name = payload.name?.trim() ?? "";
   const email = payload.email?.trim().toLowerCase() ?? "";
   const source = payload.source ?? "desktop";
-  const downloadUrl = payload.downloadUrl?.trim() ?? "";
-  const page = payload.page?.trim() ?? "";
+  const downloadUrl = officialDownloadUrl(payload.downloadUrl?.trim() ?? "");
+  const page = (payload.page?.trim() ?? "").slice(0, 500);
   const submittedAt = payload.submittedAt ?? new Date().toISOString();
-  const userAgent = payload.userAgent?.trim() || request.headers.get("user-agent") || "";
+  const userAgent = (payload.userAgent?.trim() || request.headers.get("user-agent") || "").slice(0, 500);
   const referrer = request.headers.get("referer") || "";
 
   if (name.length < 2 || name.length > 80) {
@@ -355,7 +363,7 @@ Deno.serve(async (request) => {
   }
 
   if (!downloadUrl) {
-    return json({ error: "Download URL is required" }, 400);
+    return json({ error: "Download URL is not one of ours" }, 400);
   }
 
   if (!payload.consent) {
@@ -382,14 +390,14 @@ Deno.serve(async (request) => {
       email_status: "pending",
       email_provider: "resend",
     })
-    .select("id")
+    .select("id, unsubscribe_token")
     .maybeSingle();
 
   // Email already registered — update the lead and send a redownload confirmation instead
   if (error?.code === "23505") {
     const { data: existingLead, error: lookupError } = await supabase
       .from("download_leads")
-      .select("id, redownload_count")
+      .select("id, redownload_count, email_sent_at, last_redownload_at, unsubscribe_token")
       .eq("email", email)
       .maybeSingle();
 
@@ -397,7 +405,17 @@ Deno.serve(async (request) => {
       return json({ error: "Failed to store lead" }, 500);
     }
 
-    const emailResult = await sendRedownloadEmail({ email, name, downloadUrl });
+    // The download itself has started in the browser either way.
+    if (emailedRecently([existingLead.email_sent_at, existingLead.last_redownload_at], Date.now())) {
+      return json({ ok: true, accepted: true, emailQueued: false, emailStatus: "skipped", repeat: true });
+    }
+
+    const emailResult = await sendRedownloadEmail({
+      email,
+      name,
+      downloadUrl,
+      unsubscribeToken: existingLead.unsubscribe_token,
+    });
     const attemptAt = new Date().toISOString();
 
     await supabase
@@ -437,7 +455,12 @@ Deno.serve(async (request) => {
     return json({ error: "Failed to store lead" }, 500);
   }
 
-  const emailResult = await sendThankYouEmail({ email, name, downloadUrl });
+  const emailResult = await sendThankYouEmail({
+    email,
+    name,
+    downloadUrl,
+    unsubscribeToken: insertedLead.unsubscribe_token,
+  });
   const attemptAt = new Date().toISOString();
 
   await supabase

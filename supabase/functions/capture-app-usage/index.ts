@@ -111,19 +111,22 @@ Deno.serve(async (request) => {
     auth: { persistSession: false },
   });
 
-  const { data: existingRow, error: lookupError } = await supabase
-    .from("app_installations")
-    .select("id, launch_count")
-    .eq("install_id", installId)
-    .maybeSingle<AppInstallationRow>();
+  const alreadyKnown = async (justStored = false): Promise<Response | null> => {
+    const { data: existingRow, error: lookupError } = await supabase
+      .from("app_installations")
+      .select("id, launch_count")
+      .eq("install_id", installId)
+      .maybeSingle<AppInstallationRow>();
 
-  if (lookupError) {
-    return json({ error: "Failed to look up installation" }, 500);
-  }
+    if (lookupError) {
+      return json({ error: "Failed to look up installation" }, 500);
+    }
 
-  if (existingRow) {
+    if (!existingRow) return null;
+
     const nextLaunchCount =
-      eventType === "launch"
+      // Stored a moment ago by the same start, so this is not another one.
+      eventType === "launch" && !justStored
         ? Math.max(existingRow.launch_count + 1, launchCount)
         : Math.max(existingRow.launch_count, launchCount);
     const { error: updateError } = await supabase
@@ -157,7 +160,10 @@ Deno.serve(async (request) => {
       currentVersion,
       launchCount: nextLaunchCount,
     });
-  }
+  };
+
+  const known = await alreadyKnown();
+  if (known) return known;
 
   const { error: insertError } = await supabase.from("app_installations").insert({
     install_id: installId,
@@ -180,6 +186,12 @@ Deno.serve(async (request) => {
   });
 
   if (insertError) {
+    // On its first start StageFlo sends "started" and "running" together. The one that comes
+    // second finds the copy already stored, and only has something to add to it.
+    if (insertError.code === "23505") {
+      const storedMeanwhile = await alreadyKnown(true);
+      if (storedMeanwhile) return storedMeanwhile;
+    }
     return json({ error: "Failed to store installation" }, 500);
   }
 

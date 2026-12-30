@@ -1,0 +1,176 @@
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { addRow, emails, load, meanwhile, reset, tables } from "./server.mjs";
+
+const signUp = await load("capture-download-lead");
+const unsubscribe = await load("unsubscribe");
+const onboarding = await load("send-onboarding-sequence");
+const announce = await load("send-release-announcement");
+const leadsAdmin = await load("download-leads-admin");
+const usage = await load("capture-app-usage");
+const { greetingName, officialDownloadUrl } = await import("../functions/_shared/leadInput.ts");
+
+const DOWNLOAD =
+  "https://github.com/zacstudios/stageflo.github.io/releases/download/v2.4.1/stageflo-2.4.1-setup.exe";
+const admin = { "x-admin-key": "admin" };
+const daysAgo = (days) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+// A new address each time: the form takes only a few tries a minute from one.
+let people = 0;
+const form = (more = {}) => ({
+  body: { name: "Asha Thomas", email: `asha${(people += 1)}@example.com`, consent: true, source: "desktop", downloadUrl: DOWNLOAD, ...more },
+});
+const lead = (number, more = {}) =>
+  addRow("download_leads", {
+    name: "Asha",
+    email: `person${number}@example.com`,
+    consent: true,
+    marketing_opt_in: true,
+    email_status: "sent",
+    download_url: DOWNLOAD,
+    created_at: daysAgo(3),
+    ...more,
+  });
+
+beforeEach(reset);
+
+test("a sign-up gets the welcome email, with our link and a way out", async () => {
+  assert.equal((await signUp("", form())).status, 200);
+  assert.equal(emails.length, 1);
+  const token = tables.download_leads[0].unsubscribe_token;
+  assert.match(emails[0].html, /Hi Asha Thomas,/);
+  assert.ok(emails[0].html.includes(DOWNLOAD));
+  assert.ok(emails[0].html.includes(`https://stageflo.app/unsubscribe/?t=${token}`));
+  assert.equal(
+    emails[0].headers["List-Unsubscribe"],
+    `<https://project.example/functions/v1/unsubscribe?t=${token}>`,
+  );
+});
+
+test("a link that is not ours is refused, and nothing is sent or stored", async () => {
+  for (const downloadUrl of [
+    "https://evil.example/stageflo.exe",
+    "https://github.com/someone/else/releases/download/v1/a.exe",
+    "https://github.com/zacstudios/stageflo.github.io/releases/../../../someone/else",
+    "https://github.com/zacstudios/stageflo.github.io/releases/%2e%2e/%2e%2e/x",
+    "https://github.com@evil.example/zacstudios/stageflo.github.io/releases/a",
+    "https://stageflo.app.evil.example/",
+    "http://stageflo.app/",
+    "javascript:alert(1)",
+    "",
+  ]) {
+    assert.equal((await signUp("", form({ downloadUrl }))).status, 400, downloadUrl);
+  }
+  assert.equal(emails.length, 0);
+  assert.equal(tables.download_leads, undefined);
+});
+
+test("every download link the website has used is still accepted", () => {
+  for (const url of [
+    DOWNLOAD,
+    "https://github.com/zacstudios/Stageflo.app/releases/download/v1.0.0/stageflo-1.0.0.dmg",
+    "https://github.com/zacstudios/stageflo.github.io/releases/latest/download/stageflo.dmg",
+    "https://stageflo.app/downloads/",
+  ]) {
+    assert.equal(officialDownloadUrl(url), url);
+  }
+});
+
+test("a name is used in the greeting only when it is plainly a name", () => {
+  for (const name of ["Asha", "St. John's Church", "ആശ തോമസ്", "Anne-Marie O’Neil", "क्षितिज"]) {
+    assert.equal(greetingName(name), name);
+  }
+  for (const name of ["visit evil.com now", "Win £500", "http://x.y", "call 0123456", "a".repeat(60), ""]) {
+    assert.equal(greetingName(name), "there");
+  }
+});
+
+test("asking again straight away does not send a second email", async () => {
+  const asha = form();
+  await signUp("", asha);
+  const again = await signUp("", asha);
+  assert.equal(again.status, 200);
+  assert.equal(emails.length, 1);
+
+  tables.download_leads[0].email_sent_at = daysAgo(1);
+  await signUp("", asha);
+  assert.equal(emails.length, 2);
+  assert.match(emails[1].html, /Unsubscribe/);
+});
+
+test("unsubscribing stops tips and release emails, and can be undone", async () => {
+  const person = lead(1);
+  const link = `?t=${person.unsubscribe_token}`;
+  assert.equal((await unsubscribe(link, { method: "GET" })).status, 405);
+  assert.equal(person.unsubscribed_at, null);
+
+  assert.equal((await unsubscribe(link)).status, 200);
+  await onboarding("", { headers: admin });
+  await announce("?release=2.1.68", { headers: admin });
+  assert.equal(emails.length, 0);
+
+  await unsubscribe(`${link}&again=true`);
+  await onboarding("", { headers: admin });
+  await announce("?release=2.1.68", { headers: admin });
+  assert.equal(emails.length, 2);
+  for (const email of emails) assert.ok(email.html.includes(person.unsubscribe_token));
+});
+
+test("a wrong or cut-off unsubscribe link changes nothing", async () => {
+  const person = lead(1);
+  assert.equal((await unsubscribe("?t=abc")).status, 400);
+  assert.equal((await unsubscribe("?t=00000000-0000-4000-8000-000000000000")).status, 404);
+  assert.equal(person.unsubscribed_at, null);
+});
+
+test("someone new still gets the tips after hundreds of earlier sign-ups", async () => {
+  for (let number = 0; number < 400; number += 1) {
+    lead(number, {
+      created_at: daysAgo(100),
+      onboarding_step_2_sent_at: daysAgo(99),
+      onboarding_step_3_sent_at: daysAgo(97),
+      onboarding_step_4_sent_at: daysAgo(94),
+      onboarding_sequence_completed_at: daysAgo(94),
+    });
+  }
+  lead("new");
+  await onboarding("", { headers: admin });
+  assert.deepEqual(emails.map((email) => email.to[0]), ["personnew@example.com"]);
+});
+
+test("tips go only to people who ticked the box, and not for ever to a dead address", async () => {
+  lead(1, { marketing_opt_in: false });
+  lead(2, { onboarding_attempt_count: 12 });
+  await onboarding("", { headers: admin });
+  assert.equal(emails.length, 0);
+});
+
+test("sending the welcome email again from the leads page still works", async () => {
+  const person = lead(1, { email_attempt_count: 1 });
+  assert.equal((await leadsAdmin("", { headers: admin, body: { id: person.id } })).status, 200);
+  assert.ok(emails[0].html.includes(person.unsubscribe_token));
+});
+
+test("a new copy that sends two messages at once is counted once, without an error", async () => {
+  const message = (eventType) => ({
+    body: {
+      eventType,
+      installId: "copy-1",
+      installedAt: daysAgo(0),
+      firstVersion: "2.4.1",
+      currentVersion: "2.4.1",
+      launchCount: 1,
+      presenting: true,
+    },
+  });
+  meanwhile.insert = () =>
+    addRow("app_installations", { install_id: "copy-1", launch_count: 1, is_presenting: false });
+  const second = await usage("", message("launch"));
+  assert.equal(second.status, 200);
+  assert.equal(tables.app_installations.length, 1);
+  assert.equal(tables.app_installations[0].launch_count, 1);
+  assert.equal(tables.app_installations[0].is_presenting, true);
+
+  // The next real start is one more.
+  await usage("", message("launch"));
+  assert.equal(tables.app_installations[0].launch_count, 2);
+});

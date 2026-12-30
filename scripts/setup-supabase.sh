@@ -96,6 +96,12 @@ supabase functions deploy capture-download-lead \
   --no-verify-jwt \
   --use-api
 
+echo "Deploying unsubscribe Edge Function..."
+supabase functions deploy unsubscribe \
+  --project-ref "$PROJECT_REF" \
+  --no-verify-jwt \
+  --use-api
+
 echo "Deploying capture-feedback Edge Function..."
 supabase functions deploy capture-feedback \
   --project-ref "$PROJECT_REF" \

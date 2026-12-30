@@ -112,7 +112,7 @@ export default function PrivacyPage() {
             We use it to deliver your download, tell you about important product updates, and answer your feedback.
           </p>
           <p>
-            If you opt in, we may also send occasional feature announcements. You can unsubscribe at any time.
+            If you opt in, we may also send occasional feature announcements. You can unsubscribe at any time with the link at the end of our emails.
           </p>
         </section>
         <section className="card">

@@ -1,4 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { greetingName } from "../_shared/leadInput.ts";
+import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
 type RetryRequest = {
   id?: string;
@@ -18,6 +20,7 @@ type LeadRecord = {
   email: string;
   download_url: string;
   email_attempt_count: number;
+  unsubscribe_token: string;
 };
 
 type EmailEventStatus = "pending" | "sent" | "failed" | "skipped";
@@ -129,8 +132,8 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url">) {
-  const safeName = escapeHtml(lead.name);
+function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url" | "unsubscribe_token">) {
+  const safeName = escapeHtml(greetingName(lead.name));
   const safeDownloadUrl = escapeHtml(lead.download_url);
 
   return `
@@ -187,7 +190,7 @@ function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url">)
                     </p>
                   </div>
 
-                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected.</p>
+                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected. ${unsubscribeLinkHtml(lead.unsubscribe_token)}</p>
                 </td>
               </tr>
 
@@ -207,7 +210,7 @@ function buildThankYouEmailHtml(lead: Pick<LeadRecord, "name" | "download_url">)
   `;
 }
 
-async function sendThankYouEmail(lead: Pick<LeadRecord, "email" | "name" | "download_url">): Promise<SendEmailResult> {
+async function sendThankYouEmail(lead: Pick<LeadRecord, "email" | "name" | "download_url" | "unsubscribe_token">): Promise<SendEmailResult> {
   const resendApiKey = Deno.env.get("RESEND_API_KEY");
   const resendFrom = Deno.env.get("RESEND_FROM_EMAIL");
 
@@ -232,6 +235,7 @@ async function sendThankYouEmail(lead: Pick<LeadRecord, "email" | "name" | "down
       to: [lead.email],
       subject: "Welcome to StageFlo: your download is ready",
       html: buildThankYouEmailHtml(lead),
+      headers: unsubscribeHeaders(lead.unsubscribe_token),
     }),
   });
 
@@ -367,7 +371,7 @@ Deno.serve(async (request) => {
 
   const { data: lead, error: leadError } = await supabase
     .from("download_leads")
-    .select("id,name,email,download_url,email_attempt_count")
+    .select("id,name,email,download_url,email_attempt_count,unsubscribe_token")
     .eq("id", leadId)
     .single<LeadRecord>();
 

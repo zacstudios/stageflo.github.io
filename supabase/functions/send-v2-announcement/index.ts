@@ -321,6 +321,7 @@ Deno.serve(async (request) => {
     .from("download_leads")
     .select("id, name, email")
     .eq("marketing_opt_in", true)
+    .is("unsubscribed_at", null)
     .is("v2_announcement_sent_at", null)
     .order("created_at", { ascending: true })
     .limit(batchSize);

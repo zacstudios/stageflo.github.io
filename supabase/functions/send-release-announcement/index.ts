@@ -14,11 +14,14 @@
  *   ?batch=50               — leads per invocation (default 50, max 200)
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { greetingName } from "../_shared/leadInput.ts";
+import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
 type LeadRow = {
   id: string;
   name: string;
   email: string;
+  unsubscribe_token: string;
 };
 
 type Release = {
@@ -102,8 +105,8 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function buildEmailHtml(release: Release, name: string) {
-  const greeting = name.trim() ? `Hi ${escapeHtml(name.trim())},` : "Hi there,";
+function buildEmailHtml(release: Release, name: string, unsubscribeToken: string) {
+  const greeting = name.trim() ? `Hi ${escapeHtml(greetingName(name))},` : "Hi there,";
   const features = release.features
     .map(
       (feature) => `
@@ -181,6 +184,7 @@ function buildEmailHtml(release: Release, name: string) {
               <p style="margin:0 0 26px;font-size:12px;line-height:1.6;color:#475569;">
                 You&rsquo;re receiving this because you opted in to product updates when you
                 downloaded StageFlo. We keep emails rare and relevant.
+                ${unsubscribeToken ? unsubscribeLinkHtml(unsubscribeToken, "#c4b5fd") : ""}
               </p>
             </td>
           </tr>
@@ -206,6 +210,7 @@ async function sendEmail(
   html: string,
   resendApiKey: string,
   resendFrom: string,
+  headers: Record<string, string> = {},
 ): Promise<{ ok: boolean; providerMessageId: string; errorMessage: string }> {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -213,7 +218,7 @@ async function sendEmail(
       Authorization: `Bearer ${resendApiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ from: resendFrom, to: [to], subject, html }),
+    body: JSON.stringify({ from: resendFrom, to: [to], subject, html, headers }),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -273,7 +278,7 @@ Deno.serve(async (request) => {
     const result = await sendEmail(
       testTo,
       `[Preview] ${release.subject}`,
-      buildEmailHtml(release, ""),
+      buildEmailHtml(release, "", ""),
       resendApiKey,
       resendFrom,
     );
@@ -292,8 +297,9 @@ Deno.serve(async (request) => {
   // Only addresses whose welcome email was accepted, so known-bad addresses are skipped.
   const { data: leads, error: dbErr } = await supabase
     .from("download_leads")
-    .select("id, name, email")
+    .select("id, name, email, unsubscribe_token")
     .eq("marketing_opt_in", true)
+    .is("unsubscribed_at", null)
     .eq("email_status", "sent")
     .order("created_at", { ascending: true });
   if (dbErr) return json({ error: "DB query failed", detail: dbErr.message }, 500);
@@ -326,9 +332,10 @@ Deno.serve(async (request) => {
     const result = await sendEmail(
       lead.email,
       release.subject,
-      buildEmailHtml(release, lead.name ?? ""),
+      buildEmailHtml(release, lead.name ?? "", lead.unsubscribe_token),
       resendApiKey,
       resendFrom,
+      unsubscribeHeaders(lead.unsubscribe_token),
     );
     if (result.ok) {
       await supabase.from("release_announcements").insert({

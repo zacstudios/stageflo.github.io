@@ -1,4 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { greetingName } from "../_shared/leadInput.ts";
+import { unsubscribeHeaders, unsubscribeLinkHtml } from "../_shared/unsubscribe.ts";
 
 type LeadRow = {
   id: string;
@@ -6,7 +8,7 @@ type LeadRow = {
   email: string;
   created_at: string;
   download_url: string;
-  consent: boolean;
+  unsubscribe_token: string;
   onboarding_step_2_sent_at: string | null;
   onboarding_step_3_sent_at: string | null;
   onboarding_step_4_sent_at: string | null;
@@ -36,6 +38,9 @@ const STAGEFLO_FEEDBACK_URL = "https://stageflo.app/feedback/";
 const STAGEFLO_BUG_REPORT_URL = "https://stageflo.app/feedback/?type=bug";
 const STAGEFLO_FEATURE_REQUEST_URL = "https://stageflo.app/feedback/?type=feature";
 
+/** Three emails, with room for some failed tries. */
+const MAX_ATTEMPTS = 12;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const STEP_2_DELAY_MS = 1 * DAY_MS;
 const STEP_3_DELAY_AFTER_STEP_2_MS = 2 * DAY_MS;
@@ -54,7 +59,7 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function buildEmailShell(title: string, safeName: string, bodyHtml: string, ctaText: string, ctaHref: string) {
+function buildEmailShell(title: string, safeName: string, bodyHtml: string, ctaText: string, ctaHref: string, unsubscribeToken: string) {
   return `
     <div style="margin:0;padding:0;background:#eef2ff;font-family:Arial,sans-serif;color:#111827;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ff;padding:28px 12px;">
@@ -99,7 +104,7 @@ function buildEmailShell(title: string, safeName: string, bodyHtml: string, ctaT
                     </p>
                   </div>
 
-                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected.</p>
+                  <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">You are receiving this because you requested a StageFlo download. We only use your email for product updates, support, and preferences you selected. ${unsubscribeLinkHtml(unsubscribeToken)}</p>
                 </td>
               </tr>
 
@@ -119,8 +124,8 @@ function buildEmailShell(title: string, safeName: string, bodyHtml: string, ctaT
   `;
 }
 
-function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url">, step: OnboardingStep) {
-  const safeName = escapeHtml(lead.name);
+function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url" | "unsubscribe_token">, step: OnboardingStep) {
+  const safeName = escapeHtml(greetingName(lead.name));
   const safeDownloadUrl = escapeHtml(lead.download_url);
 
   if (step === 2) {
@@ -133,7 +138,7 @@ function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url">, step: Onbo
       </ol>
       <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#4b5563;">Pro tip: create a reusable Sunday template plan and duplicate it each week.</p>
     `;
-    return buildEmailShell("A simple Sunday workflow", safeName, bodyHtml, "Open StageFlo", safeDownloadUrl);
+    return buildEmailShell("A simple Sunday workflow", safeName, bodyHtml, "Open StageFlo", safeDownloadUrl, lead.unsubscribe_token);
   }
 
   if (step === 3) {
@@ -146,7 +151,7 @@ function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url">, step: Onbo
       </ul>
       <p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#4b5563;">Reply with MIGRATE and your current software stack.</p>
     `;
-    return buildEmailShell("Need help migrating?", safeName, bodyHtml, "Get Migration Help", STAGEFLO_FEEDBACK_URL);
+    return buildEmailShell("Need help migrating?", safeName, bodyHtml, "Get Migration Help", STAGEFLO_FEEDBACK_URL, lead.unsubscribe_token);
   }
 
   const bodyHtml = `
@@ -158,7 +163,7 @@ function buildEmailHtml(lead: Pick<LeadRow, "name" | "download_url">, step: Onbo
       <li>One full run-through completed</li>
     </ul>
   `;
-  return buildEmailShell("Ready for your first live run?", safeName, bodyHtml, "Run My First Service", safeDownloadUrl);
+  return buildEmailShell("Ready for your first live run?", safeName, bodyHtml, "Run My First Service", safeDownloadUrl, lead.unsubscribe_token);
 }
 
 function buildSubject(step: OnboardingStep) {
@@ -168,7 +173,7 @@ function buildSubject(step: OnboardingStep) {
 }
 
 async function sendOnboardingEmail(
-  lead: Pick<LeadRow, "email" | "name" | "download_url">,
+  lead: Pick<LeadRow, "email" | "name" | "download_url" | "unsubscribe_token">,
   step: OnboardingStep,
   resendApiKey: string,
   resendFrom: string,
@@ -184,6 +189,7 @@ async function sendOnboardingEmail(
       to: [lead.email],
       subject: buildSubject(step),
       html: buildEmailHtml(lead, step),
+      headers: unsubscribeHeaders(lead.unsubscribe_token),
     }),
   });
 
@@ -281,11 +287,18 @@ Deno.serve(async (request) => {
 
   const { data: rows, error: dbErr } = await supabase
     .from("download_leads")
-    .select("id,name,email,created_at,download_url,consent,onboarding_step_2_sent_at,onboarding_step_3_sent_at,onboarding_step_4_sent_at,onboarding_attempt_count")
+    .select("id,name,email,created_at,download_url,unsubscribe_token,onboarding_step_2_sent_at,onboarding_step_3_sent_at,onboarding_step_4_sent_at,onboarding_attempt_count")
     .eq("consent", true)
     .eq("email_status", "sent")
+    // Only people who ticked "I want occasional feature and release emails", and still do.
+    .eq("marketing_opt_in", true)
+    .is("unsubscribed_at", null)
+    // Without this, people who had every email long ago filled the list, and new ones got none.
+    .is("onboarding_sequence_completed_at", null)
+    // An address that keeps refusing is not tried every hour for ever.
+    .lt("onboarding_attempt_count", MAX_ATTEMPTS)
     .order("created_at", { ascending: true })
-    .limit(Math.max(batchSize * 3, batchSize));
+    .limit(1000);
 
   if (dbErr) {
     return json({ error: "DB query failed", detail: dbErr.message }, 500);
