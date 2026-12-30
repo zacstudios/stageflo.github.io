@@ -62,8 +62,8 @@ const SLIDES: { ref: string; text: Record<Code, string> }[] = [
 const OUTPUTS = ["Projector", "Stage", "Livestream"] as const;
 type Output = (typeof OUTPUTS)[number];
 
-/* What the console does by itself until someone presses a key. */
-const DEMO: (Code | Output | "next")[] = ["hi", "next", "Stage", "ta", "next", "Livestream", "te", "Projector", "next", "kn", "next", "mr", "next", "ml"];
+/* What the console does by itself until someone presses a key: a new slide in each language, then the other screens. */
+const DEMO: (Code | Output)[] = ["hi", "ta", "te", "kn", "mr", "en", "ml", "Stage", "Livestream", "Projector"];
 
 export default function Console() {
   const root = useRef<HTMLDivElement>(null);
@@ -89,11 +89,11 @@ export default function Console() {
       const move = DEMO[n % DEMO.length];
       setTapped(move);
       window.setTimeout(() => setTapped(null), 260);
-      if (move === "next") step(1);
-      else if (move === "Projector" || move === "Stage" || move === "Livestream") setOutput(move);
-      else setShown([move, "en"]); // English stays, so the pair can be compared
+      if (move === "Projector" || move === "Stage" || move === "Livestream") return setOutput(move);
+      step(1);
+      setShown(move === "en" ? ["en", "ml"] : [move, "en"]); // English stays, so the pair can be compared
     },
-    3000,
+    2600,
   );
 
   const lines = output === "Livestream" ? shown.slice(0, 1) : shown;
