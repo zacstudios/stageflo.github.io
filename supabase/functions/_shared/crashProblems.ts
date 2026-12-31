@@ -32,7 +32,15 @@ export type Problem = {
   stack: string;
 };
 
-type Known = { key: string; match: RegExp; title: string; harmless?: true; fixedIn?: string };
+type Known = {
+  key: string;
+  match: RegExp;
+  title: string;
+  harmless?: true;
+  fixedIn?: string;
+  /** Understood in this version only; from any other it is a problem of its own. */
+  onlyIn?: string;
+};
 
 // When a new problem is understood or fixed, add it here.
 const KNOWN: Known[] = [
@@ -40,10 +48,15 @@ const KNOWN: Known[] = [
   { key: "connection", match: /net::ERR_|^fetch failed$|^terminated$/, title: "The internet connection dropped", harmless: true },
   { key: "intel-video", match: /system error -86\b/, title: "Video tool would not run on Intel Macs", fixedIn: "2.3.0" },
   { key: "ai-search-missing", match: /AI components are not installed/, title: "AI search was missing", fixedIn: "2.3.0" },
-  { key: "windows-graphics-34", match: /type=GPU, reason=crashed, exitCode=34\b/, title: "Graphics stopped on Windows" },
-  { key: "library-closed", match: /database connection is not open/, title: "Library was closed while still in use" },
+  // Windows took the graphics away for a moment (sleep, a driver update); StageFlo starts them again by itself.
+  { key: "windows-graphics-34", match: /type=GPU, reason=crashed, exitCode=34\b/, title: "Windows restarted the graphics", harmless: true },
+  { key: "windows-graphics-crash", match: /type=GPU, reason=crashed, exitCode=-2147483645\b/, title: "Graphics crashed on Windows" },
+  { key: "window-layout", match: /ResizeObserver loop/, title: "A window took a moment to lay itself out", harmless: true },
+  // Reported by our own checks in the minutes before 2.4.0 was published.
+  { key: "release-check-2.4.0", match: /exitCode=65280, name=StageFlo Voice to Verse/, title: "Our own check of 2.4.0", harmless: true, onlyIn: "2.4.0" },
+  { key: "library-closed", match: /database connection is not open/, title: "Library was closed while still in use", fixedIn: "2.1.58" },
   { key: "library-not-ready", match: /no such table/, title: "Library not ready at start" },
-  { key: "library-link", match: /FOREIGN KEY constraint failed/, title: "Something could not be saved in the library" },
+  { key: "library-link", match: /FOREIGN KEY constraint failed/, title: "Something could not be saved in the library", fixedIn: "2.1.58" },
   { key: "update-download", match: /^Cannot download "https:\/\/github\.com/, title: "Update download failed" },
   { key: "phone-link", match: /^Registration failed|[Tt]unnel exited/, title: "Phone link over the internet did not start" },
 ];
@@ -68,7 +81,7 @@ export function withoutNames(text: string): string {
 }
 
 function describe(row: CrashRow): Known {
-  const known = KNOWN.find((entry) => entry.match.test(row.message));
+  const known = KNOWN.find((entry) => entry.match.test(row.message) && (!entry.onlyIn || entry.onlyIn === row.app_version));
   if (known) return known;
   const line = withoutNames(row.message).split("\n")[0].trim();
   // Numbers and ids differ each time, so they do not make it another problem.

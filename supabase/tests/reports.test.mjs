@@ -118,8 +118,14 @@ test("crashes become problems: to look at, fixed, back again, harmless or quiet"
   });
   const status = (...rows) => groupCrashes(rows, now)[0].status;
   assert.equal(status(row("type=GPU, reason=killed, exitCode=1073807364")), "harmless");
-  assert.equal(status(row("type=GPU, reason=crashed, exitCode=34")), "look");
-  assert.equal(status(row("type=GPU, reason=crashed, exitCode=34", { created_at: ago(40) })), "quiet");
+  assert.equal(status(row("type=GPU, reason=crashed, exitCode=34")), "harmless");
+  assert.equal(status(row("type=GPU, reason=crashed, exitCode=-2147483645")), "look");
+  assert.equal(status(row("type=GPU, reason=crashed, exitCode=-2147483645", { created_at: ago(40) })), "quiet");
+  const helper = "type=Utility, reason=abnormal-exit, exitCode=65280, name=StageFlo Voice to Verse";
+  assert.equal(status(row(helper, { app_version: "2.4.0" })), "harmless");
+  assert.equal(status(row(helper, { app_version: "2.4.1" })), "look");
+  assert.equal(status(row("FOREIGN KEY constraint failed", { app_version: "2.1.54" })), "fixed");
+  assert.equal(status(row("FOREIGN KEY constraint failed", { app_version: "2.4.1" })), "look");
   assert.equal(status(row("spawn Unknown system error -86")), "fixed");
   assert.equal(status(row("spawn Unknown system error -86"), row("spawn Unknown system error -86", { app_version: "2.4.1" })), "look");
   assert.equal(status(row("Something never seen")), "look");
