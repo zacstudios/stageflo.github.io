@@ -89,7 +89,7 @@ export const metadata: Metadata = {
 const THANKS = [
   "Joel Alex",
   "Sam John",
-  "Ben Saji",
+  "Benjoseph Saji",
   "Binu",
   "Liju Kaichirayil",
   "Joshua Koshy",
