@@ -8,9 +8,12 @@ const OPEN_WINDOW_MS = 11 * 60 * 1000;
 const REGULAR_LAUNCHES = 5;
 /** Two releases behind the newest is fine. Further back misses fixes that matter. */
 const RECENT_RELEASES = 3;
-const DAYS_SHOWN = 30;
-const SUNDAYS_SHOWN = 12;
-const WEEKS_SHOWN = 8;
+/** How far back the charts can go. The page shows a part of this at a time. */
+const DAYS_KEPT = 365;
+const SUNDAYS_KEPT = 52;
+const WEEKS_KEPT = 104;
+/** A new week chart still has this many weeks, so it never starts as a single bar. */
+const FEWEST_WEEKS = 8;
 const PAGE_SIZE = 1000;
 
 type InstallRow = {
@@ -91,7 +94,7 @@ function countDays(days: string[], activity: ActivityRow[]): DayCount[] {
 }
 
 export async function buildReport(database: Database, now = Date.now()): Promise<Report> {
-  const activityFrom = dayOf(now - SUNDAYS_SHOWN * 7 * DAY_MS);
+  const activityFrom = dayOf(now - DAYS_KEPT * DAY_MS);
   const [everyInstall, crashes, leads, everyActivity] = await Promise.all([
     all<InstallRow & { is_test: boolean }>((from, to) =>
       database
@@ -156,21 +159,29 @@ export async function buildReport(database: Database, now = Date.now()): Promise
   const old = regular.filter((computer) => computer.old).length;
 
   const thisMonday = Date.parse(dayOf(now)) - ((new Date(now).getUTCDay() + 6) % 7) * DAY_MS;
-  const weeks = Array.from({ length: WEEKS_SHOWN }, (_, index) => {
-    const from = thisMonday - (WEEKS_SHOWN - 1 - index) * 7 * DAY_MS;
-    const inWeek = (time: string) => Date.parse(time) >= from && Date.parse(time) < from + 7 * DAY_MS;
-    return {
-      from: dayOf(from),
-      signUps: leads.filter((lead) => inWeek(lead.created_at)).length,
-      newComputers: installs.filter((row) => inWeek(row.first_seen_at)).length,
-    };
-  });
+  const byWeek = Array.from({ length: WEEKS_KEPT }, (_, index) => ({
+    from: dayOf(thisMonday - (WEEKS_KEPT - 1 - index) * 7 * DAY_MS),
+    signUps: 0,
+    newComputers: 0,
+  }));
+  const weekOf = (time: string) => byWeek[WEEKS_KEPT - 1 + Math.floor((Date.parse(time) - thisMonday) / (7 * DAY_MS))];
+  for (const lead of leads) {
+    const week = weekOf(lead.created_at);
+    if (week) week.signUps += 1;
+  }
+  for (const row of installs) {
+    const week = weekOf(row.first_seen_at);
+    if (week) week.newComputers += 1;
+  }
+  // Start at the first week that has anyone in it.
+  const firstWeek = byWeek.findIndex((week) => week.signUps || week.newComputers);
+  const weeks = byWeek.slice(Math.min(firstWeek < 0 ? WEEKS_KEPT : firstWeek, WEEKS_KEPT - FEWEST_WEEKS));
 
   // Days before the counting began would look like days when nobody used StageFlo.
   const firstDay = activity[0]?.day ?? dayOf(now);
-  const days = Array.from({ length: DAYS_SHOWN }, (_, index) => dayOf(now - (DAYS_SHOWN - 1 - index) * DAY_MS));
+  const days = Array.from({ length: DAYS_KEPT }, (_, index) => dayOf(now - (DAYS_KEPT - 1 - index) * DAY_MS));
   const lastSunday = now - new Date(now).getUTCDay() * DAY_MS;
-  const sundays = Array.from({ length: SUNDAYS_SHOWN }, (_, index) => dayOf(lastSunday - (SUNDAYS_SHOWN - 1 - index) * 7 * DAY_MS));
+  const sundays = Array.from({ length: SUNDAYS_KEPT }, (_, index) => dayOf(lastSunday - (SUNDAYS_KEPT - 1 - index) * 7 * DAY_MS));
 
   return {
     madeAt: new Date(now).toISOString(),

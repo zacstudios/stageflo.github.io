@@ -98,12 +98,27 @@ test("sign-ups and new computers are counted side by side for each week from Mon
   copy("last week", { first_seen_at: "2027-01-04T00:00:00Z" });
   copy("mine", { is_test: true, first_seen_at: "2027-01-12T09:00:00Z" });
   const { weeks } = await buildReport(globalThis.fakeDatabase, now);
-  assert.equal(weeks.length, 8);
+  assert.deepEqual(weeks[0], { from: "2026-06-01", signUps: 1, newComputers: 0 });
+  assert.equal(weeks.length, 33);
   assert.deepEqual(weeks.slice(-3), [
     { from: "2026-12-28", signUps: 0, newComputers: 0 },
     { from: "2027-01-04", signUps: 1, newComputers: 1 },
     { from: "2027-01-11", signUps: 2, newComputers: 1 },
   ]);
+});
+
+test("the charts can go back a long way, but not without end", async () => {
+  const now = Date.parse("2028-06-14T12:00:00Z");
+  assert.equal((await buildReport(globalThis.fakeDatabase, now)).weeks.length, 8);
+  copy("wrong clock", { first_seen_at: "1970-01-01T00:00:00Z" });
+  addRow("download_leads", { email: "a@example.com", email_status: "sent", created_at: "2026-08-01T09:00:00Z" });
+  addRow("app_daily_activity", { day: "2027-01-03", install_id: "a", presented: true });
+  addRow("app_daily_activity", { day: "2027-08-01", install_id: "a", presented: true });
+  const report = await buildReport(globalThis.fakeDatabase, now);
+  assert.deepEqual(report.weeks[0], { from: "2026-07-27", signUps: 1, newComputers: 0 });
+  assert.equal(report.weeks.at(-1).from, "2028-06-12");
+  assert.deepEqual(report.sundays[0], { day: "2027-08-01", open: 1, presented: 1 });
+  assert.equal(report.days[0].day, "2027-08-01");
 });
 
 test("the counts stay right past a thousand rows", async () => {

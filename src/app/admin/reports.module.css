@@ -13,6 +13,8 @@
 
 .card { background: #1b2039; border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; min-width: 0; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.tiles a { color: inherit; text-decoration: none; }
+.tiles a:hover { border-color: rgba(187, 166, 255, 0.55); background: #20264a; }
 .tiles b { display: block; font-size: 2.3rem; line-height: 1.15; }
 .tiles small { display: block; margin-top: 0.25rem; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -24,39 +26,56 @@
 .todo { border-color: rgba(187, 166, 255, 0.4); }
 .todo p { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; }
 .todo p + p { border-top: 1px solid var(--line); }
-.todo button, .more, .quiet, .header small button {
-  background: none; border: 0; padding: 0.15rem 0; color: var(--accent-light); cursor: pointer; white-space: nowrap;
+.todo a, .more, .quiet, .read a, .note a, .header small button {
+  background: none; text-decoration: none; border: 0; padding: 0.15rem 0; color: var(--accent-light); cursor: pointer; white-space: nowrap;
 }
 .header small button { font-size: inherit; }
-.more { margin-top: 0.75rem; }
+.todo a:hover, .more:hover, .quiet:hover, .read a:hover, .note a:hover { text-decoration: underline; }
+.more { display: inline-block; margin-top: 0.75rem; }
+.note a { margin-left: 0.9rem; }
 .page button:disabled { opacity: 0.55; cursor: default; }
+
+.title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.title > span { display: flex; gap: 0.9rem; font-size: 0.85rem; }
+.title button { padding: 0.15rem 0; border: 0; background: none; color: var(--accent-light); cursor: pointer; white-space: nowrap; }
+.title button:hover { text-decoration: underline; }
+.title button[aria-disabled="true"] { color: var(--muted); opacity: 0.5; cursor: default; text-decoration: none; }
 
 /* Both colours are checked against this background and for colour blindness. */
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 176px; margin-top: 0.75rem; }
-.bar { flex: 1; min-width: 0; height: 100%; display: grid; grid-template: minmax(0, 1fr) 1.4rem / minmax(0, 1fr); }
-.bar div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bar { flex: 1; min-width: 0; height: 100%; display: grid; grid-template: minmax(0, 1fr) 1.4rem / minmax(0, 1fr); padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+.plot { display: flex; justify-content: center; gap: 2px; height: 100%; min-width: 0; }
+.column { flex: 1; max-width: 34px; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .bar b { font-size: 0.8rem; }
-.bar i { flex: none; display: block; width: 100%; max-width: 34px; background: #8b5cf6; border-radius: 4px 4px 0 0; }
-.bar span { justify-self: center; align-self: end; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.bar i { flex: none; display: block; width: 100%; background: #8b5cf6; border-radius: 4px 4px 0 0; }
+.name { justify-self: center; align-self: end; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 .bar:hover i { background: #a78bfa; }
-.pairs .bar > div { flex-direction: row; align-items: stretch; gap: 2px; }
-.pairs .bar > div > div { flex: 1; max-width: 26px; min-width: 0; height: 100%; }
-.pairs .bar:last-child > span { justify-self: end; }
+.bar[aria-pressed="true"] { background: rgba(190, 196, 240, 0.09); }
+.bar[aria-pressed="true"] .name { color: var(--ink); }
+.pairs .column { max-width: 26px; }
+.pairs .bar:last-child .name { justify-self: end; }
+/* Twelve dates do not fit side by side, so some are left out, counting back from the newest. */
+.dense .bar:nth-last-child(even) .name { visibility: hidden; }
+.read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.1rem; min-height: 1.5rem; margin-top: 0.7rem !important; font-size: 0.88rem; color: var(--muted); }
+.read > span:first-child { color: var(--ink); }
 .second, .bar .second { background: #0ea5a4; }
 .bar:hover .second { background: #22bdbb; }
 .legend { display: flex; gap: 1.1rem; font-size: 0.82rem; color: var(--muted); }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 0.3rem; border-radius: 3px; background: #8b5cf6; }
 .legend .second { background: #0ea5a4; }
 .many { gap: 2px; }
-.many .bar:first-child span { justify-self: start; }
-.many .bar:last-child span { justify-self: end; }
+.many .bar:first-child .name { justify-self: start; }
+.many .bar:last-child .name { justify-self: end; }
 
-.version { display: grid; grid-template-columns: 7.5rem 1fr 2rem; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+.version { color: inherit; text-decoration: none; display: grid; grid-template-columns: 7.5rem 1fr 2rem; gap: 0.75rem; align-items: center; margin-top: 1rem; }
 .version i { display: block; height: 14px; background: #8b5cf6; border-radius: 0 4px 4px 0; }
 .version b { text-align: right; }
+.version:hover i { background: #a78bfa; }
+.version:hover > span:first-child { color: var(--accent-light); }
 
 .problem { border-top: 1px solid var(--line); }
 .problem summary { display: grid; grid-template-columns: 10rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.75rem 0; cursor: pointer; list-style: none; }
+.problem summary:hover strong { color: var(--accent-light); }
 .problem summary::-webkit-details-marker { display: none; }
 .card > .problem:first-child { border-top: 0; }
 .problem p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.6rem; }
@@ -74,8 +93,8 @@
 .line { display: flex; align-items: center; gap: 1.1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
 .line time { min-width: 5.5rem; text-align: right; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
-.filters button { padding: 0.4rem 0.85rem; border-radius: 99px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
-.filters button[aria-pressed="true"] { background: #2b3154; color: var(--ink); }
+.filters a, .filters span { text-decoration: none; padding: 0.4rem 0.85rem; border-radius: 99px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+.filters [aria-current] { background: #2b3154; color: var(--ink); }
 .search, .signIn input { width: 100%; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); background: #111527; color: var(--ink); font: inherit; }
 .search + .note { margin: 0.75rem 0 !important; }
 .signIn { width: min(24rem, 100%); margin: 12vh auto 0; display: grid; gap: 0.8rem; }
@@ -95,6 +114,9 @@
   .line time { min-width: 0; }
   .bars { gap: 6px; }
   /* Eight dates do not fit side by side on a phone, so every other week is named. */
-  .pairs .bar:nth-child(odd) > span { visibility: hidden; }
+  .pairs .bar:nth-child(odd) .name { visibility: hidden; }
+  .dense .bar .name, .dense .bar:nth-last-child(even) .name { visibility: hidden; }
+  .dense .bar:nth-last-child(3n + 1) .name { visibility: visible; }
+  .dense .bar:last-child .name { justify-self: end; }
   .many { gap: 2px; }
 }
