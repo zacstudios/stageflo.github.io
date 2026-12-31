@@ -87,19 +87,19 @@ export const metadata: Metadata = {
 
 /** People whose ideas and feedback shaped StageFlo. */
 const THANKS = [
+  "James Zachariah",
+  "Pastor Saji Samuel",
+  "Binu",
+  "Henry Joe",
+  "Alvin Babu",
+  "Titus",
+  "Benjoseph Saji",
+  "Liju Kaichirayil",
   "Joel Alex",
   "Sam John",
-  "Benjoseph Saji",
-  "Binu",
-  "Liju Kaichirayil",
-  "Joshua Koshy",
-  "Alvin Babu",
   "Binesh Thomas",
   "Biju George",
-  "Pastor Saji Samuel",
-  "Titus",
-  "James Zachariah",
-  "Henry Joe",
+  "Joshua Koshy",
 ];
 
 export default async function Home() {
@@ -365,7 +365,7 @@ export default async function Home() {
         <section className={`${styles.section} ${styles.thanks}`} id="thanks">
           <div>
             <h2>Shaped by the people who use it</h2>
-            <p>Thank you for the ideas and feedback.</p>
+            <p>Thank you to God, and to everyone who shared ideas and feedback.</p>
           </div>
           <ul>
             {THANKS.map((name) => (
