@@ -204,6 +204,11 @@
   line-height: 1.6;
 }
 
+.credit {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .next {
   display: flex;
   justify-content: space-between;

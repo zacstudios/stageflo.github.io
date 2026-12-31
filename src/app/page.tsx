@@ -10,6 +10,7 @@ import styles from "./home/home.module.css";
 import FreeSpotsCounter from "./components/freeSpotsCounter";
 import GatedDownloadLink from "./components/gatedDownloadLink";
 import { ByDevice, PhoneLink } from "./components/phoneLink";
+import NdiCredit from "./components/ndiCredit";
 import TopNav from "./components/topNav";
 import ZacLogo from "./components/zacLogo";
 import {
@@ -393,6 +394,7 @@ export default async function Home() {
           {" · "}
           <a href="mailto:zac@stageflo.app">zac@stageflo.app</a>
         </small>
+        <NdiCredit className="footer-credit" />
       </footer>
     </div>
   );

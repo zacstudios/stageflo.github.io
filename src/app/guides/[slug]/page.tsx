@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import NdiCredit from "../../components/ndiCredit";
 import TopNav from "../../components/topNav";
 import { guideBySlug, guides } from "../guides";
 import GuidePlayer, { type Box } from "../guidePlayer";
@@ -148,6 +149,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         ) : (
           <p className={styles.footer}>The pictures use example content.</p>
         )}
+
+        {JSON.stringify(guide).includes("NDI") ? <NdiCredit className={styles.credit} /> : null}
 
         <nav className={styles.next} aria-label="More guides">
           {previous ? <Link href={`/guides/${previous.slug}/`}>← {previous.title}</Link> : <span />}

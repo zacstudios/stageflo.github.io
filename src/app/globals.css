@@ -1535,6 +1535,7 @@ button {
 .card + .card { margin-top: 1.25rem; }
 footer small { font-size: 0.875rem; line-height: 1.6; }
 footer small a { display: inline-block; padding: 0.625rem 0.125rem; }
+footer .footer-credit { flex-basis: 100%; }
 
 /* Privacy policy */
 .policy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 46rem; }

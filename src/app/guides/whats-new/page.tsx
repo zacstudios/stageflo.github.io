@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NdiCredit from "../../components/ndiCredit";
 import TopNav from "../../components/topNav";
 import "../../home/fonts.css";
 import homeStyles from "../../home/home.module.css";
@@ -45,6 +46,9 @@ export default function WhatsNewPage() {
             </TopicCard>
           ))}
         </div>
+        <p className={guideStyles.footer}>
+          <NdiCredit />
+        </p>
       </main>
     </div>
   );

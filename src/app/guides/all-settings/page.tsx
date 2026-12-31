@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NdiCredit from "../../components/ndiCredit";
 import TopNav from "../../components/topNav";
 import guideStyles from "../guides.module.css";
 import styles from "../help/help.module.css";
@@ -41,6 +42,9 @@ export default function AllSettingsPage() {
             </section>
           ))}
         </TopicList>
+        <p className={guideStyles.footer}>
+          <NdiCredit />
+        </p>
       </main>
     </div>
   );
