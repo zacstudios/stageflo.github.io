@@ -93,7 +93,7 @@ const THANKS = [
   "Binu",
   "Liju Kaichirayil",
   "Joshua Koshy",
-  "Alvin",
+  "Alvin Babu",
   "Binesh Thomas",
   "Biju George",
   "Pastor Saji Samuel",
