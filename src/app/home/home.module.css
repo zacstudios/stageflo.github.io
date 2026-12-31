@@ -239,6 +239,12 @@
 .faq [open] summary::after { content: "−"; }
 .faq p { padding-bottom: 1.25rem; max-width: 62ch; color: var(--muted); line-height: 1.65; }
 
+.thanks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 3rem; }
+.thanks h2 { max-width: 14ch; font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; }
+.thanks p { margin-top: 1rem; color: var(--muted); }
+.thanks ul { display: flex; flex-wrap: wrap; gap: 0.875rem; list-style: none; }
+.thanks li { padding: 0.75rem 1.25rem; border-radius: 14px; background: var(--bg); box-shadow: var(--raise); font-weight: 600; }
+
 .download { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; margin-top: 7rem; padding: 3rem; border-radius: 32px; background: var(--face); box-shadow: var(--raise-lg); }
 .download h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; }
 .download .actions { margin-top: 1.75rem; }
@@ -248,7 +254,7 @@
 }
 @media (max-width: 940px) {
   .wide, .narrow { grid-column: 1 / -1; }
-  .download { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .download, .thanks { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .section, .download { margin-top: 5rem; }
   .ask { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

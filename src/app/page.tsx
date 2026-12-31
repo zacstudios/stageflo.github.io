@@ -85,6 +85,22 @@ export const metadata: Metadata = {
   },
 };
 
+/** People whose ideas and feedback shaped StageFlo. */
+const THANKS = [
+  "Joel Alex",
+  "Sam John",
+  "Ben Saji",
+  "Binu",
+  "Liju Kaichirayil",
+  "Joshua Koshy",
+  "Alvin",
+  "Binesh Thomas",
+  "Biju George",
+  "Pastor Saji Samuel",
+  "Titus",
+  "James Zachariah",
+];
+
 export default async function Home() {
   const [macManifest, windowsManifest] = await Promise.all([
     readLatestMacReleaseManifest(),
@@ -343,6 +359,18 @@ export default async function Home() {
               </details>
             ))}
           </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.thanks}`} id="thanks">
+          <div>
+            <h2>Shaped by the people who use it</h2>
+            <p>Thank you for the ideas and feedback.</p>
+          </div>
+          <ul>
+            {THANKS.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </section>
 
         <section className={styles.download}>
