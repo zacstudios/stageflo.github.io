@@ -99,6 +99,7 @@ const THANKS = [
   "Pastor Saji Samuel",
   "Titus",
   "James Zachariah",
+  "Henry Joe",
 ];
 
 export default async function Home() {
