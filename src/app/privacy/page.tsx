@@ -118,7 +118,7 @@ export default function PrivacyPage() {
         <section className="card">
           <h3>Companies that help us</h3>
           <p>
-            Supabase stores our records, Resend sends our emails, Cloudflare carries the phone link, and Stripe takes payments on the Supporters page.
+            Supabase stores our records, Resend sends our emails, Cloudflare carries the phone link, and Stripe takes payments on the Supporters page. The videos in our guides come from YouTube, which is contacted only when you press play, under Google’s own privacy terms.
           </p>
         </section>
         <section className="card">

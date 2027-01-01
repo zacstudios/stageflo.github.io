@@ -6,9 +6,11 @@ import NdiCredit from "../../components/ndiCredit";
 import TopNav from "../../components/topNav";
 import { guideBySlug, guides } from "../guides";
 import GuidePlayer, { type Box } from "../guidePlayer";
+import GuideVideo from "../guideVideo";
 import images from "../images.json";
 import RichText from "../richText";
 import spots from "../spots.json";
+import { guideVideos } from "../videos";
 import styles from "../guides.module.css";
 
 // Only the guides listed in guides.ts exist; others are a 404.
@@ -45,6 +47,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const index = guides.indexOf(guide);
   const previous = guides[index - 1];
   const next = guides[index + 1];
+  const video = guideVideos[guide.slug];
 
   return (
     <div className="site-shell">
@@ -77,6 +80,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             };
           })}
         />
+
+        {video ? <GuideVideo video={video} cover={`/guides/videos/${guide.slug}.jpg`} /> : null}
 
         {guide.before ? (
           <section className={styles.before}>

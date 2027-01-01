@@ -3,6 +3,7 @@ import Link from "next/link";
 import TopNav from "../components/topNav";
 import { GUIDE_GROUPS, guides } from "./guides";
 import spots from "./spots.json";
+import { VIDEO_PLAYLIST } from "./videos";
 import styles from "./guides.module.css";
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function GuidesPage() {
             <Link className="button button-secondary" href="/guides/fix-a-problem/">Fix a problem</Link>
             <Link className="button button-secondary" href="/guides/whats-new/">What&rsquo;s new</Link>
             <Link className="button button-secondary" href="/guides/all-settings/">All settings</Link>
+            <a className="button button-secondary" href={VIDEO_PLAYLIST} target="_blank" rel="noopener noreferrer">Videos ↗</a>
           </div>
         </header>
 

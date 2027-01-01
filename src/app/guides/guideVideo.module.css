@@ -1,0 +1,13 @@
+.video { display: grid; gap: 0.75rem; }
+.video h2 { margin: 0; font-size: 1.35rem; }
+.video p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 20px; background: #0b0d1a; box-shadow: var(--raise-lg); }
+.frame iframe, .frame button, .frame img { display: block; width: 100%; height: 100%; border: 0; }
+.frame button { position: relative; padding: 0; border-radius: inherit; background: none; cursor: pointer; }
+.frame button:focus-visible { outline: 3px solid var(--accent-light); outline-offset: -3px; }
+.frame img { object-fit: cover; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; width: 4rem; height: 4rem; margin: auto auto 5%; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); transition: transform 160ms var(--ease); }
+.frame button:hover .play { transform: scale(1.06); }
+.length { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 6px; background: rgba(6, 7, 16, 0.85); color: #fff; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .play { width: 2.75rem; height: 2.75rem; } }
+@media print { .video { display: none; } }
