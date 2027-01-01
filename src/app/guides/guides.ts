@@ -719,7 +719,7 @@ export const guides: Guide[] = [
         text: "It’s in **Settings → AI & Listening**, under **Claude**. Claude opens and asks to install StageFlo: choose **Install**.",
         image: "1-connect",
         alt: "The Claude settings with the Connect the Claude app button circled",
-        tip: "If Claude doesn’t open, double-click **StageFlo for Claude** in your Downloads folder. That file holds the key to your StageFlo, so don’t share it.",
+        tip: "If Claude doesn’t open on a Mac, double-click **StageFlo for Claude** in your Downloads folder. On Windows, which may ask you to choose an app, go to the Claude app instead: open **Settings → Extensions → Advanced settings**, click **Install Extension**, and choose **StageFlo for Claude** in Downloads. That file holds the key to your StageFlo, so don’t share it.",
       },
       {
         title: "Ask for a plan",
