@@ -49,7 +49,6 @@ export default function FeedbackForm() {
   const [expectedBehavior, setExpectedBehavior] = useState("");
   const [actualBehavior, setActualBehavior] = useState("");
   const [consent, setConsent] = useState(false);
-  const [company, setCompany] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -86,7 +85,6 @@ export default function FeedbackForm() {
       expectedBehavior: expectedBehavior.trim(),
       actualBehavior: actualBehavior.trim(),
       consent,
-      company: company.trim(),
       page: typeof window !== "undefined" ? window.location.href : "",
       submittedAt: new Date().toISOString(),
       userAgent: typeof window !== "undefined" ? window.navigator.userAgent : "",
@@ -115,7 +113,6 @@ export default function FeedbackForm() {
       setExpectedBehavior("");
       setActualBehavior("");
       setConsent(false);
-      setCompany("");
     } catch {
       setSubmitState("error");
       setErrorMessage("We could not submit your feedback right now. Please try again.");
@@ -320,16 +317,6 @@ export default function FeedbackForm() {
             />
             <p className="feedback-helper-text">{message.length}/4000 characters</p>
           </div>
-
-          <input
-            type="text"
-            value={company}
-            onChange={(event) => setCompany(event.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none" }}
-          />
 
           <label className="feedback-consent">
             <input
