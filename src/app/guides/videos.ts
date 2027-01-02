@@ -9,6 +9,12 @@ export type GuideVideo = {
 
 export const VIDEO_PLAYLIST = "https://www.youtube.com/playlist?list=PLKHXhcLGvz4g";
 
+/** How to install, and get past the computer's warning. The emails have the same two: supabase/functions/_shared/downloadEmails.ts. */
+export const installVideos = {
+  mac: { url: "https://youtu.be/8-NPAGBu-to", length: "0:53" },
+  windows: { url: "https://youtu.be/TcjlZFhvd-I", length: "0:51" },
+};
+
 /** By guide slug. Add a tutorial here once it is uploaded and has its time on YouTube. */
 export const guideVideos: Record<string, GuideVideo> = {
   "add-bible": { id: "7X4ZksQTxuQ", title: "Show Malayalam, English and transliteration on one church screen", length: "1:12" },

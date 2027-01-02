@@ -566,6 +566,37 @@ button {
   line-height: 1.48;
 }
 
+.download-confirmation-card .watch-link {
+  margin-top: 0.75rem;
+}
+
+.watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.watch-link:hover {
+  border-color: var(--accent);
+}
+
+.watch-link svg {
+  flex: 0 0 auto;
+}
+
+.download-confirmation-card:only-child {
+  grid-column: 1 / -1;
+  min-height: auto;
+}
+
 .download-gate-actions {
   margin-top: 0.55rem;
   display: grid;

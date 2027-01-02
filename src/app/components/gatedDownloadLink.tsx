@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useOnPhone } from "../lib/phone";
+import WatchLink from "./watchLink";
 
 type GatedDownloadLinkProps = {
   href: string;
@@ -60,6 +61,9 @@ export default function GatedDownloadLink({
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
   const onPhone = useOnPhone();
+  // Only the help for the computer they chose. A file for neither gets both.
+  const forMac = !/\.exe$/i.test(href);
+  const forWindows = !/\.dmg$/i.test(href);
   const dialog = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -276,14 +280,20 @@ export default function GatedDownloadLink({
                     <a href={INSTALLATION_TROUBLESHOOTING_URL}>Full guide</a>
                   </div>
                   <div className="download-confirmation-steps">
-                    <section className="download-confirmation-card" aria-label="macOS installation help">
-                      <span aria-hidden="true">Mac</span>
-                      <p>Move StageFlo to Applications, open it once, then allow it in Privacy &amp; Security.</p>
-                    </section>
-                    <section className="download-confirmation-card" aria-label="Windows installation help">
-                      <span aria-hidden="true">Windows</span>
-                      <p>If SmartScreen appears, choose More info, then Run anyway.</p>
-                    </section>
+                    {forMac ? (
+                      <section className="download-confirmation-card" aria-label="macOS installation help">
+                        <span aria-hidden="true">Mac</span>
+                        <p>Move StageFlo to Applications, open it once, then allow it in Privacy &amp; Security.</p>
+                        <WatchLink computer="mac" />
+                      </section>
+                    ) : null}
+                    {forWindows ? (
+                      <section className="download-confirmation-card" aria-label="Windows installation help">
+                        <span aria-hidden="true">Windows</span>
+                        <p>If SmartScreen appears, choose More info, then Run anyway.</p>
+                        <WatchLink computer="windows" />
+                      </section>
+                    ) : null}
                   </div>
                 </div>
                 <div className="download-gate-actions download-confirmation-actions">

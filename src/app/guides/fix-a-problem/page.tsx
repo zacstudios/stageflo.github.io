@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TopNav from "../../components/topNav";
+import WatchLink from "../../components/watchLink";
 import guideStyles from "../guides.module.css";
 import styles from "../help/help.module.css";
 import TopicCard from "../help/topicCard";
@@ -31,6 +32,7 @@ export default function FixAProblemPage() {
           <section data-group className={styles.group}>
             <h2>Installing and updating</h2>
             <TopicCard id="installation-troubleshooting" title="My Mac says StageFlo can’t be opened">
+            <p><WatchLink computer="mac" /></p>
             <ol>
               <li>Download StageFlo and move it to <code>Applications</code>.</li>
               <li>Try opening it once from Applications (this may show a warning).</li>
@@ -44,6 +46,7 @@ export default function FixAProblemPage() {
             </p>
             </TopicCard>
             <TopicCard id="install-windows" title="Windows says it protected my PC">
+            <p><WatchLink computer="windows" /></p>
             <ol>
               <li>Run the StageFlo installer.</li>
               <li>When SmartScreen appears, click <strong>More info</strong>.</li>

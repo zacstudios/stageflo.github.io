@@ -40,6 +40,8 @@ test("a sign-up gets the welcome email, with our link and a way out", async () =
   assert.match(emails[0].html, /Hi Asha Thomas,/);
   assert.ok(emails[0].html.includes("https://stageflo.app/get/?for=windows"), "the newest version, not the one of today");
   assert.ok(emails[0].html.includes(`https://stageflo.app/unsubscribe/?t=${token}`));
+  assert.ok(emails[0].html.includes("https://youtu.be/TcjlZFhvd-I"), "the Windows video");
+  assert.ok(!emails[0].html.includes("https://youtu.be/8-NPAGBu-to"), "not the Mac one");
   assert.equal(
     emails[0].headers["List-Unsubscribe"],
     `<https://project.example/functions/v1/unsubscribe?t=${token}>`,

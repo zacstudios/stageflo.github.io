@@ -31,23 +31,33 @@ function downloadParts(signedUpFor: string): Part[] {
   ];
 }
 
-const INSTALL_HELP: Part[] = [
-  { heading: "If your computer warns you" },
-  {
-    list: [
-      "**Mac:** move StageFlo to Applications and open it once. Then go to System Settings, Privacy & Security, and click Open Anyway.",
-      "**Windows:** click More info, then Run anyway.",
-    ],
-  },
-  { text: `[Help with installing](${SITE}/guides/fix-a-problem/#installation-troubleshooting)` },
-  { text: "Stuck, or have a question? Just reply to this email." },
+// The website has the same two videos: src/app/guides/videos.ts.
+const MAC_HELP: Part[] = [
+  { text: "**Mac:** move StageFlo to Applications and open it once. Then go to System Settings, Privacy & Security, and click Open Anyway." },
+  { video: "Watch how on a Mac (0:53)", url: "https://youtu.be/8-NPAGBu-to" },
 ];
+const WINDOWS_HELP: Part[] = [
+  { text: "**Windows:** click More info, then Run anyway." },
+  { video: "Watch how on Windows (0:51)", url: "https://youtu.be/TcjlZFhvd-I" },
+];
+
+/** Only the help for the computer they chose, or both when we do not know which it is. */
+function installHelp(signedUpFor: string): Part[] {
+  const url = newestDownloadUrl(signedUpFor);
+  const lines = url.includes("for=windows") ? WINDOWS_HELP : url.includes("for=mac") ? MAC_HELP : [...MAC_HELP, ...WINDOWS_HELP];
+  return [
+    { heading: "If your computer warns you" },
+    ...lines,
+    { text: `[Help with installing](${SITE}/guides/fix-a-problem/#installation-troubleshooting)` },
+    { text: "Stuck, or have a question? Just reply to this email." },
+  ];
+}
 
 export const welcomeEmail = (signedUpFor: string): Email => ({
   subject: "Your StageFlo download",
   preview: "The newest version, and what to do if your computer warns you.",
   title: "Welcome to StageFlo",
-  parts: [...downloadParts(signedUpFor), ...INSTALL_HELP],
+  parts: [...downloadParts(signedUpFor), ...installHelp(signedUpFor)],
   reason: ASKED_FOR_IT,
 });
 

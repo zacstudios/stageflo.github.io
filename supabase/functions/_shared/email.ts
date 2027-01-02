@@ -11,6 +11,8 @@ export type Part =
   | { steps: string[] }
   | { list: string[] }
   | { buttons: Array<{ label: string; url: string }> }
+  /** A button with a red play sign, so a video is not missed among the words. */
+  | { video: string; url: string }
   | { image: string; alt: string; width: number };
 
 export type Email = {
@@ -55,6 +57,9 @@ function partHtml(part: Part): string {
   if ("image" in part) {
     return `<p style="margin:24px 0;"><img src="${escapeHtml(part.image)}" alt="${escapeHtml(part.alt)}" width="${part.width}" style="display:block;width:100%;max-width:${part.width}px;height:auto;border:0;border-radius:14px;font-size:14px;color:${MUTED};"></p>`;
   }
+  if ("video" in part) {
+    return `<p style="margin:0 0 24px;"><a href="${escapeHtml(part.url)}" style="display:inline-block;padding:12px 18px;border:1px solid #4a5285;border-radius:14px;background:#2a3054;color:${INK};text-decoration:none;font-weight:600;font-size:16px;line-height:20px;"><img src="https://stageflo.app/email/play.png" alt="▶" width="28" height="20" style="vertical-align:middle;border:0;margin-right:10px;">${escapeHtml(part.video)}</a></p>`;
+  }
   if ("buttons" in part) {
     const buttons = part.buttons.map(
       ({ label, url }) =>
@@ -71,6 +76,7 @@ function partText(part: Part): string {
   if ("text" in part) return inlineText(part.text);
   if ("heading" in part) return part.heading.toUpperCase();
   if ("image" in part) return "";
+  if ("video" in part) return `${part.video}:\n${part.url}`;
   if ("buttons" in part) return part.buttons.map(({ label, url }) => `${label}:\n${url}`).join("\n\n");
   if ("steps" in part) return part.steps.map((step, index) => `${index + 1}. ${inlineText(step)}`).join("\n");
   return part.list.map((item) => `- ${inlineText(item)}`).join("\n");
