@@ -478,9 +478,10 @@ export const topicGroups: { title: string; topics: Topic[] }[] = [
         body: (
           <>
             <p>
-              Connect the Claude desktop app in <strong>Settings → AI &amp; Listening</strong>, and ask it in your own
-              words to find songs and verses or build a plan. It is off until you connect it, and needs no cloud AI
-              key.
+              Connect the Claude desktop app in <strong>Settings → AI &amp; Listening</strong>: Claude opens by itself
+              and asks to install StageFlo (<Link href="/guides/connect-claude/">step by step</Link>). Then ask it in
+              your own words to find songs and verses or build a plan. It is off until you connect it, and needs no
+              cloud AI key.
             </p>
             <ul>
               <li><strong>Plans</strong> — Claude can make and change them. StageFlo shows what changed, with <strong>Undo</strong>.</li>

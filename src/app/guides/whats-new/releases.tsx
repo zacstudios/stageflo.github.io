@@ -4,6 +4,22 @@ import type { ReactNode } from "react";
 /** Newest first. Add a release at the top. */
 export const releases: { version: string; notes: ReactNode }[] = [
   {
+    version: "2.4.2",
+    notes: (
+      <>
+            <ul>
+              <li><strong>English listening hears the first word after a pause</strong> — often the name of the book. Before, “Genesis chapter one” could be heard as “chapter one”. This also helps when English is ticked beside another language. It uses somewhat more of the computer&apos;s processor than before. See <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.</li>
+              <li><strong>AI search needs far less memory</strong> — and holds up the app less. The songs and verses it finds stay the same.</li>
+              <li><strong>Connect the Claude app works on Windows</strong> — Claude opens by itself and asks to install StageFlo. See <Link href="/guides/connect-claude/">Let Claude build the plan</Link>.</li>
+              <li><strong>Searching on the phone remote</strong> — the songs and verses found are no longer hidden while the keyboard is open.</li>
+              <li><strong>Verses and keys</strong> — asking for a verse again after moving on shows that verse. Cmd+Enter (Ctrl+Enter on Windows) adds a verse to the open plan instead of putting it on the screens, and Enter on <strong>Keep editing</strong> keeps your work.</li>
+              <li><strong>Your library opens more reliably</strong> — also after StageFlo was stopped in the middle of a save in a folder you chose, and without a false “opened on another computer” when a Mac changes its name.</li>
+              <li><strong>Pictures</strong> — an NDI camera comes back after the computer restarts its graphics, and PowerPoint background pictures are kept.</li>
+            </ul>
+      </>
+    ),
+  },
+  {
     version: "2.4.1",
     notes: (
       <>
