@@ -75,6 +75,10 @@ if [[ -n "${RESEND_FROM_EMAIL:-}" ]]; then
   function_secret_args+=("RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL}")
 fi
 
+if [[ -n "${BREVO_API_KEY:-}" ]]; then
+  function_secret_args+=("BREVO_API_KEY=${BREVO_API_KEY}")
+fi
+
 if [[ -n "${ADMIN_API_KEY:-}" ]]; then
   function_secret_args+=("ADMIN_API_KEY=${ADMIN_API_KEY}")
 fi

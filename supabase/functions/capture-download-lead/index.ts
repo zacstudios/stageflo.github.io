@@ -146,7 +146,6 @@ Deno.serve(async (request) => {
       user_agent: userAgent,
       referrer,
       email_status: "pending",
-      email_provider: "resend",
     })
     .select("id, unsubscribe_token")
     .maybeSingle();
@@ -203,7 +202,7 @@ Deno.serve(async (request) => {
         event_family: "redownload",
         event_name: "redownload_email",
         status: emailResult.status,
-        provider: "resend",
+        provider: emailResult.provider,
         provider_message_id: emailResult.id,
         error_message: emailResult.error,
         attempted_at: attemptAt,
@@ -232,7 +231,7 @@ Deno.serve(async (request) => {
       email_last_attempt_at: attemptAt,
       email_sent_at: emailResult.ok ? attemptAt : null,
       email_error: emailResult.error,
-      email_provider: "resend",
+      email_provider: emailResult.provider,
       email_provider_message_id: emailResult.id,
     })
     .eq("id", insertedLead.id);
@@ -245,7 +244,7 @@ Deno.serve(async (request) => {
       event_family: "welcome",
       event_name: "welcome_email",
       status: emailResult.status,
-      provider: "resend",
+      provider: emailResult.provider,
       provider_message_id: emailResult.id,
       error_message: emailResult.error,
       attempted_at: attemptAt,

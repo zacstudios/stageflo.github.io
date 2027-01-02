@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { addRow, emails, emailService, load, meanwhile, reset, tables } from "./server.mjs";
+import { addRow, brevoEmails, emails, emailService, env, load, meanwhile, reset, tables } from "./server.mjs";
 
 const signUp = await load("capture-download-lead");
 const unsubscribe = await load("unsubscribe");
@@ -244,4 +244,72 @@ test("the email about Sunday waits for a Thursday or Friday", async (context) =>
   assert.deepEqual(await sentOn("07"), ["Ready for Sunday?"]);
   assert.deepEqual(await sentOn("08"), ["Ready for Sunday?"]);
   assert.deepEqual(await sentOn("10"), []);
+});
+
+test("Brevo sends the email when Resend has used up its emails or is down", async () => {
+  env.BREVO_API_KEY = "brevo";
+  await signUp("", form());
+  assert.equal(brevoEmails.length, 0, "Resend goes first");
+
+  for (const problem of ["full", "down"]) {
+    emailService[problem] = true;
+    assert.equal((await signUp("", form())).body.emailStatus, "sent");
+    emailService[problem] = false;
+  }
+  assert.equal(emails.length, 1);
+  assert.equal(brevoEmails.length, 2);
+  const [email] = brevoEmails;
+  const row = tables.download_leads[1];
+  assert.equal(email.key, "brevo");
+  assert.deepEqual(email.sender, { name: "StageFlo", email: "hello@example.com" });
+  assert.deepEqual(email.to, [{ email: row.email }]);
+  assert.deepEqual(email.replyTo, { email: "zac@stageflo.app" });
+  assert.ok(email.htmlContent.includes(row.unsubscribe_token) && email.textContent.includes(row.unsubscribe_token));
+  assert.ok(email.headers["List-Unsubscribe"].includes(row.unsubscribe_token));
+  assert.equal(row.email_provider, "brevo");
+  assert.equal(row.email_provider_message_id, "<brevo-1>");
+});
+
+test("a first email that could not go out is sent the next hour, once, and before any tips", async () => {
+  emailService.full = true;
+  assert.equal((await signUp("", form())).body.emailStatus, "failed");
+  const waiting = lead(1);
+
+  // Still full: nobody uses up one of their tries.
+  for (let hour = 0; hour < 20; hour += 1) await onboarding("", { headers: admin });
+  assert.equal(tables.download_leads[0].email_attempt_count, 1);
+  assert.equal(waiting.onboarding_attempt_count, 0);
+
+  emailService.full = false;
+  await onboarding("", { headers: admin });
+  await onboarding("", { headers: admin });
+  assert.deepEqual(emails.map((email) => email.subject), ["Your StageFlo download", "Put your first song on the screen"]);
+  assert.equal(tables.download_leads[0].email_status, "sent");
+});
+
+test("tips stop for the hour when both services are full, and use up no tries", async () => {
+  env.BREVO_API_KEY = "brevo";
+  emailService.full = true;
+  emailService.brevo = { status: 400, body: { code: "not_enough_credits" } };
+  const people = [lead(1), lead(2)];
+  await onboarding("", { headers: admin });
+  assert.deepEqual(people.map((person) => person.onboarding_attempt_count), [0, 0]);
+  assert.equal(tables.email_events.length, 1);
+});
+
+test("an address that is refused, an old sign-up and someone who unsubscribed are not tried for ever", async () => {
+  const failed = { email_status: "failed", email_attempt_count: 1, created_at: daysAgo(1) };
+  lead(1, { ...failed, email_attempt_count: 5 });
+  lead(2, { ...failed, created_at: daysAgo(8) });
+  lead(3, { ...failed, unsubscribed_at: daysAgo(0) });
+  lead(4, { ...failed, last_redownload_email_status: "sent" });
+  await onboarding("", { headers: admin });
+  assert.equal(emails.length, 0);
+
+  env.BREVO_API_KEY = "brevo";
+  emailService.down = true;
+  emailService.brevo = { status: 400, body: { code: "invalid_parameter" } };
+  const refused = lead(5, failed);
+  for (let hour = 0; hour < 10; hour += 1) await onboarding("", { headers: admin });
+  assert.equal(refused.email_attempt_count, 5);
 });

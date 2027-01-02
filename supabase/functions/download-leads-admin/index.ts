@@ -143,7 +143,7 @@ Deno.serve(async (request) => {
       email_last_attempt_at: attemptAt,
       email_sent_at: emailResult.ok ? attemptAt : null,
       email_error: emailResult.error,
-      email_provider: "resend",
+      email_provider: emailResult.provider,
       email_provider_message_id: emailResult.id,
     })
     .eq("id", lead.id);
@@ -160,7 +160,7 @@ Deno.serve(async (request) => {
       event_family: "resend",
       event_name: "welcome_resend",
       status: emailResult.status,
-      provider: "resend",
+      provider: emailResult.provider,
       provider_message_id: emailResult.id,
       error_message: emailResult.error,
       attempted_at: attemptAt,

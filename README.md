@@ -143,6 +143,10 @@ Optional hardening for `tunnel-register`:
 
 `capture-download-lead` sends the first welcome email immediately. The remaining onboarding emails (day 2, day 4, day 7) are sent by `send-onboarding-sequence`.
 
+Before the tips, it tries again any welcome email from the last seven days that did not go out.
+
+Every email goes to Resend first. When Resend cannot take it (its free plan stops at 100 emails a day), it goes to Brevo, if the function secret `BREVO_API_KEY` is set. `RESEND_FROM_EMAIL` is the sender for both, so its domain must be verified in both. Release and v2 announcements use Resend only.
+
 Run it manually (dry run):
 
 ```bash

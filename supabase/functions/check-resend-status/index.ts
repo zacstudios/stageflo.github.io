@@ -49,6 +49,7 @@ Deno.serve(async (request) => {
   const { data: rows, error: dbErr } = await supabase
     .from("download_leads")
     .select("id,email,name,email_status,email_provider_message_id,email_sent_at")
+    .eq("email_provider", "resend")
     .neq("email_provider_message_id", "")
     .order("email_sent_at", { ascending: false });
 

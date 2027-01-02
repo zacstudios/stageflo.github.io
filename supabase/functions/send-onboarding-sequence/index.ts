@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { type Tip, tipEmail } from "../_shared/downloadEmails.ts";
+import { type Tip, tipEmail, welcomeEmail } from "../_shared/downloadEmails.ts";
 import { sendEmail } from "../_shared/email.ts";
 
 type LeadRow = {
@@ -15,6 +15,16 @@ type LeadRow = {
   onboarding_attempt_count: number;
 };
 
+type MissedWelcome = {
+  id: string;
+  name: string;
+  email: string;
+  download_url: string;
+  unsubscribe_token: string;
+  email_attempt_count: number;
+  last_redownload_email_status: string | null;
+};
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -22,6 +32,10 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Content-Type": "application/json",
 };
+
+/** A first email that did not go out is tried again each hour, but not weeks after the download. */
+const WELCOME_RETRY_DAYS = 7;
+const MAX_WELCOME_ATTEMPTS = 5;
 
 /** Three emails, with room for some failed tries. */
 const MAX_ATTEMPTS = 12;
@@ -81,12 +95,11 @@ Deno.serve(async (request) => {
   }
 
   const adminApiKey = Deno.env.get("ADMIN_API_KEY");
-  const resendApiKey = Deno.env.get("RESEND_API_KEY");
   const resendFrom = Deno.env.get("RESEND_FROM_EMAIL");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-  if (!adminApiKey || !resendApiKey || !resendFrom || !supabaseUrl || !serviceRoleKey) {
+  if (!adminApiKey || !resendFrom || !supabaseUrl || !serviceRoleKey) {
     return json({ error: "Required environment variables are missing" }, 500);
   }
 
@@ -138,11 +151,30 @@ Deno.serve(async (request) => {
     .filter((item) => item.step !== null)
     .slice(0, batchSize) as Array<{ row: LeadRow; step: Tip }>;
 
+  const { data: missed, error: missedErr } = await supabase
+    .from("download_leads")
+    .select("id,name,email,download_url,unsubscribe_token,email_attempt_count,last_redownload_email_status")
+    .eq("consent", true)
+    .eq("email_status", "failed")
+    .is("unsubscribed_at", null)
+    .lt("email_attempt_count", MAX_WELCOME_ATTEMPTS)
+    .gte("created_at", new Date(nowMs - WELCOME_RETRY_DAYS * DAY_MS).toISOString())
+    .order("created_at", { ascending: true })
+    .limit(batchSize);
+
+  if (missedErr) {
+    return json({ error: "DB query failed", detail: missedErr.message }, 500);
+  }
+
+  // Someone who asked again and got that email has their link already.
+  const welcomes = ((missed ?? []) as MissedWelcome[]).filter((row) => row.last_redownload_email_status !== "sent");
+
   if (dryRun) {
     return json({
       ok: true,
       dry_run: true,
       eligible_now: candidates.length,
+      welcome_to_retry: welcomes.length,
       batch_size: batchSize,
       sample: candidates.slice(0, 10).map((item) => ({
         id: item.row.id,
@@ -153,6 +185,52 @@ Deno.serve(async (request) => {
     });
   }
 
+  // First emails go before tips: they are the ones people are waiting for.
+  let welcomeSent = 0;
+  let welcomeFailed = 0;
+  let full = false;
+  for (const row of welcomes) {
+    const result = await sendEmail(welcomeEmail(row.download_url), {
+      email: row.email,
+      name: row.name,
+      unsubscribeToken: row.unsubscribe_token,
+    });
+    const attemptAt = new Date().toISOString();
+
+    await supabase
+      .from("download_leads")
+      .update({
+        email_status: result.status,
+        email_attempt_count: row.email_attempt_count + (result.full ? 0 : 1),
+        email_last_attempt_at: attemptAt,
+        email_sent_at: result.ok ? attemptAt : null,
+        email_error: result.error,
+        email_provider: result.provider,
+        email_provider_message_id: result.id,
+      })
+      .eq("id", row.id);
+
+    await supabase
+      .from("email_events")
+      .insert({
+        lead_id: row.id,
+        email: row.email,
+        event_family: "welcome",
+        event_name: "welcome_retry",
+        status: result.status,
+        provider: result.provider,
+        provider_message_id: result.id,
+        error_message: result.error,
+        attempted_at: attemptAt,
+      });
+
+    if (result.ok) welcomeSent += 1;
+    else welcomeFailed += 1;
+    full = result.full;
+    if (full) break;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+
   let sent = 0;
   let failed = 0;
   let step2Sent = 0;
@@ -160,7 +238,7 @@ Deno.serve(async (request) => {
   let step4Sent = 0;
   const errors: Array<{ email: string; step: Tip; error: string }> = [];
 
-  for (const item of candidates) {
+  for (const item of full ? [] : candidates) {
     const nowIso = new Date().toISOString();
     const result = await sendEmail(tipEmail(item.step, item.row.download_url), {
       email: item.row.email,
@@ -170,7 +248,7 @@ Deno.serve(async (request) => {
 
     const updatePayload: Record<string, unknown> = {
       onboarding_last_attempt_at: nowIso,
-      onboarding_attempt_count: item.row.onboarding_attempt_count + 1,
+      onboarding_attempt_count: item.row.onboarding_attempt_count + (result.full ? 0 : 1),
       onboarding_last_error: result.error,
     };
 
@@ -202,18 +280,21 @@ Deno.serve(async (request) => {
         event_name: `onboarding_step_${item.step}`,
         step: item.step,
         status: result.ok ? "sent" : "failed",
-        provider: "resend",
+        provider: result.provider,
         provider_message_id: result.id,
         error_message: result.error,
         attempted_at: nowIso,
       });
 
+    if (result.full) break; // The rest wait for the next hour.
     await new Promise((resolve) => setTimeout(resolve, 150));
   }
 
   return json({
     ok: true,
     processed: candidates.length,
+    welcome_sent: welcomeSent,
+    welcome_failed: welcomeFailed,
     sent,
     failed,
     sent_by_step: {

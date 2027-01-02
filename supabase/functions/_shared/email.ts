@@ -1,6 +1,7 @@
 // The one design for every email to people who downloaded StageFlo, and the one place that sends them.
 // An email is a list of parts, so the designed version and the plain-text version always say the same.
 
+import { deliver } from "./deliver.ts";
 import { greetingName } from "./leadInput.ts";
 import { unsubscribeHeaders, unsubscribePageUrl } from "./unsubscribe.ts";
 
@@ -26,7 +27,16 @@ export type Email = {
 };
 
 type Person = { name: string; email: string; unsubscribeToken: string };
-export type EmailResult = { ok: boolean; status: "sent" | "failed" | "skipped"; id: string; error: string };
+export type EmailResult = {
+  ok: boolean;
+  status: "sent" | "failed" | "skipped";
+  /** Who sent it, or who was asked last. */
+  provider: "resend" | "brevo" | "";
+  id: string;
+  error: string;
+  /** Our emails for the day or month are used up, so this is not the address's fault. */
+  full: boolean;
+};
 
 /** A person reads what is sent here. The address is on the website too. */
 const REPLY_TO = "zac@stageflo.app";
@@ -110,24 +120,17 @@ ${email.parts.map(partHtml).join("\n")}
 }
 
 export async function sendEmail(email: Email, person: Person): Promise<EmailResult> {
-  const key = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("RESEND_FROM_EMAIL");
-  if (!key || !from) return { ok: false, status: "skipped", id: "", error: "Resend is not configured" };
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: [person.email],
-      reply_to: REPLY_TO,
-      subject: email.subject,
-      ...renderEmail(email, person),
-      headers: unsubscribeHeaders(person.unsubscribeToken),
-    }),
-  });
-  const data = await response.json().catch(() => ({}));
-  return response.ok
-    ? { ok: true, status: "sent", id: typeof data?.id === "string" ? data.id : "", error: "" }
-    : { ok: false, status: "failed", id: "", error: `Resend email failed with status ${response.status}` };
+  const sent = from
+    ? await deliver({
+        from,
+        to: [person.email],
+        reply_to: REPLY_TO,
+        subject: email.subject,
+        ...renderEmail(email, person),
+        headers: unsubscribeHeaders(person.unsubscribeToken),
+      })
+    : null;
+  if (!sent) return { ok: false, status: "skipped", provider: "", id: "", error: "No email service is configured", full: false };
+  return { ...sent, status: sent.ok ? "sent" : "failed" };
 }

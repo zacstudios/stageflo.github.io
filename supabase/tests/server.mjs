@@ -13,7 +13,9 @@ registerHooks({
 
 export const tables = {};
 export const emails = [];
-export const emailService = { down: false };
+/** `full`: Resend has used up its emails. `brevo`: what Brevo answers with, when it is set up. */
+export const emailService = { down: false, full: false, brevo: null };
+export const brevoEmails = [];
 /** Runs just before the next insert: what another request does at the same moment. */
 export const meanwhile = { insert: null };
 
@@ -139,8 +141,14 @@ let handler;
 globalThis.Deno = { env: { get: (name) => env[name] }, serve: (handle) => (handler = handle) };
 globalThis.fetch = async (url, init) => {
   if (String(url).startsWith("https://api.cloudflare.com/")) return askCloudflare(url, init);
+  if (String(url) === "https://api.brevo.com/v3/smtp/email") {
+    if (emailService.brevo) return Response.json(emailService.brevo.body, { status: emailService.brevo.status });
+    brevoEmails.push({ key: init.headers["api-key"], ...JSON.parse(init.body) });
+    return Response.json({ messageId: `<brevo-${brevoEmails.length}>` }, { status: 201 });
+  }
   if (String(url) !== "https://api.resend.com/emails") throw new Error(`Unexpected request to ${url}`);
   if (emailService.down) return Response.json({}, { status: 500 });
+  if (emailService.full) return Response.json({ name: "daily_quota_exceeded" }, { status: 429 });
   emails.push(JSON.parse(init.body));
   return Response.json({ id: `email-${emails.length}` });
 };
@@ -163,7 +171,9 @@ export async function load(name) {
 export function reset() {
   for (const name of Object.keys(tables)) delete tables[name];
   emails.length = 0;
-  emailService.down = false;
+  brevoEmails.length = 0;
+  Object.assign(emailService, { down: false, full: false, brevo: null });
+  delete env.BREVO_API_KEY;
   cloudflare.records.clear();
   cloudflare.tunnels.clear();
   Object.assign(cloudflare, { room: Infinity, down: false });
