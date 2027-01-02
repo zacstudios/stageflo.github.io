@@ -8,6 +8,7 @@ export const releases: { version: string; notes: ReactNode }[] = [
     notes: (
       <>
             <ul>
+              <li><strong>Bible book names in Tamil</strong> — with a Tamil Bible as your main version, turn on <strong>Book names in Tamil</strong> in the Bible filters. The book list, the screens and the phone remote then show them. Recent verses and plans still show the English names.</li>
               <li><strong>English listening hears the first word after a pause</strong> — often the name of the book. Before, “Genesis chapter one” could be heard as “chapter one”. This also helps when English is ticked beside another language. It uses somewhat more of the computer&apos;s processor than before. See <Link href="/guides/voice-to-verse/">Let StageFlo find the verses</Link>.</li>
               <li><strong>AI search needs far less memory</strong> — and holds up the app less. The songs and verses it finds stay the same.</li>
               <li><strong>Connect the Claude app works on Windows</strong> — Claude opens by itself and asks to install StageFlo. See <Link href="/guides/connect-claude/">Let Claude build the plan</Link>.</li>
