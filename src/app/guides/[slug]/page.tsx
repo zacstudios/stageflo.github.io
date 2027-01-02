@@ -120,21 +120,27 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </figure>
                 {step.choices ? (
                   <div className={styles.choices}>
-                    {step.choices.map((choice) => (
-                      <details key={choice.title}>
-                        <summary>{choice.title}</summary>
-                        <ol>
-                          {choice.items.map((item) => (
-                            <li key={item}>
-                              <RichText text={item} />
-                            </li>
+                    {step.choices.map((choice) => {
+                      // Steps to follow are numbered; a plain list is not.
+                      const List = choice.links ? "ol" : "ul";
+                      return (
+                        <details key={choice.title}>
+                          <summary>{choice.title}</summary>
+                          <List>
+                            {choice.items.map((item) => (
+                              <li key={item}>
+                                <RichText text={item} />
+                              </li>
+                            ))}
+                          </List>
+                          {choice.links?.map((link) => (
+                            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                              {link.label} ↗
+                            </a>
                           ))}
-                        </ol>
-                        <a href={choice.link.href} target="_blank" rel="noreferrer">
-                          {choice.link.label} ↗
-                        </a>
-                      </details>
-                    ))}
+                        </details>
+                      );
+                    })}
                   </div>
                 ) : null}
                 {step.tip ? (

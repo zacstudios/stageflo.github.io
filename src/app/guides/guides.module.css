@@ -153,11 +153,16 @@
   color: var(--ink);
 }
 
-.choices ol {
+.choices ol,
+.choices ul {
   margin: 0;
   padding: 0 1rem 0 2.4rem;
   color: var(--muted);
   line-height: 1.6;
+}
+
+.choices ul {
+  padding-bottom: 1rem;
 }
 
 .choices li + li {

@@ -10,7 +10,7 @@ export type GuideStep = {
   alt: string;
   tip?: string;
   /** Clicks that differ by what the person uses; each opens on its own, under the text. */
-  choices?: { title: string; link: { label: string; href: string }; items: string[] }[];
+  choices?: { title: string; links?: { label: string; href: string }[]; items: string[] }[];
 };
 
 export type Guide = {
@@ -136,7 +136,7 @@ export const guides: Guide[] = [
         choices: [
           {
             title: "Claude",
-            link: { label: "Open Claude’s key page", href: "https://platform.claude.com/keys/api-keys" },
+            links: [{ label: "Open Claude’s key page", href: "https://platform.claude.com/keys/api-keys" }],
             items: [
               "Sign in, or create an account.",
               "Open **Billing** and click **Buy credits**.",
@@ -148,7 +148,7 @@ export const guides: Guide[] = [
           },
           {
             title: "ChatGPT (OpenAI)",
-            link: { label: "Open OpenAI’s key page", href: "https://platform.openai.com/api-keys" },
+            links: [{ label: "Open OpenAI’s key page", href: "https://platform.openai.com/api-keys" }],
             items: [
               "Sign in, or create an account. It may ask to check your phone number.",
               "Open **Billing**, add your payment details and buy credit. The smallest amount is $5.",
@@ -159,7 +159,7 @@ export const guides: Guide[] = [
           },
           {
             title: "Gemini (Google)",
-            link: { label: "Open Google’s key page", href: "https://aistudio.google.com/api-keys" },
+            links: [{ label: "Open Google’s key page", href: "https://aistudio.google.com/api-keys" }],
             items: [
               "Sign in with a Google account. You must be 18 or older.",
               "Click **Set up billing** and add credit, usually $5 or more.",
@@ -946,6 +946,21 @@ export const guides: Guide[] = [
         text: "The list has Bibles in English, Malayalam, Hindi, Tamil, Telugu, Kannada, Marathi and Spanish. For some, a line below names who made them. Wait for **Import complete!** It can’t be done while the screens are on.",
         image: "2-download",
         alt: "Add a Bible, with the Download & Import button circled",
+        choices: [
+          {
+            title: "All the Bibles you can download in StageFlo",
+            items: [
+              "**English:** King James Version, American Standard Version",
+              "**Malayalam:** Malayalam Bible (BSI), the 1956 Malayalam Bible in English letters, Indian Revised Version",
+              "**Hindi:** Indian Revised Version",
+              "**Tamil:** Indian Revised Version",
+              "**Telugu:** Indian Revised Version",
+              "**Kannada:** Indian Revised Version",
+              "**Marathi:** Indian Revised Version",
+              "**Spanish:** Reina Valera 1909",
+            ],
+          },
+        ],
       },
       {
         title: "Not in the list? Use a file",
@@ -954,8 +969,32 @@ export const guides: Guide[] = [
         alt: "Add a Bible, with the Choose File button circled",
         choices: [
           {
+            title: "Gujarati, Bengali, Punjabi, Odia, Assamese and Nepali",
+            links: [
+              { label: "Gujarati", href: "https://ebible.org/Scriptures/guj2017_usfm.zip" },
+              { label: "Bengali", href: "https://ebible.org/Scriptures/benirv_usfm.zip" },
+              { label: "Punjabi", href: "https://ebible.org/Scriptures/pan_usfm.zip" },
+              { label: "Odia", href: "https://ebible.org/Scriptures/ory_usfm.zip" },
+              { label: "Assamese", href: "https://ebible.org/Scriptures/asmfb_usfm.zip" },
+              { label: "Nepali", href: "https://ebible.org/Scriptures/npiulb_usfm.zip" },
+            ],
+            items: [
+              "Click a language below to download its Bible from eBible.org as a zip file.",
+              "In StageFlo, click **Choose File…** and pick that zip file.",
+            ],
+          },
+          {
+            title: "Bible List: more than 1,500 Bible files in one place",
+            links: [{ label: "Open Bible List", href: "https://biblelist.netlify.app" }],
+            items: [
+              "Type a language or a Bible’s name in the search box. Files marked **B**, **Z** or **O** are kinds StageFlo can open.",
+              "Click the download arrow beside the Bible. If it opens as a page of text, save that page: press **Ctrl + S** on Windows or **⌘ S** on a Mac.",
+              "Other people made this list, and it holds Bibles that belong to a publisher, such as the NIV and the ESV. Ask the publisher what your church may show.",
+            ],
+          },
+          {
             title: "eBible.org: free Bibles in hundreds of languages",
-            link: { label: "The list on eBible.org", href: "https://ebible.org/find/" },
+            links: [{ label: "The list on eBible.org", href: "https://ebible.org/find/" }],
             items: [
               "Find your language and click the Bible. On its page, find **USFM** in the list of downloads and click the file beside it. Its name ends in **_usfm.zip**.",
               "Bibles on a white background may be shared freely, though some not for profit. Those on a grey background need the owner’s permission.",
@@ -964,7 +1003,7 @@ export const guides: Guide[] = [
           },
           {
             title: "Open Bibles: older Bibles in many languages",
-            link: { label: "Open Bibles on GitHub", href: "https://github.com/seven1m/open-bibles" },
+            links: [{ label: "Open Bibles on GitHub", href: "https://github.com/seven1m/open-bibles" }],
             items: [
               "Czech, Danish, Dutch, Finnish, German, Hungarian, Italian, Korean, Norwegian, Polish, Portuguese, Russian, Swedish, Tagalog, Vietnamese and more. The page lists the licence of each one.",
               "Click a file with **osis**, **zefania** or **usfx** in its name, then the download button above the text (**Download raw file**).",
