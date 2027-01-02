@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { cannotBeEmail, suggestEmail, tidyEmail } from "../lib/emailCheck";
 import { useOnPhone } from "../lib/phone";
 import MacOpenHelp from "./macOpenHelp";
 import WatchLink from "./watchLink";
@@ -15,6 +16,8 @@ type GatedDownloadLinkProps = {
 };
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
+// What to ask about the email before it is sent.
+type EmailQuestion = "" | "fix" | "broken" | "confirm";
 
 function getEndpointUrl() {
   const explicit = process.env.NEXT_PUBLIC_DOWNLOAD_LEAD_ENDPOINT?.trim() ?? "";
@@ -41,6 +44,11 @@ function getEndpointUrl() {
 const ENDPOINT_URL = getEndpointUrl();
 const INSTALLATION_TROUBLESHOOTING_URL = "/guides/fix-a-problem/#installation-troubleshooting";
 
+/** Brings a question at the bottom of a small screen fully into view. */
+function showWhole(question: HTMLElement | null) {
+  question?.scrollIntoView({ block: "center" });
+}
+
 async function wait(ms: number) {
   await new Promise((resolve) => window.setTimeout(resolve, ms));
 }
@@ -61,7 +69,12 @@ export default function GatedDownloadLink({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
+  const [emailQuestion, setEmailQuestion] = useState<EmailQuestion>("");
+  // The address they said is right, so they are asked only once.
+  const [emailKept, setEmailKept] = useState("");
+  const emailInput = useRef<HTMLInputElement>(null);
   const onPhone = useOnPhone();
+  const betterEmail = suggestEmail(email);
   // Only the help for the computer they chose. A file for neither gets both.
   const forMac = !/\.exe$/i.test(href);
   const forWindows = !/\.dmg$/i.test(href);
@@ -112,10 +125,30 @@ export default function GatedDownloadLink({
     setIsOpen(false);
     setSubmitState("idle");
     setErrorMessage("");
+    setEmailQuestion("");
   };
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const findEmailQuestion = (): EmailQuestion => {
+    if (emailKept === tidyEmail(email) && !cannotBeEmail(email)) return "";
+    if (betterEmail) return "fix";
+    return cannotBeEmail(email) ? "broken" : "";
+  };
+
+  const changeEmail = () => {
+    setEmailQuestion("");
+    emailInput.current?.focus();
+  };
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // On a phone the email is the only way they get StageFlo, so they check it once more.
+    const question = findEmailQuestion() || (onPhone && emailKept !== tidyEmail(email) ? "confirm" : "");
+    setEmailQuestion(question);
+    if (question === "fix" || question === "broken") emailInput.current?.focus();
+    if (!question) void send();
+  };
+
+  const send = async () => {
 
     if (!ENDPOINT_URL) {
       setSubmitState("error");
@@ -129,7 +162,7 @@ export default function GatedDownloadLink({
     const payload = {
       name: name.trim(),
       church: church.trim(),
-      email: email.trim().toLowerCase(),
+      email: tidyEmail(email),
       marketingOptIn,
       consent,
       source,
@@ -343,16 +376,62 @@ export default function GatedDownloadLink({
 
                 <label htmlFor="download-email">Email</label>
                 <input
+                  ref={emailInput}
                   id="download-email"
                   name="email"
                   type="email"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setEmailQuestion("");
+                  }}
+                  onBlur={() => {
+                    // A moment later, so the form does not move under the click that left this box.
+                    if (email.trim() && findEmailQuestion() === "fix") {
+                      window.setTimeout(() => setEmailQuestion((now) => now || "fix"), 250);
+                    }
+                  }}
+                  aria-describedby="download-email-check"
+                  aria-invalid={emailQuestion === "broken" || undefined}
                   required
                   autoComplete="email"
                   maxLength={120}
                   disabled={submitState === "submitting"}
                 />
+                <div id="download-email-check" role="status" aria-live="polite">
+                  {emailQuestion === "fix" && betterEmail ? (
+                    <div className="download-email-check">
+                      <p>
+                        Did you mean <strong>{betterEmail}</strong>?
+                      </p>
+                      <div className="download-email-check-actions">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmail(betterEmail);
+                            setEmailKept(betterEmail);
+                            setEmailQuestion("");
+                          }}
+                        >
+                          Yes, use this
+                        </button>
+                        {cannotBeEmail(email) ? null : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEmailKept(tidyEmail(email));
+                              setEmailQuestion("");
+                            }}
+                          >
+                            No, mine is right
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ) : emailQuestion === "broken" ? (
+                    <p className="download-gate-error">This email address looks unfinished. Please check it.</p>
+                  ) : null}
+                </div>
 
                 <label className="download-gate-checkbox">
                   <input
@@ -380,37 +459,60 @@ export default function GatedDownloadLink({
 
                 {submitState === "error" ? <p className="download-gate-error">{errorMessage}</p> : null}
 
-                <div className="download-gate-actions">
-                  {onPhone ? null : (
-                    <button type="button" className="button button-secondary" onClick={resetAndClose} disabled={submitState === "submitting"}>
-                      Cancel
-                    </button>
-                  )}
-                  {submitState === "error" && !onPhone ? (
+                {emailQuestion === "confirm" ? (
+                  <div ref={showWhole} className="download-email-check" role="status" aria-live="polite">
+                    <p>
+                      We will send the link to <strong>{tidyEmail(email)}</strong>. Is that right?
+                    </p>
+                    <div className="download-email-check-actions">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailKept(tidyEmail(email));
+                          setEmailQuestion("");
+                          void send();
+                        }}
+                      >
+                        Yes, send it
+                      </button>
+                      <button type="button" onClick={changeEmail}>
+                        Change it
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="download-gate-actions">
+                    {onPhone ? null : (
+                      <button type="button" className="button button-secondary" onClick={resetAndClose} disabled={submitState === "submitting"}>
+                        Cancel
+                      </button>
+                    )}
+                    {submitState === "error" && !onPhone ? (
+                      <button
+                        type="button"
+                        className="button button-secondary"
+                        onClick={() => {
+                          window.open(href, "_blank", "noopener,noreferrer");
+                          resetAndClose();
+                        }}
+                      >
+                        Download Anyway
+                      </button>
+                    ) : null}
                     <button
-                      type="button"
-                      className="button button-secondary"
-                      onClick={() => {
-                        window.open(href, "_blank", "noopener,noreferrer");
-                        resetAndClose();
-                      }}
+                      type="submit"
+                      className="button button-primary download-gate-submit"
+                      disabled={submitState === "submitting" || !endpointAvailable}
                     >
-                      Download Anyway
+                      <span className="download-gate-submit-copy">
+                        {submitState === "submitting" ? "Submitting..." : onPhone ? "Email me the link" : "Continue to Download"}
+                      </span>
+                      <span className="download-gate-submit-arrow" aria-hidden="true">
+                        {submitState === "submitting" ? "..." : "→"}
+                      </span>
                     </button>
-                  ) : null}
-                  <button
-                    type="submit"
-                    className="button button-primary download-gate-submit"
-                    disabled={submitState === "submitting" || !endpointAvailable}
-                  >
-                    <span className="download-gate-submit-copy">
-                      {submitState === "submitting" ? "Submitting..." : onPhone ? "Email me the link" : "Continue to Download"}
-                    </span>
-                    <span className="download-gate-submit-arrow" aria-hidden="true">
-                      {submitState === "submitting" ? "..." : "→"}
-                    </span>
-                  </button>
-                </div>
+                  </div>
+                )}
               </form>
             )}
           </section>

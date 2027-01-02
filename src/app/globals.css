@@ -446,6 +446,48 @@ button {
   font-size: 0.9rem;
 }
 
+/* No gap while there is nothing to ask. */
+#download-email-check:empty {
+  margin-top: -0.55rem;
+}
+
+.download-email-check {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgba(190, 196, 240, 0.28);
+  border-radius: 12px;
+  background: var(--well);
+  font-size: 0.9rem;
+}
+
+.download-email-check p {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.download-email-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.download-email-check-actions button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(190, 196, 240, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.download-email-check-actions button:first-child {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
 .download-gate-success {
   margin-top: 0.4rem;
   color: #86e5ad !important;
