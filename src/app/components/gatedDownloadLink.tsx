@@ -56,7 +56,6 @@ export default function GatedDownloadLink({
   const [email, setEmail] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [consent, setConsent] = useState(false);
-  const [company, setCompany] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMounted, setIsMounted] = useState(false);
@@ -116,12 +115,6 @@ export default function GatedDownloadLink({
     if (!ENDPOINT_URL) {
       setSubmitState("error");
       setErrorMessage("Download form is not configured yet. Please try again shortly.");
-      return;
-    }
-
-    if (company.trim()) {
-      setSubmitState("error");
-      setErrorMessage("We could not submit your details right now. Please try again.");
       return;
     }
 
@@ -347,17 +340,6 @@ export default function GatedDownloadLink({
                   autoComplete="email"
                   maxLength={120}
                   disabled={submitState === "submitting"}
-                />
-
-                <input
-                  type="text"
-                  name="company"
-                  value={company}
-                  onChange={(event) => setCompany(event.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none" }}
                 />
 
                 <label className="download-gate-checkbox">
