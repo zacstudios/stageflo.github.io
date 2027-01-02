@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MacOpenHelp from "../../components/macOpenHelp";
 import TopNav from "../../components/topNav";
 import WatchLink from "../../components/watchLink";
 import guideStyles from "../guides.module.css";
@@ -38,10 +39,11 @@ export default function FixAProblemPage() {
               <li>Try opening it once from Applications (this may show a warning).</li>
               <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
               <li>Scroll to Security and click <strong>Open Anyway</strong> for StageFlo.</li>
-              <li>Open StageFlo again and click <strong>Open</strong> when prompted.</li>
+              <li>Confirm with your Mac password or Touch ID, and click <strong>Open Anyway</strong> again if it asks.</li>
             </ol>
+            <MacOpenHelp />
             <p>
-              Alternative method: in Finder, Control-click StageFlo in Applications, choose <strong>Open</strong>,
+              On macOS 14 or older you can also Control-click StageFlo in Applications, choose <strong>Open</strong>,
               then click <strong>Open</strong> again.
             </p>
             </TopicCard>

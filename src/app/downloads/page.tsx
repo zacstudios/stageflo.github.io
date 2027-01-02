@@ -102,6 +102,9 @@ export default async function DownloadsPage() {
                     Intel Mac
                   </GatedDownloadLink>
                 </div>
+                <p className="downloads-mac-help">
+                  <Link className="download-gate-inline-link" href="/guides/fix-a-problem/#installation-troubleshooting">My Mac won’t open StageFlo</Link>
+                </p>
               </article>
   
               <article className="install-card reveal download-feature-card">

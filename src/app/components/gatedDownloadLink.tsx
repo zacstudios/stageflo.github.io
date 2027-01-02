@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useOnPhone } from "../lib/phone";
+import MacOpenHelp from "./macOpenHelp";
 import WatchLink from "./watchLink";
 
 type GatedDownloadLinkProps = {
@@ -283,7 +284,8 @@ export default function GatedDownloadLink({
                     {forMac ? (
                       <section className="download-confirmation-card" aria-label="macOS installation help">
                         <span aria-hidden="true">Mac</span>
-                        <p>Move StageFlo to Applications, open it once, then allow it in Privacy &amp; Security.</p>
+                        <p>Move StageFlo to Applications and open it once. Your Mac will stop it, so close that message and allow StageFlo here:</p>
+                        <MacOpenHelp />
                         <WatchLink computer="mac" />
                       </section>
                     ) : null}
